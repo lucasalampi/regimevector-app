@@ -2,6 +2,7 @@ import edition from './edition.generated.json';
 import research from '../../content/research.json';
 import events from '../../content/events.json';
 import positioning from '../../content/positioning.json';
+import dataGaps from '../../content/data-gaps.json';
 
 export type Role = 'Client' | 'Internal';
 
@@ -33,7 +34,7 @@ export interface Doc {
 export type DocKind = 'Daily' | 'Events' | 'Executive' | 'Special';
 export interface Issuer { tk: string; co: string; ed: string; status: string; doc?: string; last?: string; lastDate?: string }
 export interface Alert {
-  id: string; type: 'Event' | 'Policy' | 'Geo'; theme: string;
+  id: string; type: 'Event' | 'Policy' | 'Geo' | 'Data'; theme: string;
   /** ISO date of the event. */
   date: string;
   t: string; b: string; internal?: boolean;
@@ -67,7 +68,15 @@ export const PROGRAMMES = research.programmes as Record<DocKind, string>;
 export const DOCS = research.docs as Doc[];
 export const LATEST_IDS = research.latest;
 export const ISSUERS = research.issuers as Issuer[];
-export const ALERTS = events.alerts as Alert[];
+export interface GapItem { id: string; t: string; b: string; links: string[]; severity: 'high' | 'medium' | 'low' }
+/** Data-gap checks per edition (written by build-data), shown to Internal under Desk ops. */
+export const DATA_GAPS = (dataGaps as unknown as { editions: Record<string, { edition: number; instruments: number; items: GapItem[] }> }).editions;
+const SEV: Record<GapItem['severity'], string> = { high: 'Action', medium: 'Watch', low: 'Note' };
+const gapAlerts: Alert[] = Object.entries(DATA_GAPS).flatMap(([date, e]) => e.items.map(g => ({
+  id: `gap-${date}-${g.id}`, type: 'Data' as const, theme: 'ops', date, internal: true,
+  t: `Data gap · ${SEV[g.severity]}: ${g.t}`, b: g.b, links: g.links,
+})));
+export const ALERTS = [...(events.alerts as Alert[]), ...gapAlerts];
 export const THEMES = (events as unknown as { themes: Theme[] }).themes;
 export interface PosTest {
   id: string; name: string; kind: 'level' | 'tag'; key: string; rule: string; hypothesis: string; counter: string;

@@ -54,5 +54,22 @@
       "Policy Stance": "Hike prob 99% / Cut prob 6%",
       "Dollar Regime": "DXY 104.0 (+0.36% d/d)"
     }
+  },
+  "2026-11-30": {
+    "drivers": [
+      {
+        "t": "Narrow month-end rally",
+        "b": "S&P +0.65% to 7,344.73, 0.09% under its 200-day after the intraday high crossed it; Nasdaq +1.45% on Broadcom, Micron, Alphabet; equal-weight −0.31%, 96bp behind. November: S&P −3.1%, Nasdaq −3.8%."
+      },
+      {
+        "t": "Two-year up, oil’s worst month since 2020",
+        "b": "2Y 4.74 (+5bp), 10Y 4.93, 2s10s 19bp; December hike 99.6% priced before Friday’s payrolls. January WTI 82.40, reference 83.09 ($6.91 below $90); OPEC+ unchanged. Weights held 10/8/72/10."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · gate 30/30 PASS · revision #28 held (10/8/72/10) · quiet 0/10 · Kuwait flag: close as repeat class (operator to confirm).",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.4 (+0.41% d/d)"
+    }
   }
 }

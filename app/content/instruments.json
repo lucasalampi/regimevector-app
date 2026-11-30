@@ -1311,5 +1311,20 @@
     "Policy Stance": "fed_hike_prob_dec",
     "Dollar Regime": "dxy",
     "Market Structure": "x_spx200"
-  }
+  },
+  "pending": [
+    {
+      "id": "eq10",
+      "t": "EQ-1.0 factor fields awaiting definitions",
+      "b": "Published by the archive (PROPOSED, status ELIGIBLE) without definitions or units, so they are not instrumented; supply definitions to add them to Drill-down.",
+      "fields": [
+        "eq_ar1",
+        "eq_ar2",
+        "eq_z1",
+        "eq_z2",
+        "eq_z3",
+        "eq_s1"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,71 @@
+{
+  "$comment": "Written by scripts/build-data.mjs: one entry per edition date, the data-gap check for that edition. Shown to Internal under Events › Desk ops.",
+  "editions": {
+    "2026-11-30": {
+      "edition": 133,
+      "archive": "macro_archive_2026-11-30.json",
+      "instruments": 121,
+      "items": [
+        {
+          "id": "stale-2026-11-27",
+          "t": "12 instruments carried from 27 Nov",
+          "b": "Not re-observed in Edition 133 (30 Nov); the app shows \"as of 27 Nov\" and no daily move: HY OAS (27 Nov), IG OAS, CCC OAS, HY − IG, Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y, S&P 500 % advancing, S&P 500 A/D ratio, Silver.",
+          "links": [
+            "credit_hy_oas",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "x_hyig",
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "holes",
+          "t": "2 instruments with missing sessions (last 21)",
+          "b": "S&P 500 % advancing: 9 Nov, 11 Nov, 12 Nov, 24 Nov · S&P 500 A/D ratio: 9 Nov, 11 Nov, 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "links": [
+            "x_pctadv",
+            "x_adratio"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "history",
+          "t": "63 instruments with under 3 months of history",
+          "b": "from 2 Sep (1): GBPUSD · from 26 Oct (1): SPY · from 2 Nov (2): RSP / SPY relative, RSP − S&P (daily) · from 5 Nov (2): S&P 500 % advancing, S&P 500 A/D ratio · from 9 Nov (51): ECB − Fed, BoE − Fed, SNB − Fed, RBA − Fed, Norges Bank − Fed, Riksbank − Fed and 45 more · from 10 Nov (6): US 3M, US 5Y, 3M–10Y, 5s30s, Commodity ETFs % advancing, Sleeves above 9 Nov level. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.",
+          "links": [
+            "usy3m",
+            "usy5",
+            "x_us3m10y",
+            "x_us5s30s",
+            "gbpusd",
+            "x_pol_ea",
+            "x_pol_gb",
+            "x_pol_ch"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "flags",
+          "t": "Archive source flags",
+          "b": "EIA reconciliation leg 19 business days stale (as of 2026-11-03); EIA spot fields are not instrumented for that reason · Hormuz canonical series 13 business days old (CANONICAL_CARRIED_RULE6_GUARD); the disruption instrument holds its last print · Credit OAS lag 1 business day (source publishes T+2).",
+          "links": [
+            "hormuz_disruption_pct",
+            "credit_hy_oas"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "pending-eq10",
+          "t": "EQ-1.0 factor fields awaiting definitions",
+          "b": "Published by the archive (PROPOSED, status ELIGIBLE) without definitions or units, so they are not instrumented; supply definitions to add them to Drill-down. Fields: eq_ar1, eq_ar2, eq_z1, eq_z2, eq_z3, eq_s1.",
+          "links": [],
+          "severity": "low"
+        }
+      ]
+    }
+  }
+}

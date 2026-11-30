@@ -197,7 +197,7 @@ function fmtMove(d, unit) {
   const r = +d.toFixed(dp);
   return signed(r, Math.abs(r).toFixed(dp) + (unit === 'pt' ? ' pt' : unit));
 }
-const shortDate = iso => { const d = new Date(iso + 'T12:00:00Z'); return d.getUTCDate() + ' ' + d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }); };
+const shortDate = iso => { const d = new Date(iso + 'T12:00:00Z'); return d.getUTCDate() + ' ' + d.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }).slice(0, 3); };
 const longDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(',', '');
 
 /** ISO date of the last real observation when the latest edition only carries a value forward, else null. */
@@ -239,7 +239,10 @@ const groups = instruments.groups.map(g => ({
   id: g.id, name: g.name,
   rows: g.rows.filter(r => series[r.key]).map(r => {
     const s = series[r.key];
-    const v = s[N - 1];
+    // Raw-op series (breadth, flows) are not carried forward: if the latest edition has no reading,
+    // show the last one and mark it "as of" (staleAsof returns that date).
+    let li = N - 1; while (li > 0 && s[li] == null) li--;
+    const v = s[li];
     const freq = ['monthly', 'policy', 'revised', 'flow'].includes(r.freq) ? r.freq : 'daily';
     const mv = moveOf(r);
     // Latest session move; archive *_prev fields win where they exist (they are the attested prior close).
@@ -249,7 +252,7 @@ const groups = instruments.groups.map(g => ({
     const prev = (!r.expr && typeof A[r.key + '_prev'] === 'number') ? A[r.key + '_prev'] : s[prevI];
     // Carried, not re-observed: missing from the latest edition, or the archive's own *_asof date is older than the edition.
     const stale = staleAsof(r) != null;
-    const chg = freq === 'daily' && !stale && prev != null && v != null
+    const chg = freq === 'daily' && !stale && li === N - 1 && prev != null && v != null
       ? fmtMove(mv.mode === 'pct' ? (v / prev - 1) * 100 : (v - prev) * mv.scale, mv.unit) : null;
     const label = r.label.replace(/\{asof:([a-z0-9_]+)\}/g, (_, f) => (A[f] ? shortDate(A[f]) : 'n/a'))
       .replace(/\{scenario:([a-z]+)\}/g, (_, k) => scenarioLabel(k));
@@ -262,6 +265,81 @@ const groups = instruments.groups.map(g => ({
     };
   }),
 }));
+
+// ---------- data gaps (Desk ops oversight) ----------
+// Checks every instrument against the archive and records the result per edition in
+// content/data-gaps.json (a running log, one entry per edition date), shown to Internal under Desk ops.
+const GAP_WINDOW = 21;
+const flat = groups.flatMap(g => g.rows.map(r => ({ ...r, group: g.name })));
+const rowDef = Object.fromEntries(allRows.map(r => [r.key, r]));
+const present = (k, i) => {
+  const r = rowDef[k];
+  if (r?.expr && RAW_OPS.has(r.expr.op)) return series[k]?.[i] != null;
+  const keys = r?.expr ? operands(r.expr) : [k];
+  return keys.every(x => (rowDef[x]?.expr ? present(x, i) : typeof eds[i].assets?.[x] === 'number'));
+};
+const listOf = rs => rs.map(r => r.s).join(', ');
+const gapItems = [];
+const add = (id, t, b, rows, severity) => gapItems.push({ id, t, b, links: rows.map(r => r.k).slice(0, 8), severity });
+
+// 1. Not re-observed in the latest edition, grouped by the date they are carried from.
+const notSeen = flat.filter(r => r.asof);
+const byDate = {};
+for (const r of notSeen) (byDate[r.asof] ??= []).push(r);
+for (const [d, rs] of Object.entries(byDate).sort()) {
+  add(`stale-${d}`, `${rs.length} instrument${rs.length > 1 ? 's' : ''} carried from ${shortDate(d)}`,
+    `Not re-observed in Edition ${N} (${shortDate(last.date)}); the app shows "as of ${shortDate(d)}" and no daily move: ${listOf(rs)}.`, rs, 'high');
+}
+// 2. Missing readings inside the recent window (excluding the latest edition, covered above).
+const holes = [];
+for (const r of flat) {
+  if (r.freq === 'monthly' || r.freq === 'policy' || r.freq === 'revised') continue;
+  const miss = [];
+  for (let i = Math.max(r.from, N - GAP_WINDOW); i < N - 1; i++) if (!present(r.k, i)) miss.push(eds[i].date);
+  if (miss.length) holes.push({ r, miss });
+}
+if (holes.length) add('holes', `${holes.length} instrument${holes.length > 1 ? 's' : ''} with missing sessions (last ${GAP_WINDOW})`,
+  holes.map(h => `${h.r.s}: ${h.miss.map(shortDate).join(', ')}`).join(' · ') + '. Prices carry the last value across a missing session; breadth and flow series leave it empty.',
+  holes.map(h => h.r), 'medium');
+// 3. Daily series that have stopped moving (same archived value on 5+ consecutive editions).
+const frozen = [];
+for (const r of flat) {
+  if (r.freq !== 'daily' || r.derived) continue;
+  const vals = eds.slice(-8).map(e => e.assets?.[r.k]).filter(v => typeof v === 'number');
+  let run = 1; for (let i = vals.length - 1; i > 0 && vals[i] === vals[i - 1]; i--) run++;
+  if (run >= 5) frozen.push({ r, run });
+}
+if (frozen.length) add('frozen', `${frozen.length} daily series unchanged for 5+ editions`,
+  frozen.map(f => `${f.r.s} (${f.run} editions at ${f.r.val})`).join(' · ') + '. Check the source feed.', frozen.map(f => f.r), 'medium');
+// 4. Short histories (under three months of archive).
+const shortHist = flat.filter(r => r.from > N - 63);
+const byStart = {};
+for (const r of shortHist) (byStart[eds[r.from].date] ??= []).push(r);
+if (shortHist.length) add('history', `${shortHist.length} instruments with under 3 months of history`,
+  Object.entries(byStart).sort().map(([d, rs]) => `from ${shortDate(d)} (${rs.length}): ${rs.length > 6 ? rs.slice(0, 6).map(r => r.s).join(', ') + ` and ${rs.length - 6} more` : listOf(rs)}`).join(' · ') +
+  '. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.', shortHist, 'low');
+// 5. Source flags published by the archive itself.
+const flags = [];
+if (typeof A.cmd_eia_lag_bd === 'number' && A.cmd_eia_lag_bd > 5) flags.push(`EIA reconciliation leg ${A.cmd_eia_lag_bd} business days stale (as of ${A.cmd_eia_asof ?? 'n/a'}); EIA spot fields are not instrumented for that reason`);
+if (typeof A.hormuz_canonical_age_bd === 'number' && A.hormuz_canonical_age_bd > 5) flags.push(`Hormuz canonical series ${A.hormuz_canonical_age_bd} business days old (${A.hormuz_status ?? 'carried'}); the disruption instrument holds its last print`);
+if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Credit OAS lag ${A.credit_lag_bd} business day${A.credit_lag_bd > 1 ? 's' : ''} (source publishes T+2)`);
+if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.', [rowDef.hormuz_disruption_pct, rowDef.credit_hy_oas].filter(Boolean).map(r => flat.find(x => x.k === r.key)).filter(Boolean), 'medium');
+// 6. Revisions logged in the latest edition that touch instrumented fields.
+const instrumented = new Set(flat.map(r => r.k));
+// Only corrections that revise an earlier edition's value (the log also records the day's own updates).
+const revs = (last.corrections ?? []).filter(c => instrumented.has(c.field) && c.date && c.date < last.date);
+if (revs.length) add('revisions', `${revs.length} revision${revs.length > 1 ? 's' : ''} to instrumented fields`,
+  revs.map(c => `${flat.find(r => r.k === c.field)?.s ?? c.field}: ${c.old} → ${c.new}${c.date && c.date !== last.date ? ` (${shortDate(c.date)})` : ''}`).join(' · ') + '.', revs.map(c => flat.find(r => r.k === c.field)).filter(Boolean), 'low');
+// 7. Archive fields waiting on definitions before they can be instrumented.
+for (const pdg of instruments.pending ?? []) {
+  const have = pdg.fields.filter(f => eds.some(e => e.assets?.[f] != null));
+  if (have.length) add(`pending-${pdg.id}`, pdg.t, `${pdg.b} Fields: ${have.join(', ')}.`, [], 'low');
+}
+const gapsPath = rel('content', 'data-gaps.json');
+const gapLog = fs.existsSync(gapsPath) ? JSON.parse(fs.readFileSync(gapsPath, 'utf8')) : { $comment: 'Written by scripts/build-data.mjs: one entry per edition date, the data-gap check for that edition. Shown to Internal under Events › Desk ops.', editions: {} };
+gapLog.editions[last.date] = { edition: N, archive: path.basename(archivePath), instruments: flat.length, items: gapItems };
+fs.writeFileSync(gapsPath, JSON.stringify(gapLog, null, 2) + '\n');
+console.log(`build-data: data gaps for ${last.date}: ${gapItems.map(g => g.id).join(', ') || 'none'} → content/data-gaps.json`);
 
 // ---------- regime runs ----------
 const labelOf = e => e.regime_tags?.composite || e.composite_label || 'Unclassified';

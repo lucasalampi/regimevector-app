@@ -135,7 +135,11 @@ const rows = D.groups.flatMap(g => g.rows.map(r => ({ ...r, group: g.name })));
 const byKey = k => rows.find(r => r.k === k);
 const docs = research.docs.filter(d => INTERNAL || !d.internal);
 const themes = events.themes.filter(t => INTERNAL || !t.internal);
-const alerts = events.alerts.filter(a => (INTERNAL || !a.internal) && themes.some(t => t.id === a.theme));
+// Data-gap checks (Desk ops, internal) from build-data's log.
+const SEV = { high: 'Action', medium: 'Watch', low: 'Note' };
+const gapLog = fs.existsSync(rel('content', 'data-gaps.json')) ? readJson(rel('content', 'data-gaps.json')).editions : {};
+const gapAlerts = Object.entries(gapLog).flatMap(([date, e]) => e.items.map(g => ({ id: `gap-${date}-${g.id}`, type: 'Data', theme: 'ops', date, internal: true, t: `Data gap · ${SEV[g.severity]}: ${g.t}`, b: g.b, links: g.links })));
+const alerts = [...events.alerts, ...gapAlerts].filter(a => (INTERNAL || !a.internal) && themes.some(t => t.id === a.theme));
 const view = INTERNAL ? ED.views.internal : ED.views.client;
 const tagCell = d => `<span class="lvl ${INTERNAL ? d.level.toLowerCase() : ''}">${esc(d.tag)}${d.bd < 0.1 ? ' †' : ''}</span>`;
 const levelColor = { RED: '#8b2020', AMBER: '#6b4800', GREEN: '#185c38' };

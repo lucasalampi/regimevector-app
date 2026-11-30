@@ -140,6 +140,19 @@ This produces `RegimeVector_Edition<N>_<date>_Client.pdf` and `_Internal.pdf`, t
 
 **Requirement:** Playwright with Chromium (`npm i -D playwright && npx playwright install chromium`).
 
+## Data-gap oversight (Internal · Desk ops)
+
+Every `npm run build:data` checks all instruments against the archive and writes the result for that edition to `content/data-gaps.json`, a running log with one entry per edition date (commit it with the edition). Internal sees each check under **Events › Desk ops** as "Data gap" items, labelled Action / Watch / Note, with chips for the affected instruments; the Internal PDF includes them; Client never sees them.
+
+Checks:
+- **Not re-observed:** instruments the latest edition did not observe, grouped by the date they are carried from (shown "as of" in the app).
+- **Missing sessions:** editions in the last 21 with no reading (breadth and flow series stay empty; prices carry forward).
+- **Frozen feeds:** daily series with the same archived value on 5+ consecutive editions.
+- **Short history:** instruments with under three months of archive.
+- **Archive source flags:** EIA reconciliation lag, Hormuz canonical-series age, credit OAS lag.
+- **Revisions:** corrections that revise an earlier edition's value of an instrumented field.
+- **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (EQ-1.0 factors).
+
 ## Events and the mid-day note
 
 `content/events.json` holds client **themes** (id, name, colour, tracked instrument; `internal` themes are hidden from Client) and **alerts** (`theme`, ISO `date`, `type`, `links` to instruments).

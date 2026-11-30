@@ -2,6 +2,96 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "n1",
+      "type": "Event",
+      "t": "Label held, no tag changes",
+      "b": "Disinflation / Hawkish Pivot holds for a fifteenth session. S&P 0.09% under its 200-day after the intraday high crossed it; VIX 21.96.",
+      "theme": "equity",
+      "date": "2026-11-30",
+      "links": [
+        "x_spx200",
+        "vix"
+      ]
+    },
+    {
+      "id": "n2",
+      "type": "Event",
+      "t": "Narrow month-end rally",
+      "b": "Nasdaq +1.45% on Broadcom, Micron and Alphabet; equal-weight −0.31%, 96bp behind the cap-weighted index. November: S&P −3.1%, Nasdaq −3.8%, Dow −1.8%.",
+      "theme": "equity",
+      "date": "2026-11-30",
+      "links": [
+        "nasdaq",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "n3",
+      "type": "Policy",
+      "t": "Two-year up, curve flatter",
+      "b": "2Y 4.74 (+5bp), 10Y 4.93, 30Y 5.31; 2s10s 19bp. A December 9 hike is 99.6% priced ahead of Friday’s jobs report.",
+      "theme": "policy",
+      "date": "2026-11-30",
+      "links": [
+        "usy2",
+        "x_us2s10s"
+      ]
+    },
+    {
+      "id": "n4",
+      "type": "Event",
+      "t": "High-yield spreads tighten 9bp",
+      "b": "HY OAS 3.68% on Friday, easing the credit divergence flagged in XA-E3.",
+      "theme": "credit",
+      "date": "2026-11-30",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "n5",
+      "type": "Event",
+      "t": "Dollar index 104.44",
+      "b": "+0.41%; Dollar Regime stays USD strong, further from the line.",
+      "theme": "fx",
+      "date": "2026-11-30",
+      "links": [
+        "dxy"
+      ]
+    },
+    {
+      "id": "n6",
+      "type": "Event",
+      "t": "Oil ends November down 21%",
+      "b": "January WTI 82.40 (−0.68); reference 83.09, $6.91 below $90. OPEC+ left quotas unchanged and deferred 2027 baselines to June. January Brent expired at 95.66; February is the front contract from Tuesday.",
+      "theme": "energy",
+      "date": "2026-11-30",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "n7",
+      "type": "Geo",
+      "t": "Three vessels struck in and near the strait",
+      "b": "A tanker off Limah (Oman), a tug off Dibba (UAE) and the Saudi tanker Dorra. US forces destroyed an Iranian unmanned boat laying mines. Repeat-class entries; weights held 10/8/72/10.",
+      "theme": "energy",
+      "date": "2026-11-30",
+      "links": [
+        "hormuz_disruption_pct"
+      ]
+    },
+    {
+      "id": "n8",
+      "type": "Geo",
+      "t": "Kuwait flag: evidence points to repeat class",
+      "b": "Iranian drones struck Kuwait’s Ali Al Salem base and Bahrain on 18 Nov, so Friday’s attack is a repeat class. Recommendation: close the flag as repeat, for the operator to confirm. Quiet clock 0/10; record 120/7/6/0.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-11-30"
+    },
+    {
       "id": "c1",
       "type": "Event",
       "t": "Market Structure → Technical neutral",
