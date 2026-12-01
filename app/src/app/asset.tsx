@@ -5,6 +5,7 @@ import { goTab } from '@/components/Chrome';
 import { ChevronRight, Star } from '@/components/icons';
 import { InstrumentChart, Sparkline } from '@/components/InstrumentChart';
 import { Kicker, Seg, Tap } from '@/components/ui';
+import { Calibration, EQ_SUB, EqTable } from '@/components/EqDecomp';
 import { ALL_ROWS, DATES, DIM_LINKS, ED, GROUPS, REGIMES, TRANSMISSION, type Group, type Row } from '@/data';
 import { byRegime, coMovement, flowStats, fmtChange, fmtValue, isFlow, BOARD, MEMBER_BOARD, relBoard, SLEEVE_BOARD, type BoardSpec, isStep, shortDate, stats, windowFor, type Unit } from '@/lib/analytics';
 import { useKeys, useTerminal, useTerminalWide } from '@/lib/terminal';
@@ -137,7 +138,7 @@ export default function Asset() {
             <Text style={[font(600, 17, 1.2), { color: C.text }]} numberOfLines={1}>{row.s}</Text>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
               <Text style={[font(700, 34, 1.05), tabular, { letterSpacing: -0.5, color: C.text }]}>{row.val}</Text>
-              {flow ? <Text style={[font(500, 12), { color: MUTED }]}>{row.asof ? `as of ${shortDate(row.asof)}` : `daily spread · ${ED.dateShort}`}</Text>
+              {flow ? <Text style={[font(500, 12), { color: MUTED }]}>{row.asof ? `as of ${shortDate(row.asof)}` : `${row.sub === EQ_SUB ? 'daily factor reading' : 'daily spread'} · ${ED.dateShort}`}</Text>
                 : step ? <Text style={[font(500, 12), { color: MUTED }]}>{STEP_LABEL[row.freq]}</Text>
                 : row.asof ? <Text style={[font(500, 12), { color: C.noticeInk }]}>as of {shortDate(row.asof)}</Text>
                 : row.chg ? <Text style={[font(600, 14), tabular, { color: changeColor(row.chg) }]}>{row.chg} <Text style={[font(400, 12), { color: MUTED }]}>{row.chgRef ? `vs ${shortDate(row.chgRef)}` : 'd/d'}</Text></Text> : null}
@@ -226,6 +227,8 @@ export default function Asset() {
   );
   const boardsEl = (
     <>
+      {row.refs ? <Calibration row={row} w={w} /> : null}
+      {row.sub === EQ_SUB ? <EqTable onOpen={k => { const r = g.rows.find(x => x.k === k); if (r) select(r); }} /> : null}
       {/* Relative-performance boards */}
       {boards.map(({ spec, b: board }) => {
         const m = Math.max(...board.rows.map(r => Math.abs(r.excess)), 0.01);
@@ -270,8 +273,17 @@ export default function Asset() {
       <Section title={`Over the ${RANGE_LABEL[range]}`} meta={fs ? `${fs.n} readings` : undefined}>
         {fs ? (
           <View style={styles.grid}>
-            <Stat i={0} label="Cumulative" value={fmtChange(fs.sum, unit)} color={signColor(fs.sum)} sub="sum of daily values" />
-            <Stat i={1} label="Average / session" value={fmtChange(fs.mean, unit, unit === 'bp' ? 1 : undefined)} color={signColor(fs.mean)} sub={`latest ${fs.last != null ? fmtValue(fs.last, row) : '—'}`} />
+            {row.agg === 'mean' ? (
+              <>
+                <Stat i={0} label="Average" value={fmtValue(fs.mean, row)} color={row.fmt === 'prob' ? undefined : signColor(fs.mean)} sub="mean of daily readings" />
+                <Stat i={1} label="Latest" value={fs.last != null ? fmtValue(fs.last, row) : '—'} sub={shortDate(DATES[w.end])} />
+              </>
+            ) : (
+              <>
+                <Stat i={0} label="Cumulative" value={fmtChange(fs.sum, unit)} color={signColor(fs.sum)} sub="sum of daily values" />
+                <Stat i={1} label="Average / session" value={fmtChange(fs.mean, unit, unit === 'bp' ? 1 : undefined)} color={signColor(fs.mean)} sub={`latest ${fs.last != null ? fmtValue(fs.last, row) : '—'}`} />
+              </>
+            )}
             <Stat i={2} label="Positive sessions" value={`${Math.round(fs.up * 100)}%`} sub={`${Math.round(fs.up * fs.n)} of ${fs.n}`}>
               <View style={{ height: 4, backgroundColor: alpha(C.down, 0.35), marginVertical: 3 }}><View style={{ height: 4, width: `${fs.up * 100}%`, backgroundColor: C.a700 }} /></View>
             </Stat>

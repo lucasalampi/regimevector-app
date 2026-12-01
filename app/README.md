@@ -68,13 +68,13 @@ content/events.json, positioning.json   ─┘                           assets/
 
 **Coverage is never invented.** Values carry forward across a missing edition, but an instrument's history starts at its first observation. GBP/USD, for example, starts on 2 Sep 2026 (edition 72), and the chart marks the earlier stretch "Not in archive". Monthly releases (CPI, core CPI, core PCE, PPI, ISM prices) are tagged `freq: monthly` in `content/instruments.json`: they draw as steps and skip per-session statistics.
 
-**Instruments (121)** live in `content/instruments.json`, grouped into sections:
+**Instruments (127)** live in `content/instruments.json`, grouped into sections:
 
 | Group | Sections |
 |---|---|
 | Rates | Treasury curve (3M, 2Y, 5Y, 10Y, 30Y; 2s10s, 10s30s, 2s10s30s fly, 3M–10Y, 5s30s) · Policy (Fed funds, Dec hike odds, 2Y − Fed funds) · Real rates (real policy rate = Fed funds − core PCE; real 10Y proxy = US 10Y − core PCE) · Credit (HY/IG/CCC OAS, HY − IG, HYG) · Canada (2Y, 10Y, 2s10s) |
 | FX | Dollar · Majors · Differentials (Canada − US 2Y/10Y, Fed − BoC policy) · G10 rate differentials (ECB, BoE, SNB, RBA, Norges Bank, Riksbank policy minus Fed; euro area, UK, Japan, Australia, Norway, Sweden 10Y minus US 10Y; G10 layer from 9 Nov) |
-| Equities | Indices · Volatility · Market structure (S&P vs 200-day, S&P from 52-week high, RSP / SPY relative, RSP − S&P daily spread, S&P 500 % advancing and A/D ratio, SPY) · Relative performance (TSX in USD; all 10 pairs across S&P 500, Nasdaq, Dow, Russell 2000 and TSX in USD) |
+| Equities | Indices · Volatility · Market structure (S&P vs 200-day, S&P from 52-week high, RSP / SPY relative, RSP − S&P daily spread, S&P 500 % advancing and A/D ratio, SPY) · Factor structure (EQ-1.0: PC1 / PC2 variance shares, PC1–PC3 daily z, market-factor share of the day) · Relative performance (TSX in USD; all 10 pairs across S&P 500, Nasdaq, Dow, Russell 2000 and TSX in USD) |
 | Inflation | Prints (CPI, core CPI, core PCE, PPI, ISM prices) |
 | Commodities | Energy (WTI, Brent Jan, Henry Hub, TTF, Hormuz disruption) · Scenario weights (the four cells of the matrix in force, in SN-1.0 order, full history) · Metals (gold, silver, copper) · Sleeves (broad PDBC; equal-weight energy, precious, base-metals, agriculture) · Breadth (ETFs % advancing, sleeves above 9 Nov level, leader − laggard sleeve) · Relative performance (each sleeve vs broad, base vs precious, oil vs gold, XLE vs USO, XME vs DBB, commodities vs S&P 500) · Ratios (gold/silver, copper/gold, Brent − WTI, 3-2-1 crack) · ETF closes (16) |
 
@@ -97,7 +97,7 @@ Each row also states how it moves:
 
 Left out on purpose: the EIA spot fields (`cmd_wti_spot`, `cmd_brent_spot`, `cmd_hh_spot`, unchanged since 3 Nov), the 20-observation change helpers, and futures-construction fields (`wti_f2_*`, `wti_fv_*`), which are engine internals. Also available but not yet shown: the remaining snapshot fields (Dubai, Murban, WCS, OPEC basket, JKM, RBOB, ULSD, gasoil, Newcastle coal, aluminium, nickel, iron ore, EUA, Baltic Dry, EU gas storage).
 
-**Not yet shown:** the EQ-1.0 factor fields (`eq_ar1`, `eq_ar2`, `eq_z1`–`eq_z3`, `eq_s1`; 5 editions, PROPOSED). They have no definitions in the archive.
+**Equity factor structure (EQ-1.0).** The archive publishes a principal-components decomposition of the ten sector ETFs (`eqpca-1.0`, PROPOSED, from 19 Nov). Equities › Factor structure instruments it: PC1 and PC2 variance shares (%), the day's standardized move on PC1 (market), PC2 (technology against defensives; XLK positive) and PC3 (energy; XLE positive) in σ, and the market-factor share of the day (0–100%; low = narrow, rotational session). Definitions and the 2005–2025 calibration are operator-supplied (1 Dec 2026) and stored with each row in `content/instruments.json` (`refs`, `tails`, `downDay`, `calib`): charts draw the reference levels, and Drill-down adds a calibration read-out (tail sessions beyond |z| p95 / p99; variance-share breaches; the market-factor share judged only on S&P down days of 1% or more, the only calibration supplied) and the session-by-session decomposition table. Values are never recomputed: the archive does not carry the sector ETF returns.
 
 A value the latest edition did not re-observe shows **"as of <date>"** instead of a change. In the 27 Nov edition, credit (OAS, T+2) and Canada fields are as of 25 Nov.
 
@@ -151,7 +151,7 @@ Checks:
 - **Short history:** instruments with under three months of archive.
 - **Archive source flags:** EIA reconciliation lag, Hormuz canonical-series age, credit OAS lag.
 - **Revisions:** corrections that revise an earlier edition's value of an instrumented field.
-- **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (EQ-1.0 factors).
+- **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (none at present; the EQ-1.0 factors were defined on 1 Dec).
 
 ## Events and the mid-day note
 

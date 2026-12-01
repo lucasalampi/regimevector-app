@@ -69,7 +69,9 @@ function windowStats(r, span) {
     // Flow (daily spread): cumulative sum over the window; vol = s.d. of the daily values.
     const xs = s.slice(from, end + 1).filter(v => v != null);
     const hi = Math.max(...xs), lo = Math.min(...xs);
-    return { chg: xs.reduce((a, b) => a + b, 0), hi, lo, pos: hi > lo ? (s[end] - lo) / (hi - lo) : 0.5, vol: xs.length >= 10 ? sd(xs) : null, n: xs.length };
+    // agg 'mean' (z-scores, daily shares): the window mean; otherwise the cumulative sum.
+    const sum = xs.reduce((a, b) => a + b, 0);
+    return { chg: r.agg === 'mean' ? sum / (xs.length || 1) : sum, hi, lo, pos: hi > lo ? (s[end] - lo) / (hi - lo) : 0.5, vol: xs.length >= 10 ? sd(xs) : null, n: xs.length };
   }
   let fi = from; while (fi < end && s[fi] == null) fi++;
   let li = end; while (li > from && s[li] == null) li--;
@@ -174,9 +176,11 @@ function instrumentTables() {
       const m1 = windowStats(r, 21), m3 = windowStats(r, 63), all = windowStats(r, Infinity);
       const dd = isFlow(r) ? 'daily' : isStep(r) ? (r.freq === 'monthly' ? 'monthly' : r.freq === 'revised' ? 'revised' : 'policy') : r.asof ? `as of ${short(r.asof)}` : r.chg ?? '—';
       const cls = v => (v == null ? '' : v > 0 ? 'up' : v < 0 ? 'down' : '');
+      // Non-additive flows show the window mean in the instrument's own format.
+      const win = v => (v == null ? '—' : r.agg === 'mean' ? `avg ${esc(fmtValue(v, r))}` : fmtChange(v, r.unit));
       return `<tr><td>${esc(r.s)}${r.derived ? ' <span class="rv">RV</span>' : ''}</td><td class="num b">${esc(r.val)}</td>
         <td class="num ${r.chg && !r.asof ? (r.chg[0] === '+' ? 'up' : r.chg[0] === MINUS ? 'down' : '') : 'muted'}">${esc(dd)}</td>
-        <td class="num ${cls(m1.chg)}">${fmtChange(m1.chg, r.unit)}</td><td class="num ${cls(m3.chg)}">${fmtChange(m3.chg, r.unit)}</td>
+        <td class="num ${r.agg === 'mean' ? '' : cls(m1.chg)}">${win(m1.chg)}</td><td class="num ${r.agg === 'mean' ? '' : cls(m3.chg)}">${win(m3.chg)}</td>
         <td class="num">${esc(fmtValue(all.hi, r))}</td><td class="num">${esc(fmtValue(all.lo, r))}</td><td class="num">${Math.round(all.pos * 100)}%</td>
         <td class="num">${all.vol == null ? '—' : r.unit === '%' ? all.vol.toFixed(1) + '%' : fmtChange(all.vol, r.unit, r.unit === 'bp' ? 1 : 2).replace(/^\+/, '')}</td><td>${spark(r)}</td></tr>`;
     })).map((trs, k) => `<tbody class="keep"><tr class="sub"><td colspan="10">${esc(subs[k])}</td></tr>${trs.slice(0, 2).join('')}</tbody><tbody>${trs.slice(2).join('')}</tbody>`).join('');

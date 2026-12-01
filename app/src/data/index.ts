@@ -12,7 +12,7 @@ export interface Row {
   chg: string | null;
   fmt: string; dp: number;
   /** How the instrument moves: differences scaled into bp / pp / pt, or percent changes. */
-  mode: 'diff' | 'pct'; scale: number; unit: 'bp' | 'pp' | 'pt' | '%';
+  mode: 'diff' | 'pct'; scale: number; unit: 'bp' | 'pp' | 'pt' | '%' | 'σ';
   /** daily sessions, monthly prints / policy decisions / irregular revisions (steps), or flow: the value is itself a daily return or spread. */
   freq: 'daily' | 'monthly' | 'policy' | 'revised' | 'flow';
   /** First archive index with an observation. */
@@ -22,6 +22,14 @@ export interface Row {
   asof: string | null;
   /** ISO date the latest change is measured against, when that is not the previous edition. */
   chgRef?: string | null;
+  /** Operator-supplied calibration: reference levels (display units), a one-line summary, |z| tail thresholds [p95, p99],
+   *  and a band conditional on S&P down days (p10 / p50 when the S&P falls by `spx`% or more). */
+  refs?: { v: number; label: string }[];
+  calib?: string;
+  tails?: [number, number];
+  downDay?: { p10: number; p50: number; spx: number };
+  /** Flow series whose daily values do not add up: window statistics use the mean, not the sum. */
+  agg?: 'mean';
 }
 export interface Group { id: string; name: string; rows: Row[] }
 export interface Dim { name: string; tag: string; level: string; bd: number; data: string }

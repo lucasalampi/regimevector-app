@@ -56,7 +56,9 @@ export function InstrumentChart({ row, w, style, height, keys }: { row: Row; w: 
   const geo = useMemo(() => {
     const vals = s.slice(w.from, w.end + 1).filter((v): v is number => v != null);
     const flow = isFlow(row);
-    let lo = Math.min(...vals, ...(flow ? [0] : [])), hi = Math.max(...vals, ...(flow ? [0] : []));
+    // Calibration reference levels stay on the axis so the latest reading can be read against them.
+    const refV = (row.refs ?? []).map(r => r.v);
+    let lo = Math.min(...vals, ...refV, ...(flow ? [0] : [])), hi = Math.max(...vals, ...refV, ...(flow ? [0] : []));
     // Flat or near-flat series (policy settings that have not moved) still get a readable axis.
     const minSpan = 12 * 10 ** -Math.min(row.dp, 2);
     if (hi - lo < minSpan) { const mid = (hi + lo) / 2; lo = mid - minSpan / 2; hi = mid + minSpan / 2; }
@@ -166,6 +168,13 @@ export function InstrumentChart({ row, w, style, height, keys }: { row: Row; w: 
               {Math.abs(geo.y(v) - geo.y(last)) < 13 || (sy != null && Math.abs(geo.y(v) - sy) < 13) ? null : (
                 <SvgText x={width - 6} y={geo.y(v) + 3.5} fontSize={10} fontFamily={AXIS_FONT} fill={C.n500} textAnchor="end">{num(v, geo.ydp)}</SvgText>
               )}
+            </G>
+          ))}
+          {/* calibration reference levels */}
+          {(row.refs ?? []).map(r => (
+            <G key={r.label + r.v}>
+              <Line x1={PAD_L} x2={PAD_L + plotW} y1={geo.y(r.v)} y2={geo.y(r.v)} stroke={C.gold} strokeWidth={1} strokeDasharray="5 4" opacity={0.85} />
+              <SvgText x={PAD_L + plotW - 4} y={geo.y(r.v) - 3} fontSize={9} fontFamily={AXIS_FONT} fill={C.noticeInk} textAnchor="end">{r.label} {num(r.v, Math.min(row.dp, 2))}</SvgText>
             </G>
           ))}
           {geo.zero != null ? <Line x1={PAD_L} x2={PAD_L + plotW} y1={geo.zero} y2={geo.zero} stroke={C.a400} strokeWidth={1} /> : null}

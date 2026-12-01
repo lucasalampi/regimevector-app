@@ -2,7 +2,7 @@
 // never forecast. Units follow the instrument: yields in bp, probabilities / monthly prints in pp, prices in %.
 import { DATES, REGIMES, SERIES, TRANSMISSION, type Row } from '@/data';
 
-export type Unit = 'bp' | 'pp' | 'pt' | '%';
+export type Unit = 'bp' | 'pp' | 'pt' | '%' | 'σ';
 const MINUS = '−';
 
 /** One-period change in the instrument's own unit (bp / pp / pt as scaled differences, or %). */
@@ -28,7 +28,7 @@ export function flowStats(row: Row, w: Window): FlowStats | null {
 }
 
 export function fmtChange(v: number, unit: Unit, dpOverride?: number): string {
-  const dp = dpOverride ?? (unit === 'bp' ? 0 : unit === '%' ? 2 : 1);
+  const dp = dpOverride ?? (unit === 'bp' ? 0 : unit === '%' || unit === 'σ' ? 2 : 1);
   const r = +v.toFixed(dp);
   const sign = r > 0 ? '+' : r < 0 ? MINUS : '';
   return sign + Math.abs(r).toFixed(dp) + (unit === '%' ? '%' : unit === 'pt' ? ' pt' : unit);

@@ -64,7 +64,7 @@ const operands = e => {
 const num = v => (typeof v === 'number' && isFinite(v) ? v : null);
 /** Raw-value derived series: values only on editions that observed them. */
 function rawOp(e) {
-  if (e.op === 'coalesce') return eds.map(x => { for (const k of e.keys) { const v = num(x.assets?.[k]); if (v != null) return v; } return null; });
+  if (e.op === 'coalesce') return eds.map(x => { for (const k of e.keys) { const v = num(x.assets?.[k]); if (v != null) return v * (e.mult ?? 1); } return null; });
   if (e.op === 'breadth') return eds.map(x => {
     const adv = num(x.assets?.br_adv), dec = num(x.assets?.br_dec);
     // S&P 500 member counts only (about 500 names); the early four-index counts (about 1,500) are not comparable.
@@ -193,7 +193,7 @@ function moveOf(r) {
   }
 }
 function fmtMove(d, unit) {
-  const dp = unit === 'bp' ? 0 : unit === '%' ? 2 : 1;
+  const dp = unit === 'bp' ? 0 : unit === '%' || unit === 'σ' ? 2 : 1;
   const r = +d.toFixed(dp);
   return signed(r, Math.abs(r).toFixed(dp) + (unit === 'pt' ? ' pt' : unit));
 }
@@ -244,7 +244,7 @@ const groups = instruments.groups.map(g => ({
     let li = N - 1; while (li > 0 && s[li] == null) li--;
     const v = s[li];
     const freq = ['monthly', 'policy', 'revised', 'flow'].includes(r.freq) ? r.freq : 'daily';
-    const mv = moveOf(r);
+    const mv = { ...moveOf(r), ...(r.unit ? { unit: r.unit } : {}) };
     // Latest session move; archive *_prev fields win where they exist (they are the attested prior close).
     // Gappy raw-op series (breadth) compare with their last reading, and say which day that was.
     let prevI = N - 2;
@@ -262,6 +262,10 @@ const groups = instruments.groups.map(g => ({
       from: coverage[r.key], sub: r.sub ?? null, note, derived: !!r.expr,
       asof: staleAsof(r),
       chgRef: chg && prevI < N - 2 ? eds[prevI].date : null,
+      // Operator-supplied calibration (reference levels drawn on the chart, tail thresholds, conditional bands).
+      ...(r.refs ? { refs: r.refs } : {}), ...(r.calib ? { calib: r.calib } : {}), ...(r.tails ? { tails: r.tails } : {}), ...(r.downDay ? { downDay: r.downDay } : {}),
+      // Flow series whose daily values do not add up (z-scores, daily shares): window statistics use the mean.
+      ...(r.agg ? { agg: r.agg } : {}),
     };
   }),
 }));

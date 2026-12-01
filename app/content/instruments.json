@@ -575,6 +575,223 @@
           "sub": "Market structure"
         },
         {
+          "label": "PC1 variance share",
+          "key": "x_eq_ar1",
+          "fmt": "prob",
+          "dp": 1,
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_ar1"
+            ],
+            "mult": 100
+          },
+          "refs": [
+            {
+              "v": 86.8,
+              "label": "p95"
+            },
+            {
+              "v": 69.7,
+              "label": "p50"
+            },
+            {
+              "v": 54.5,
+              "label": "p05"
+            },
+            {
+              "v": 44.8,
+              "label": "2005–25 min"
+            }
+          ],
+          "calib": "2005–2025: p05 54.5% · p50 69.7% · p95 86.8%; 2026 broke below the previous all-time minimum, 44.8%.",
+          "note": "First-factor variance share: λ₁ ÷ total variance across the ten sector ETFs. How much of sector variance one market factor explains; low means sectors are moving on their own. Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026."
+        },
+        {
+          "label": "PC2 variance share",
+          "key": "x_eq_ar2",
+          "fmt": "prob",
+          "dp": 1,
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_ar2"
+            ],
+            "mult": 100
+          },
+          "refs": [
+            {
+              "v": 25.8,
+              "label": "2005–25 max"
+            },
+            {
+              "v": 21.2,
+              "label": "p95"
+            },
+            {
+              "v": 10.7,
+              "label": "p50"
+            }
+          ],
+          "calib": "2005–2025: p50 10.7% · p95 21.2% · max 25.8%.",
+          "note": "Second-factor variance share: λ₂ ÷ total. In 2026 this factor is technology against defensives; before 2026 it was not one consistent thing. Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026."
+        },
+        {
+          "label": "PC1 move (market), z",
+          "key": "x_eq_z1",
+          "fmt": "level",
+          "dp": 2,
+          "freq": "flow",
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_z1"
+            ]
+          },
+          "refs": [
+            {
+              "v": 3.104,
+              "label": "p99"
+            },
+            {
+              "v": 2.015,
+              "label": "p95"
+            },
+            {
+              "v": -2.015,
+              "label": "p95"
+            },
+            {
+              "v": -3.104,
+              "label": "p99"
+            }
+          ],
+          "tails": [
+            2.015,
+            3.104
+          ],
+          "calib": "2005–2025: |z| p95 2.015 · p99 3.104.",
+          "note": "The day’s move on PC1, the market factor, standardized. Sign: the PC1 loadings sum to a positive number, so positive is a market-wide up day; PC1 correlates 0.877 with SPY. Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026.",
+          "unit": "σ",
+          "agg": "mean"
+        },
+        {
+          "label": "PC2 move (tech vs defensives), z",
+          "key": "x_eq_z2",
+          "fmt": "level",
+          "dp": 2,
+          "freq": "flow",
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_z2"
+            ]
+          },
+          "refs": [
+            {
+              "v": 2.796,
+              "label": "p99"
+            },
+            {
+              "v": 1.955,
+              "label": "p95"
+            },
+            {
+              "v": -1.955,
+              "label": "p95"
+            },
+            {
+              "v": -2.796,
+              "label": "p99"
+            }
+          ],
+          "tails": [
+            1.955,
+            2.796
+          ],
+          "calib": "2005–2025: |z| p95 1.955 · p99 2.796.",
+          "note": "The day’s move on PC2, standardized. Sign: XLK positive, so positive means technology outperforming defensives in the current window. Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026.",
+          "unit": "σ",
+          "agg": "mean"
+        },
+        {
+          "label": "PC3 move (energy), z",
+          "key": "x_eq_z3",
+          "fmt": "level",
+          "dp": 2,
+          "freq": "flow",
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_z3"
+            ]
+          },
+          "refs": [
+            {
+              "v": 2.851,
+              "label": "p99"
+            },
+            {
+              "v": 2.023,
+              "label": "p95"
+            },
+            {
+              "v": -2.023,
+              "label": "p95"
+            },
+            {
+              "v": -2.851,
+              "label": "p99"
+            }
+          ],
+          "tails": [
+            2.023,
+            2.851
+          ],
+          "calib": "2005–2025: |z| p95 2.023 · p99 2.851.",
+          "note": "The day’s move on PC3, standardized. Sign: XLE positive; PC3 is essentially energy (0.93 loading). Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026.",
+          "unit": "σ",
+          "agg": "mean"
+        },
+        {
+          "label": "Market-factor share of the day",
+          "key": "x_eq_s1",
+          "fmt": "prob",
+          "dp": 0,
+          "freq": "flow",
+          "sub": "Factor structure (EQ-1.0)",
+          "expr": {
+            "op": "coalesce",
+            "keys": [
+              "eq_s1"
+            ],
+            "mult": 100
+          },
+          "refs": [
+            {
+              "v": 86.9,
+              "label": "down-day p50"
+            },
+            {
+              "v": 56.5,
+              "label": "down-day p10"
+            }
+          ],
+          "downDay": {
+            "p10": 56.5,
+            "p50": 86.9,
+            "spx": -1
+          },
+          "calib": "2005–2025, on days the S&P (SPY) fell 1% or more: p10 56.5% · p50 86.9%. No unconditional calibration was supplied.",
+          "note": "Squared PC1 projection ÷ squared length of the day’s return vector: the share of that day’s sector movement explained by the market factor (0–100%). Low means a narrow, rotational session; high means a broad, market-wide one. Values: archive EQ-1.0 layer (eqpca-1.0, PROPOSED), first published 19 Nov. Definitions and 2005–2025 calibration: operator-supplied, 1 Dec 2026.",
+          "agg": "mean"
+        },
+        {
           "label": "TSX in USD",
           "key": "x_tsxusd",
           "fmt": "index",
@@ -1312,19 +1529,5 @@
     "Dollar Regime": "dxy",
     "Market Structure": "x_spx200"
   },
-  "pending": [
-    {
-      "id": "eq10",
-      "t": "EQ-1.0 factor fields awaiting definitions",
-      "b": "Published by the archive (PROPOSED, status ELIGIBLE) without definitions or units, so they are not instrumented; supply definitions to add them to Drill-down.",
-      "fields": [
-        "eq_ar1",
-        "eq_ar2",
-        "eq_z1",
-        "eq_z2",
-        "eq_z3",
-        "eq_s1"
-      ]
-    }
-  ]
+  "pending": []
 }
