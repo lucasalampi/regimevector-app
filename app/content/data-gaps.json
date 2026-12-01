@@ -63,7 +63,7 @@
     "2026-12-01": {
       "edition": 134,
       "archive": "macro_archive_2026-12-01.json",
-      "instruments": 127,
+      "instruments": 129,
       "items": [
         {
           "id": "stale-2026-11-30",
@@ -116,6 +116,25 @@
             "credit_hy_oas"
           ],
           "severity": "medium"
+        },
+        {
+          "id": "monthly-stale",
+          "t": "2 monthly prints unchanged for over 35 days",
+          "b": "CPI YoY: 3.7 since 14 Oct (48 days) · Core CPI YoY: 2.6 since 14 Oct (48 days). Either the release was skipped or the archive is carrying an old figure; confirm the latest print.",
+          "links": [
+            "cpi_yoy",
+            "core_cpi_yoy"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "archive-corrections",
+          "t": "2 corrections stated by the archive",
+          "b": "ism_employment: ISM employment had been carried at 48.6; corrected to the November print 54.2 from Ed 134 · ust_side: r133a: usy5 4.76 -> 4.89 and us_2s10s_bp 19 -> 22 (Dec-1 Treasury par row; both had carried from Nov-30 in the side file; operator 2026-12-01 18:32 ET).",
+          "links": [
+            "ism_employment"
+          ],
+          "severity": "low"
         },
         {
           "id": "revisions",

@@ -72,11 +72,13 @@ Equities,Relative performance,Russell 2000 / Dow,x_rel_russell2k_dow,yes,95.6251
 Equities,Relative performance,Dow / TSX (USD),x_rel_dow_tsxusd,yes,102.476603,%,+0.09%,,2.3334,2.0966,105.682138,98.654689,0.5439,11.3251,annualised %,2026-05-22,daily,"Dow against the TSX in USD. Ratio of the two index levels, rebased to 100 at the first common edition; rising = the first outperforms."
 Equities,Relative performance,Nasdaq / TSX (USD),x_rel_nasdaq_tsxusd,yes,95.797204,%,+1.18%,,2.9284,0.6077,106.092431,90.506414,0.3395,19.8175,annualised %,2026-05-22,daily,"Nasdaq against the TSX in USD. Ratio of the two index levels, rebased to 100 at the first common edition; rising = the first outperforms."
 Equities,Relative performance,Russell 2000 / TSX (USD),x_rel_russell2k_tsxusd,yes,97.993364,%,+0.41%,,2.9581,-0.3796,106.950774,92.369704,0.3857,13.4684,annualised %,2026-05-22,daily,"Small caps against the TSX in USD. Ratio of the two index levels, rebased to 100 at the first common edition; rising = the first outperforms."
-Inflation,Prints,CPI YoY,cpi_yoy,no,3.7,pp,,,0.0000,0.3000,4.2,3.4,0.3750,,per-session pp,2026-05-21,monthly,
-Inflation,Prints,Core CPI YoY,core_cpi_yoy,no,2.6,pp,,,0.0000,0.1000,2.9,2.4,0.4000,,per-session pp,2026-05-21,monthly,
-Inflation,Prints,Core PCE YoY,core_pce_yoy,no,3.3,pp,,,0.2000,0.0000,3.4,3,0.7500,,per-session pp,2026-05-21,monthly,
-Inflation,Prints,PPI YoY,ppi_yoy,no,6.3,pp,,,0.0000,-0.2000,6.5,5.4,0.8182,,per-session pp,2026-05-21,monthly,
-Inflation,Prints,ISM Prices,ism_prices,no,70.2,pt,,,-5.0000,-11.9000,84.6,70.2,0.0000,,per-session pt,2026-05-21,monthly,
+Macro,Inflation,CPI YoY,cpi_yoy,no,3.7,pp,,,0.0000,0.3000,4.2,3.4,0.3750,,per-session pp,2026-05-21,monthly,
+Macro,Inflation,Core CPI YoY,core_cpi_yoy,no,2.6,pp,,,0.0000,0.1000,2.9,2.4,0.4000,,per-session pp,2026-05-21,monthly,
+Macro,Inflation,Core PCE YoY,core_pce_yoy,no,3.3,pp,,,0.2000,0.0000,3.4,3,0.7500,,per-session pp,2026-05-21,monthly,
+Macro,Inflation,PPI YoY,ppi_yoy,no,6.3,pp,,,0.0000,-0.2000,6.5,5.4,0.8182,,per-session pp,2026-05-21,monthly,
+Macro,Inflation,ISM Prices,ism_prices,no,70.2,pt,,,-5.0000,-11.9000,84.6,70.2,0.0000,,per-session pt,2026-05-21,monthly,
+Macro,Activity,ISM Manufacturing,ism_mfg,no,55.4,pt,,,-0.1000,1.4000,55.5,52.7,0.9643,,per-session pt,2026-05-21,monthly,"ISM manufacturing PMI, headline. 50 separates expansion from contraction. Steps at each print recorded in the archive."
+Macro,Activity,ISM Employment,ism_employment,no,54.2,pt,,,5.6000,5.6000,54.2,46.4,1.0000,,per-session pt,2026-05-21,monthly,"ISM manufacturing employment index. The archive carried this field at 48.6 from 1 Jun until Edition 134 (1 Dec), when it was corrected to the November print 54.2; the archive notes give October's actual as 52.4. Values between those dates are the carried figure, not monthly prints."
 Commodities,Energy,WTI reference,wti,no,87.2,%,+4.95%,,-10.5916,-3.9224,105.83,67.2,0.5177,49.5661,annualised %,2026-05-21,daily,
 Commodities,Energy,Brent Jan,brent,no,94.79,%,-0.91%,,-9.5256,-0.0738,116.72,70.8,0.5224,48.0007,annualised %,2026-05-21,daily,
 Commodities,Energy,Henry Hub gas,cmd_snap_hh,no,3.49,%,+3.25%,,8.7227,8.7227,3.49,3.13,1.0000,70.4763,annualised %,2026-11-09,daily,"US natural gas, $/MMBtu. OilPriceAPI market snapshot captured each evening; in the archive from 9 Nov."

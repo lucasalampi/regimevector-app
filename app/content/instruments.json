@@ -927,7 +927,7 @@
     },
     {
       "id": "inflation",
-      "name": "Inflation",
+      "name": "Macro",
       "rows": [
         {
           "label": "CPI YoY",
@@ -935,7 +935,7 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Prints"
+          "sub": "Inflation"
         },
         {
           "label": "Core CPI YoY",
@@ -943,7 +943,7 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Prints"
+          "sub": "Inflation"
         },
         {
           "label": "Core PCE YoY",
@@ -951,7 +951,7 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Prints"
+          "sub": "Inflation"
         },
         {
           "label": "PPI YoY",
@@ -959,7 +959,7 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Prints"
+          "sub": "Inflation"
         },
         {
           "label": "ISM Prices",
@@ -967,7 +967,25 @@
           "fmt": "level",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Prints"
+          "sub": "Inflation"
+        },
+        {
+          "label": "ISM Manufacturing",
+          "key": "ism_mfg",
+          "fmt": "level",
+          "dp": 1,
+          "freq": "monthly",
+          "sub": "Activity",
+          "note": "ISM manufacturing PMI, headline. 50 separates expansion from contraction. Steps at each print recorded in the archive."
+        },
+        {
+          "label": "ISM Employment",
+          "key": "ism_employment",
+          "fmt": "level",
+          "dp": 1,
+          "freq": "monthly",
+          "sub": "Activity",
+          "note": "ISM manufacturing employment index. The archive carried this field at 48.6 from 1 Jun until Edition 134 (1 Dec), when it was corrected to the November print 54.2; the archive notes give October's actual as 52.4. Values between those dates are the carried figure, not monthly prints."
         }
       ]
     },

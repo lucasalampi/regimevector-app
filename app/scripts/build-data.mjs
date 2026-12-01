@@ -328,6 +328,25 @@ if (typeof A.cmd_eia_lag_bd === 'number' && A.cmd_eia_lag_bd > 5) flags.push(`EI
 if (typeof A.hormuz_canonical_age_bd === 'number' && A.hormuz_canonical_age_bd > 5) flags.push(`Hormuz canonical series ${A.hormuz_canonical_age_bd} business days old (${A.hormuz_status ?? 'carried'}); the disruption instrument holds its last print`);
 if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Credit OAS lag ${A.credit_lag_bd} business day${A.credit_lag_bd > 1 ? 's' : ''} (source publishes T+2)`);
 if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.', [rowDef.hormuz_disruption_pct, rowDef.credit_hy_oas].filter(Boolean).map(r => flat.find(x => x.k === r.key)).filter(Boolean), 'medium');
+// 5a. Monthly prints not refreshed: a monthly series whose value has not changed for more than 35 days
+// has probably missed a print (the archive carried ISM employment at 48.6 from Jun to Dec this way).
+{
+  const lastT = Date.parse(last.date), stale = [];
+  for (const r of flat.filter(x => x.freq === 'monthly')) {
+    const s = series[r.k] ?? [];
+    let i = s.length - 1;
+    if (s[i] == null) continue;
+    while (i > 0 && s[i - 1] === s[i]) i--;
+    const days = Math.round((lastT - Date.parse(eds[i].date)) / 864e5);
+    if (days > 35) stale.push({ r, since: eds[i].date, days });
+  }
+  if (stale.length) add('monthly-stale', `${stale.length} monthly print${stale.length > 1 ? 's' : ''} unchanged for over 35 days`,
+    stale.map(x => `${x.r.s}: ${x.r.v} since ${shortDate(x.since)} (${x.days} days)`).join(' · ') + '. Either the release was skipped or the archive is carrying an old figure; confirm the latest print.', stale.map(x => x.r), 'medium');
+  // Corrections the archive states in its own *_correction fields on the latest edition.
+  const notes = Object.entries(A).filter(([k, v]) => k.endsWith('_correction') && typeof v === 'string' && v);
+  if (notes.length) add('archive-corrections', `${notes.length} correction${notes.length > 1 ? 's' : ''} stated by the archive`,
+    notes.map(([k, v]) => `${k.replace(/_correction$/, '')}: ${v}`).join(' · ') + '.', notes.map(([k]) => flat.find(r => r.k === k.replace(/_correction$/, ''))).filter(Boolean), 'low');
+}
 // Archive fields each instrument reads (through derived expressions), for checks 5b and 6.
 const leafFields = (k, seen = new Set()) => {
   if (seen.has(k)) return [];

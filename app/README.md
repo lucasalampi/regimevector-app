@@ -66,7 +66,7 @@ content/events.json, positioning.json   ─┘                           assets/
 - **From the archive:** levels and daily changes, every archived edition (132 as of 27 Nov) as history for every chart, regime runs for the shading, the seven dimensions with boundary distances, scenario weights, both view texts, tenure and the weakest boundary. The transmission matrix is computed from the last 60 editions of daily changes: yield and OAS changes are differences, the rest are percent changes.
 - **Editorial content:** `content/` holds what the archive does not: driver lists, the event feed, the research catalogue, issuers and the weekly positioning book.
 
-**Coverage is never invented.** Values carry forward across a missing edition, but an instrument's history starts at its first observation. GBP/USD, for example, starts on 2 Sep 2026 (edition 72), and the chart marks the earlier stretch "Not in archive". Monthly releases (CPI, core CPI, core PCE, PPI, ISM prices) are tagged `freq: monthly` in `content/instruments.json`: they draw as steps and skip per-session statistics.
+**Coverage is never invented.** Values carry forward across a missing edition, but an instrument's history starts at its first observation. GBP/USD, for example, starts on 2 Sep 2026 (edition 72), and the chart marks the earlier stretch "Not in archive". Monthly releases (CPI, core CPI, core PCE, PPI, ISM prices, ISM manufacturing, ISM employment) are tagged `freq: monthly` in `content/instruments.json`: they draw as steps and skip per-session statistics.
 
 **Instruments (127)** live in `content/instruments.json`, grouped into sections:
 
@@ -75,7 +75,7 @@ content/events.json, positioning.json   ─┘                           assets/
 | Rates | Treasury curve (3M, 2Y, 5Y, 10Y, 30Y; 2s10s, 10s30s, 2s10s30s fly, 3M–10Y, 5s30s) · Policy (Fed funds, Dec hike odds, 2Y − Fed funds) · Real rates (real policy rate = Fed funds − core PCE; real 10Y proxy = US 10Y − core PCE) · Credit (HY/IG/CCC OAS, HY − IG, HYG) · Canada (2Y, 10Y, 2s10s) |
 | FX | Dollar · Majors · Differentials (Canada − US 2Y/10Y, Fed − BoC policy) · G10 rate differentials (ECB, BoE, SNB, RBA, Norges Bank, Riksbank policy minus Fed; euro area, UK, Japan, Australia, Norway, Sweden 10Y minus US 10Y; G10 layer from 9 Nov) |
 | Equities | Indices · Volatility · Market structure (S&P vs 200-day, S&P from 52-week high, RSP / SPY relative, RSP − S&P daily spread, S&P 500 % advancing and A/D ratio, SPY) · Factor structure (EQ-1.0: PC1 / PC2 variance shares, PC1–PC3 daily z, market-factor share of the day) · Relative performance (TSX in USD; all 10 pairs across S&P 500, Nasdaq, Dow, Russell 2000 and TSX in USD) |
-| Inflation | Prints (CPI, core CPI, core PCE, PPI, ISM prices) |
+| Macro | Inflation (CPI, core CPI, core PCE, PPI, ISM prices) · Activity (ISM manufacturing, ISM employment; the employment note records the archive's 48.6 carry, Jun–Nov, corrected in Edition 134) |
 | Commodities | Energy (WTI, Brent Jan, Henry Hub, TTF, Hormuz disruption) · Scenario weights (the four cells of the matrix in force, in SN-1.0 order, full history) · Metals (gold, silver, copper) · Sleeves (broad PDBC; equal-weight energy, precious, base-metals, agriculture) · Breadth (ETFs % advancing, sleeves above 9 Nov level, leader − laggard sleeve) · Relative performance (each sleeve vs broad, base vs precious, oil vs gold, XLE vs USO, XME vs DBB, commodities vs S&P 500) · Ratios (gold/silver, copper/gold, Brent − WTI, 3-2-1 crack) · ETF closes (16) |
 
 **Derived instruments** are built edition by edition from archive fields. An `expr` sets the formula: spread, fly, pctvs (percent versus), rel (relative, rebased to 100), basket (equal-weight daily returns, compounded, 100 = first full close), advshare (% of members up on the day) or abovebase (% of indices above 100). They are marked "RV" in the app.
@@ -151,6 +151,8 @@ Checks:
 - **Short history:** instruments with under three months of archive.
 - **Archive source flags:** EIA reconciliation lag, Hormuz canonical-series age, credit OAS lag.
 - **Curve check (Action):** the structured Treasury fields (3M, 2Y, 5Y, 10Y, 30Y) against the official par curve the archive quotes in its own notes. A mismatch means a field was not updated; the app keeps the archived field and says so until the archive is corrected (first catch: 1 Dec, US 5Y carried at 4.76 against 4.89, corrected in the reissued archive as r133a).
+- **Monthly prints unchanged for over 35 days (Watch):** a monthly series whose value has not moved in 35 days has probably missed a print or is being carried (on 1 Dec: CPI and core CPI, since no October CPI was published).
+- **Corrections stated by the archive:** any `*_correction` field on the latest edition (1 Dec: ISM employment, and the 5Y/2s10s side-file fix r133a).
 - **Revisions and late fills:** with the previous archive in `project/uploads`, the two archives are compared field by field for every archive field an instrument reads (through derived expressions too). Changed values are revisions; values that were empty and are now present are late fills. Without a previous archive it falls back to correction-log entries dated before the edition.
 - **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (none at present; the EQ-1.0 factors were defined on 1 Dec).
 
