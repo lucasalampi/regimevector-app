@@ -328,12 +328,67 @@ if (typeof A.cmd_eia_lag_bd === 'number' && A.cmd_eia_lag_bd > 5) flags.push(`EI
 if (typeof A.hormuz_canonical_age_bd === 'number' && A.hormuz_canonical_age_bd > 5) flags.push(`Hormuz canonical series ${A.hormuz_canonical_age_bd} business days old (${A.hormuz_status ?? 'carried'}); the disruption instrument holds its last print`);
 if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Credit OAS lag ${A.credit_lag_bd} business day${A.credit_lag_bd > 1 ? 's' : ''} (source publishes T+2)`);
 if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.', [rowDef.hormuz_disruption_pct, rowDef.credit_hy_oas].filter(Boolean).map(r => flat.find(x => x.k === r.key)).filter(Boolean), 'medium');
-// 6. Revisions logged in the latest edition that touch instrumented fields.
-const instrumented = new Set(flat.map(r => r.k));
-// Only corrections that revise an earlier edition's value (the log also records the day's own updates).
-const revs = (last.corrections ?? []).filter(c => instrumented.has(c.field) && c.date && c.date < last.date);
-if (revs.length) add('revisions', `${revs.length} revision${revs.length > 1 ? 's' : ''} to instrumented fields`,
-  revs.map(c => `${flat.find(r => r.k === c.field)?.s ?? c.field}: ${c.old} → ${c.new}${c.date && c.date !== last.date ? ` (${shortDate(c.date)})` : ''}`).join(' · ') + '.', revs.map(c => flat.find(r => r.k === c.field)).filter(Boolean), 'low');
+// Archive fields each instrument reads (through derived expressions), for checks 5b and 6.
+const leafFields = (k, seen = new Set()) => {
+  if (seen.has(k)) return [];
+  seen.add(k);
+  const r = rowDef[k];
+  if (!r?.expr) return [k];
+  return operands(r.expr).flat().filter(Boolean).flatMap(x => leafFields(x, seen));
+};
+const usedBy = {};
+for (const r of flat) for (const f of leafFields(r.k)) (usedBy[f] ??= []).push(r);
+// 5b. Structured Treasury fields against the official par curve the archive quotes in its own notes
+// ("Treasury par curve … OFFICIAL …: 1M 4.30, 3M 4.32, …"). A mismatch means a field was not updated;
+// the app keeps showing the structured field (the archived value) and this item says so.
+{
+  const notes = typeof A.notes === 'string' ? A.notes : '';
+  const m = notes.match(/Treasury par curve[^:]*OFFICIAL[^:]*:\s*([^;]*(?:;[^;]*)?)/);
+  if (m) {
+    const quoted = Object.fromEntries([...m[1].matchAll(/\b(\d+[MY])\s+(\d+\.\d+)/g)].map(x => [x[1], +x[2]]));
+    const fields = { '3M': 'usy3m', '2Y': 'usy2', '5Y': 'usy5', '10Y': 'usy10', '30Y': 'usy30' };
+    const off = Object.entries(fields).filter(([t, f]) => quoted[t] != null && typeof A[f] === 'number' && Math.abs(quoted[t] - A[f]) > 0.005)
+      .map(([t, f]) => ({ t, f, field: A[f], note: quoted[t], prev: eds[eds.length - 2]?.assets?.[f] }));
+    if (off.length) add('curve-check', `${off.length} Treasury field${off.length > 1 ? 's' : ''} disagree${off.length > 1 ? '' : 's'} with the official curve in the archive notes`,
+      off.map(o => `${flat.find(r => r.k === o.f)?.s ?? o.f}: field ${o.field.toFixed(2)}${o.prev === o.field ? ' (same as the prior edition)' : ''}, notes ${o.note.toFixed(2)}`).join(' · ') +
+      `. The app shows the archived field; derived spreads using it (e.g. 5s30s) inherit the difference. Correct the field in the archive to resolve.`,
+      off.flatMap(o => usedBy[o.f] ?? []), 'high');
+  }
+}
+// 6. Revisions to earlier editions. With the previous archive on disk, compare the two archives field by
+// field for every archive field an instrument reads: changed values are revisions, values that were empty
+// and are now present are late fills. Without it, fall back to the correction log (entries dated earlier).
+const label = f => (usedBy[f].find(r => r.k === f)?.s ?? `${f} (${usedBy[f].map(r => r.s).join(', ')})`).replace(/ \(\d{1,2} [A-Z][a-z]{2}\)$/, '');
+const prevArchivePath = (() => {
+  const dir = path.dirname(archivePath);
+  const hits = fs.readdirSync(dir).filter(f => /^macro_archive_.*\.json$/.test(f)).sort();
+  const i = hits.indexOf(path.basename(archivePath));
+  return i > 0 ? path.join(dir, hits[i - 1]) : null;
+})();
+if (prevArchivePath) {
+  const prevByDate = Object.fromEntries(readJson(prevArchivePath).editions.map(e => [e.date, e]));
+  const revised = [], filled = [];
+  for (const e of eds) {
+    const p = prevByDate[e.date];
+    if (!p || e.date >= last.date) continue;
+    for (const f of Object.keys(usedBy)) {
+      const o = p.assets?.[f], n = e.assets?.[f];
+      if (typeof n !== 'number') continue;
+      if (typeof o === 'number' && o !== n) revised.push({ f, d: e.date, o, n });
+      else if (o == null) filled.push({ f, d: e.date, n });
+    }
+  }
+  const rowsOf = xs => [...new Set(xs.flatMap(x => usedBy[x.f]))];
+  const since = `since ${path.basename(prevArchivePath)}`;
+  if (revised.length) add('revisions', `${revised.length} archived value${revised.length > 1 ? 's' : ''} revised in earlier editions`,
+    `Changed ${since}: ` + revised.map(x => `${label(x.f)} ${shortDate(x.d)}: ${x.o} → ${x.n}`).join(' · ') + '. Charts and statistics use the revised values.', rowsOf(revised), 'low');
+  if (filled.length) add('fills', `${filled.length} earlier reading${filled.length > 1 ? 's' : ''} filled late`,
+    `Empty in the previous archive, now recorded (${since}): ` + filled.map(x => `${label(x.f)} ${shortDate(x.d)}: ${x.n}`).join(' · ') + '.', rowsOf(filled), 'low');
+} else {
+  const revs = (last.corrections ?? []).filter(c => usedBy[c.field] && c.date && c.date < last.date);
+  if (revs.length) add('revisions', `${revs.length} revision${revs.length > 1 ? 's' : ''} to instrumented fields`,
+    revs.map(c => `${label(c.field)}: ${c.old} → ${c.new} (${shortDate(c.date)})`).join(' · ') + '.', revs.flatMap(c => usedBy[c.field]), 'low');
+}
 // 7. Archive fields waiting on definitions before they can be instrumented.
 for (const pdg of instruments.pending ?? []) {
   const have = pdg.fields.filter(f => eds.some(e => e.assets?.[f] != null));

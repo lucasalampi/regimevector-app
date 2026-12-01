@@ -150,7 +150,8 @@ Checks:
 - **Frozen feeds:** daily series with the same archived value on 5+ consecutive editions.
 - **Short history:** instruments with under three months of archive.
 - **Archive source flags:** EIA reconciliation lag, Hormuz canonical-series age, credit OAS lag.
-- **Revisions:** corrections that revise an earlier edition's value of an instrumented field.
+- **Curve check (Action):** the structured Treasury fields (3M, 2Y, 5Y, 10Y, 30Y) against the official par curve the archive quotes in its own notes. A mismatch means a field was not updated; the app keeps the archived field and says so until the archive is corrected (first catch: 1 Dec, US 5Y carried at 4.76 against 4.89, corrected in the reissued archive as r133a).
+- **Revisions and late fills:** with the previous archive in `project/uploads`, the two archives are compared field by field for every archive field an instrument reads (through derived expressions too). Changed values are revisions; values that were empty and are now present are late fills. Without a previous archive it falls back to correction-log entries dated before the edition.
 - **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (none at present; the EQ-1.0 factors were defined on 1 Dec).
 
 ## Events and the mid-day note

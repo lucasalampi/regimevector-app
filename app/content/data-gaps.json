@@ -59,6 +59,97 @@
           "severity": "medium"
         }
       ]
+    },
+    "2026-12-01": {
+      "edition": 134,
+      "archive": "macro_archive_2026-12-01.json",
+      "instruments": 127,
+      "items": [
+        {
+          "id": "stale-2026-11-30",
+          "t": "10 instruments carried from 30 Nov",
+          "b": "Not re-observed in Edition 134 (1 Dec); the app shows \"as of 30 Nov\" and no daily move: HY OAS (30 Nov), IG OAS, CCC OAS, HY − IG, Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y, Silver.",
+          "links": [
+            "credit_hy_oas",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "x_hyig",
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "holes",
+          "t": "2 instruments with missing sessions (last 21)",
+          "b": "S&P 500 % advancing: 9 Nov, 11 Nov, 12 Nov, 24 Nov · S&P 500 A/D ratio: 9 Nov, 11 Nov, 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "links": [
+            "x_pctadv",
+            "x_adratio"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "history",
+          "t": "68 instruments with under 3 months of history",
+          "b": "from 26 Oct (1): SPY · from 2 Nov (2): RSP / SPY relative, RSP − S&P (daily) · from 5 Nov (2): S&P 500 % advancing, S&P 500 A/D ratio · from 9 Nov (51): ECB − Fed, BoE − Fed, SNB − Fed, RBA − Fed, Norges Bank − Fed, Riksbank − Fed and 45 more · from 10 Nov (6): US 3M, US 5Y, 3M–10Y, 5s30s, Commodity ETFs % advancing, Sleeves above 9 Nov level · from 19 Nov (6): PC1 variance share, PC2 variance share, PC1 move (market), z, PC2 move (tech vs defensives), z, PC3 move (energy), z, Market-factor share of the day. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.",
+          "links": [
+            "usy3m",
+            "usy5",
+            "x_us3m10y",
+            "x_us5s30s",
+            "x_pol_ea",
+            "x_pol_gb",
+            "x_pol_ch",
+            "x_pol_au"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "flags",
+          "t": "Archive source flags",
+          "b": "EIA reconciliation leg 20 business days stale (as of 2026-11-03); EIA spot fields are not instrumented for that reason · Hormuz canonical series 14 business days old (CANONICAL_CARRIED_RULE6_GUARD); the disruption instrument holds its last print · Credit OAS lag 1 business day (source publishes T+2).",
+          "links": [
+            "hormuz_disruption_pct",
+            "credit_hy_oas"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "revisions",
+          "t": "7 archived values revised in earlier editions",
+          "b": "Changed since macro_archive_2026-11-30.json: HY OAS 30 Nov: 368 → 360 · IG OAS 30 Nov: 97 → 96 · CCC OAS 30 Nov: 1409 → 1371 · DXY 30 Nov: 104.44 → 104.39 · TSX 30 Nov: 34950.81 → 34950.8 · Silver 30 Nov: 43.74 → 42.95 · Gold / silver ratio 30 Nov: 83 → 84.5. Charts and statistics use the revised values.",
+          "links": [
+            "credit_hy_oas",
+            "x_hyig",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "dxy",
+            "tsx",
+            "x_tsxusd",
+            "x_rel_tsxusd_spx"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "fills",
+          "t": "9 earlier readings filled late",
+          "b": "Empty in the previous archive, now recorded (since macro_archive_2026-11-30.json): Canada 2Y 30 Nov: 3.3 · Canada 10Y 30 Nov: 3.7 · Canada 2s10s 30 Nov: 40 · Canada − US 2Y 30 Nov: -144 · Canada − US 10Y 30 Nov: -123 · br_rsp_pct (RSP / SPY relative) 30 Nov: -0.31 · br_rsp_minus_spx_bp (RSP − S&P (daily)) 30 Nov: -96 · br_adv (S&P 500 % advancing, S&P 500 A/D ratio) 30 Nov: 187 · br_dec (S&P 500 % advancing, S&P 500 A/D ratio) 30 Nov: 313.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y",
+            "x_rsprel",
+            "x_rspspx",
+            "x_pctadv"
+          ],
+          "severity": "low"
+        }
+      ]
     }
   }
 }

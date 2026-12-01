@@ -71,5 +71,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.4 (+0.41% d/d)"
     }
+  },
+  "2026-12-01": {
+    "drivers": [
+      {
+        "t": "Oil +4.9%; ten-year above 5%",
+        "b": "January WTI 86.41 (+4.01); reference 87.20, $2.80 below $90. Brent rolls to February, 94.79. ISM 55.4, employment 54.2 (highest since Aug 2022). 2Y 4.84 (+10bp), 10Y 5.06 (+13bp), 30Y 5.41; 2s10s 22bp."
+      },
+      {
+        "t": "Chip-led, narrow rally",
+        "b": "S&P +0.81% to 7,404.20, 0.72% above its 200-day (first close above since 16 Nov); Nasdaq +1.31% on Nvidia, SMH +4.0%; 233 advancers / 251 decliners, equal-weight 40bp behind. VIX 19.26."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · gate 35/35 PASS · revision #28 held (10/8/72/10) · quiet 0/10 · record 123/7/6/0 · Kuwait flag: repeat class indicated (operator to close).",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.8 (+0.35% d/d)"
+    }
   }
 }

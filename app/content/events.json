@@ -2,6 +2,96 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "p1",
+      "type": "Event",
+      "t": "Back above the 200-day, label held",
+      "b": "Disinflation / Hawkish Pivot holds for a sixteenth session with no tag changes. S&P 7,404.20, 0.72% above its 200-day, the first close above since 16 Nov. VIX 19.26, its first close under 20 in this run.",
+      "theme": "equity",
+      "date": "2026-12-01",
+      "links": [
+        "x_spx200",
+        "vix"
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "Event",
+      "t": "Narrow again: 233 up, 251 down",
+      "b": "Nasdaq +1.31% on Nvidia and chips (SMH +4.0%); equal-weight 40bp behind the cap-weighted index; health care and staples fell. Monday’s count is now recorded: 187 up, 313 down.",
+      "theme": "equity",
+      "date": "2026-12-01",
+      "links": [
+        "x_pctadv",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "p3",
+      "type": "Policy",
+      "t": "Ten-year closes above 5%",
+      "b": "ISM 55.4 (55.0 expected), employment 54.2, prices 70.2. 2Y 4.84 (+10bp), 10Y 5.06 (+13bp), 30Y 5.41 (+10bp); 2s10s 22bp. December 9 hike nearly fully priced ahead of Friday’s jobs report.",
+      "theme": "policy",
+      "date": "2026-12-01",
+      "links": [
+        "usy10",
+        "x_us2s10s"
+      ]
+    },
+    {
+      "id": "p4",
+      "type": "Event",
+      "t": "High-yield spreads 8bp tighter",
+      "b": "HY OAS 3.60% as of 30 Nov; the credit layer now reads STABLE and confirmation MIXED.",
+      "theme": "credit",
+      "date": "2026-12-01",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "p5",
+      "type": "Event",
+      "t": "Dollar index 104.76",
+      "b": "Dollar Regime stays USD strong. Monday’s close was reconciled to 104.39 from 104.44.",
+      "theme": "fx",
+      "date": "2026-12-01",
+      "links": [
+        "dxy"
+      ]
+    },
+    {
+      "id": "p6",
+      "type": "Event",
+      "t": "Oil jumps 4.9%; $2.80 from $90",
+      "b": "January WTI 86.41 (+4.01), February 85.23; reference 87.20. A close above $90 moves Supply back to persistent. Brent now follows February: 94.79, $0.21 below $95 (0.87 under the expired January contract).",
+      "theme": "energy",
+      "date": "2026-12-01",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "p7",
+      "type": "Geo",
+      "t": "Tanker struck north of Khasab; missiles toward Riyadh",
+      "b": "UKMTO: a tanker hit by a projectile north of Khasab, Oman. The coalition intercepted two Houthi cruise missiles toward Riyadh and six drones over the Eastern Province. Repeat-class entries; weights held 10/8/72/10.",
+      "theme": "energy",
+      "date": "2026-12-01",
+      "links": [
+        "hormuz_disruption_pct"
+      ]
+    },
+    {
+      "id": "p8",
+      "type": "Geo",
+      "t": "Record 123/7/6/0; words score zero",
+      "b": "Three repeat entries take the record from 120/7/6/0. Iran’s mine-strike claim off Musandam and its economic-crisis threat score zero. Kuwait flag: repeat class indicated by the 18 Nov precedent, for the operator to close. Quiet clock 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-01"
+    },
+    {
       "id": "n1",
       "type": "Event",
       "t": "Label held, no tag changes",
