@@ -8,8 +8,9 @@
   },
   "latest": [
     "d14",
-    "x9",
+    "x10",
     "x7",
+    "x9",
     "xa3",
     "x1"
   ],
@@ -199,6 +200,15 @@
       "date": "20 Nov 2026",
       "pages": "Mockup",
       "file": "intraday-2026-11-20.pdf"
+    },
+    {
+      "id": "x10",
+      "kind": "Executive",
+      "title": "Curve Analytics Executive Brief",
+      "code": "CA-E4 rev. 1",
+      "date": "2 Dec 2026",
+      "pages": "One page",
+      "file": "curve-analytics-e4r1-exec.pdf"
     },
     {
       "id": "x9",

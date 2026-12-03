@@ -19,6 +19,7 @@ export const BRIEF_ASSETS: Record<string, number> = {
   "midday-2026-11-23.pdf": require('../../assets/briefs/midday-2026-11-23.pdf'),
   "midday-2026-11-20.pdf": require('../../assets/briefs/midday-2026-11-20.pdf'),
   "intraday-2026-11-20.pdf": require('../../assets/briefs/intraday-2026-11-20.pdf'),
+  "curve-analytics-e4r1-exec.pdf": require('../../assets/briefs/curve-analytics-e4r1-exec.pdf'),
   "curve-analytics-e4r1.pdf": require('../../assets/briefs/curve-analytics-e4r1.pdf'),
   "xa-e3.pdf": require('../../assets/briefs/xa-e3.pdf'),
   "fx-e1.pdf": require('../../assets/briefs/fx-e1.pdf'),

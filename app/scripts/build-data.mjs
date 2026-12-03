@@ -185,7 +185,7 @@ function fmtValue(v, row) {
 const signed = (x, s) => (x > 0 ? '+' : x < 0 ? MINUS : '') + s;
 // How each instrument moves: differences (scaled into bp / pp / pt) or percent changes.
 function moveOf(r) {
-  const step = r.freq === 'monthly' || r.freq === 'weekly';
+  const step = r.freq === 'monthly' || r.freq === 'weekly' || r.freq === 'revised';
   switch (r.fmt) {
     case 'yield': return step ? { mode: 'diff', scale: 1, unit: 'pp' } : { mode: 'diff', scale: 100, unit: 'bp' };
     case 'bp': return { mode: 'diff', scale: 1, unit: 'bp' };
@@ -434,6 +434,16 @@ fs.writeFileSync(gapsPath, JSON.stringify(gapLog, null, 2) + '\n');
 console.log(`build-data: data gaps for ${last.date}: ${gapItems.map(g => g.id).join(', ') || 'none'} → content/data-gaps.json`);
 
 // ---------- regime runs ----------
+// Single-release readings (instruments.json `releases`): archive fields recorded on one edition only.
+const releases = (instruments.releases?.items ?? []).map(c => {
+  const at = eds.filter(e => e.assets?.[c.key] != null && e.assets[c.key] !== '');
+  if (!at.length) { console.log(`build-data: release ${c.key} not in archive; skipped`); return null; }
+  let v = at[0].assets[c.key], lead = null;
+  // Text readings like "+76k (80k expected; …)": the figure is the value, the parenthetical is context.
+  if (typeof v === 'string') { const m = v.match(/^\s*([^()]+?)\s*\((.+)\)\s*$/); if (m) { v = m[1]; lead = m[2]; } }
+  const ctx = [lead, c.ctx, ...Object.entries(c.ctxFields ?? {}).map(([lbl, f]) => at[0].assets?.[f] != null ? `${lbl} ${at[0].assets[f]}` : null)].filter(Boolean).join('; ') || null;
+  return { key: c.key, label: c.label, fmt: c.fmt, dp: c.dp ?? 1, v, date: at[0].date, n: at.length, ctx };
+}).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 const labelOf = e => e.regime_tags?.composite || e.composite_label || 'Unclassified';
 const runs = [];
 eds.forEach((e, i) => { const l = labelOf(e); if (!runs.length || runs[runs.length - 1][1] !== l) runs.push([i, l]); });
@@ -547,6 +557,7 @@ const out = {
   transmission: { window: T.window, nodes: T.nodes.map(n => n.name), keys: T.nodes.map(n => n.key), change: T.nodes.map(n => n.change), matrix },
   dates: eds.map(e => e.date),
   // Published dimension tags per edition (positioning tests resolve on tags, not on levels).
+  releases,
   tagHistory: Object.fromEntries(Object.keys(dimsRaw).map(name => [name, eds.map(e => e.regime_tags?.dimensions?.[name]?.tag ?? null)])),
   regimeTints: instruments.regimeTints,
   dimensionLinks: instruments.dimensionLinks ?? {},

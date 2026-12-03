@@ -946,6 +946,15 @@
           "sub": "Inflation"
         },
         {
+          "label": "PCE YoY",
+          "key": "pce_yoy",
+          "fmt": "yield",
+          "dp": 1,
+          "freq": "monthly",
+          "sub": "Inflation",
+          "note": "Headline PCE price index, % on the year (field pce_yoy), carried between monthly releases."
+        },
+        {
           "label": "Core PCE YoY",
           "key": "core_pce_yoy",
           "fmt": "yield",
@@ -1001,7 +1010,25 @@
           "fmt": "k",
           "freq": "weekly",
           "sub": "Activity",
-          "note": "Weekly initial jobless claims, thousands (field claims_init), carried between releases. The archive holds 215k from 2 Jul to 3 Sep with no weekly updates in between, so that stretch is a carried figure, not weekly prints."
+          "note": "Weekly initial jobless claims, thousands (field claims_init), carried between releases. The archive holds 215k from 2 Jul to 3 Sep with no weekly updates in between, so that stretch is a carried figure, not weekly prints. On 5 Nov the archive records a 189k release in a separate field (jobless_claims_k) while this series stays at 194k until 25 Nov."
+        },
+        {
+          "label": "Unemployment rate",
+          "key": "unemployment",
+          "fmt": "yield",
+          "dp": 1,
+          "freq": "monthly",
+          "sub": "Activity",
+          "note": "Unemployment rate, % (field unemployment), carried between monthly releases. No early-August release is recorded: the 2 Jul reading (4.2%) carries to 4 Sep, as payrolls do."
+        },
+        {
+          "label": "Real GDP, q/q annualised",
+          "key": "gdp_qoq_ann",
+          "fmt": "yield",
+          "dp": 1,
+          "freq": "revised",
+          "sub": "Activity",
+          "note": "Latest estimate of real GDP growth recorded in the archive, % annualised (field gdp_qoq_ann). Each step is a new estimate or a new quarter: 1.6 (28 May), 1.5 (31 Jul), 2.2 (30 Sep; the archive cites Q2 at 2.2 with the Q3 advance release), Q3 advance 3.4 (29 Oct), Q3 second estimate 4.3 (25 Nov)."
         }
       ]
     },
@@ -1564,5 +1591,147 @@
     "Market Structure": "x_spx200",
     "Growth Signal": "nfp_last"
   },
-  "pending": []
+  "pending": [],
+  "releases": {
+    "$comment": "Single-release readings: archive fields recorded on one edition only (release-day snapshots), shown as a log on Macro › Activity rows. `ctx` restates the archive's own notes for that edition. Values and dates are read from the archive at build time.",
+    "items": [
+      {
+        "key": "adp_nov",
+        "label": "ADP private payrolls, November",
+        "fmt": "text"
+      },
+      {
+        "key": "gdp_q3_revised",
+        "label": "GDP Q3, second estimate (q/q ann.)",
+        "fmt": "pct",
+        "dp": 1
+      },
+      {
+        "key": "nahb_nov",
+        "label": "NAHB housing market index, November",
+        "fmt": "level",
+        "dp": 0,
+        "ctx": "14-year low; estimate 29"
+      },
+      {
+        "key": "retail_sales_oct",
+        "label": "Retail sales, October (m/m)",
+        "fmt": "pctchg",
+        "dp": 1,
+        "ctx": "estimate +0.1%"
+      },
+      {
+        "key": "retail_sales_ex_autos_oct",
+        "label": "Retail sales ex-autos, October (m/m)",
+        "fmt": "pctchg",
+        "dp": 1
+      },
+      {
+        "key": "empire_state_nov",
+        "label": "Empire State manufacturing, November",
+        "fmt": "level",
+        "dp": 1,
+        "ctxFields": {
+          "estimate": "empire_state_consensus",
+          "prior": "empire_state_prior"
+        }
+      },
+      {
+        "key": "nfp_revisions_k",
+        "label": "Payroll revisions, two prior months",
+        "fmt": "kchg",
+        "dp": 0,
+        "ctx": "September revised up to 60k, August to 186k"
+      },
+      {
+        "key": "ahe_yoy",
+        "label": "Average hourly earnings, y/y",
+        "fmt": "pct",
+        "dp": 1,
+        "ctx": "2.9% expected"
+      },
+      {
+        "key": "umich_prelim",
+        "label": "UMich consumer sentiment, preliminary",
+        "fmt": "level",
+        "dp": 1
+      },
+      {
+        "key": "umich_1y_infl_exp",
+        "label": "UMich one-year inflation expectations",
+        "fmt": "pct",
+        "dp": 1
+      },
+      {
+        "key": "jobless_claims_k",
+        "label": "Initial jobless claims (release field)",
+        "fmt": "k",
+        "dp": 0,
+        "ctx": "consensus 196k; the claims series held 194k until 25 Nov"
+      },
+      {
+        "key": "productivity_q3",
+        "label": "Productivity, Q3",
+        "fmt": "pctchg",
+        "dp": 1,
+        "ctx": "consensus +2.8%; unit labour costs −0.7%"
+      },
+      {
+        "key": "adp_k",
+        "label": "ADP private payrolls",
+        "fmt": "kchg",
+        "dp": 0,
+        "ctx": "consensus 75k"
+      },
+      {
+        "key": "ism_services",
+        "label": "ISM services",
+        "fmt": "level",
+        "dp": 1,
+        "ctx": "consensus 54.8; new orders 55.9 from 59.8"
+      },
+      {
+        "key": "jolts_openings_m",
+        "label": "JOLTS job openings",
+        "fmt": "m",
+        "dp": 3,
+        "ctx": "+333k; consensus 7.15M; quits 3.36M, layoffs 1.64M"
+      },
+      {
+        "key": "gdp_q3_adv",
+        "label": "GDP Q3, advance (q/q ann.)",
+        "fmt": "pct",
+        "dp": 1,
+        "ctx": "consensus 3.1; consumer spending +3.8%"
+      },
+      {
+        "key": "gdp_q3_pce_price",
+        "label": "Q3 PCE price index (q/q ann.)",
+        "fmt": "pct",
+        "dp": 1,
+        "ctx": "consensus 2.6; core +2.5"
+      },
+      {
+        "key": "goods_deficit_sep_bn",
+        "label": "Advance goods trade deficit, September",
+        "fmt": "usdbn",
+        "dp": 1,
+        "ctx": "consensus $130bn"
+      },
+      {
+        "key": "durables_sep_pct",
+        "label": "Durable goods orders, September",
+        "fmt": "pctchg",
+        "dp": 1,
+        "ctx": "consensus +1.7%"
+      },
+      {
+        "key": "new_home_sales_sep_k",
+        "label": "New home sales, September (annualised)",
+        "fmt": "k",
+        "dp": 0,
+        "ctx": "consensus 653k; −0.6% m/m"
+      }
+    ]
+  }
 }

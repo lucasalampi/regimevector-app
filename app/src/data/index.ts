@@ -103,6 +103,8 @@ export const POSITIONING = positioning as unknown as {
   internal: { stateRows: { dim: string; from: string; to: string; read: string }[]; commodity: string; sizing: string };
 };
 /** Published dimension tag per edition. */
+export interface Release { key: string; label: string; fmt: string; dp: number; v: number | string; date: string; n: number; ctx: string | null }
+export const RELEASES = ((edition as unknown as { releases?: Release[] }).releases ?? []) as Release[];
 export const TAG_HISTORY = (edition as unknown as { tagHistory: Record<string, (string | null)[]> }).tagHistory ?? {};
 
 /** Regime dimension → instrument key it reads (navigation between Markets and Drill-down). */

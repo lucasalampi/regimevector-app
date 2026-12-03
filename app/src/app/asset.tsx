@@ -6,6 +6,7 @@ import { ChevronRight, Star } from '@/components/icons';
 import { InstrumentChart, Sparkline } from '@/components/InstrumentChart';
 import { Kicker, Seg, Tap } from '@/components/ui';
 import { Calibration, EQ_SUB, EqTable } from '@/components/EqDecomp';
+import { ACTIVITY_SUB, ReleaseLog } from '@/components/ReleaseLog';
 import { ALL_ROWS, DATES, DIM_LINKS, ED, GROUPS, REGIMES, TRANSMISSION, type Group, type Row } from '@/data';
 import { byRegime, coMovement, flowStats, fmtChange, fmtValue, isFlow, BOARD, MEMBER_BOARD, relBoard, SLEEVE_BOARD, type BoardSpec, isStep, shortDate, stats, windowFor, type Unit } from '@/lib/analytics';
 import { useKeys, useTerminal, useTerminalWide } from '@/lib/terminal';
@@ -228,6 +229,7 @@ export default function Asset() {
   const boardsEl = (
     <>
       {row.refs ? <Calibration row={row} w={w} /> : null}
+      {row.sub === ACTIVITY_SUB && g.id === 'inflation' ? <ReleaseLog /> : null}
       {row.sub === EQ_SUB ? <EqTable onOpen={k => { const r = g.rows.find(x => x.k === k); if (r) select(r); }} /> : null}
       {/* Relative-performance boards */}
       {boards.map(({ spec, b: board }) => {
