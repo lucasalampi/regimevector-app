@@ -11,7 +11,7 @@ export const ACTIVITY_SUB = 'Activity';
 const MINUS = '−';
 
 function fmt(r: Release): string {
-  if (typeof r.v === 'string') return r.v;
+  if (r.fmt === 'note' || typeof r.v === 'string') return String(r.v);
   const a = Math.abs(r.v).toLocaleString('en-US', { minimumFractionDigits: r.dp, maximumFractionDigits: r.dp });
   const sign = r.v < 0 ? MINUS : '';
   const plus = r.v > 0 ? '+' : sign;
@@ -43,7 +43,7 @@ export function ReleaseLog() {
               <Text style={st.label}>{r.label}</Text>
               {r.ctx ? <Text style={st.ctx}>{r.ctx}</Text> : null}
             </View>
-            <Text style={[st.val, typeof r.v === 'string' ? { maxWidth: wide ? 240 : 150, textAlign: 'right' } : null]}>{fmt(r)}</Text>
+            {r.fmt === 'note' ? null : <Text style={[st.val, typeof r.v === 'string' ? { maxWidth: wide ? 240 : 150, textAlign: 'right' } : null]}>{fmt(r)}</Text>}
           </View>
         ))}
       </View>

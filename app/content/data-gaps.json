@@ -276,6 +276,104 @@
           "severity": "low"
         }
       ]
+    },
+    "2026-12-03": {
+      "edition": 136,
+      "archive": "macro_archive_2026-12-03.json",
+      "instruments": 134,
+      "items": [
+        {
+          "id": "stale-2026-12-02",
+          "t": "11 instruments carried from 2 Dec",
+          "b": "Not re-observed in Edition 136 (3 Dec); the app shows \"as of 2 Dec\" and no daily move: HY OAS (2 Dec), IG OAS, CCC OAS, HY − IG, Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y, Silver, Commodities vs S&P 500.",
+          "links": [
+            "credit_hy_oas",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "x_hyig",
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "holes",
+          "t": "2 instruments with missing sessions (last 21)",
+          "b": "S&P 500 % advancing: 9 Nov, 11 Nov, 12 Nov, 24 Nov · S&P 500 A/D ratio: 9 Nov, 11 Nov, 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "links": [
+            "x_pctadv",
+            "x_adratio"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "history",
+          "t": "68 instruments with under 3 months of history",
+          "b": "from 26 Oct (1): SPY · from 2 Nov (2): RSP / SPY relative, RSP − S&P (daily) · from 5 Nov (2): S&P 500 % advancing, S&P 500 A/D ratio · from 9 Nov (51): ECB − Fed, BoE − Fed, SNB − Fed, RBA − Fed, Norges Bank − Fed, Riksbank − Fed and 45 more · from 10 Nov (6): US 3M, US 5Y, 3M–10Y, 5s30s, Commodity ETFs % advancing, Sleeves above 9 Nov level · from 19 Nov (6): PC1 variance share, PC2 variance share, PC1 move (market), z, PC2 move (tech vs defensives), z, PC3 move (energy), z, Market-factor share of the day. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.",
+          "links": [
+            "usy3m",
+            "usy5",
+            "x_us3m10y",
+            "x_us5s30s",
+            "x_pol_ea",
+            "x_pol_gb",
+            "x_pol_ch",
+            "x_pol_au"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "flags",
+          "t": "Archive source flags",
+          "b": "EIA reconciliation leg 22 business days stale (as of 2026-11-03); EIA spot fields are not instrumented for that reason · Hormuz canonical direct series 16 business days old (last obs 2026-11-11); the disruption instrument reads the declared substitute (obs 2026-11-24, 7 business days old) until the canonical series prints · Credit OAS lag 1 business day (source publishes T+2).",
+          "links": [
+            "hormuz_disruption_pct",
+            "credit_hy_oas"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "monthly-stale",
+          "t": "2 prints unchanged past their release cycle (monthly 35 days, weekly 10)",
+          "b": "CPI YoY: 3.7 since 14 Oct (50 days) · Core CPI YoY: 2.6 since 14 Oct (50 days). Either the release was skipped or the archive is carrying an old figure; confirm the latest print.",
+          "links": [
+            "cpi_yoy",
+            "core_cpi_yoy"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "revisions",
+          "t": "10 archived values revised in earlier editions",
+          "b": "Changed since macro_archive_2026-12-02.json: HY OAS 2 Dec: 351 → 348 · IG OAS 2 Dec: 95 → 94 · CCC OAS 2 Dec: 1353 → 1346 · DXY 2 Dec: 104.85 → 104.84 · TSX 2 Dec: 35408.14 → 35408.1 · spx_200dma (S&P vs 200-day) 2 Dec: 7354.37 → 7354.27 · br_adv (S&P 500 % advancing, S&P 500 A/D ratio) 2 Dec: 312 → 323 · br_dec (S&P 500 % advancing, S&P 500 A/D ratio) 2 Dec: 170 → 176 · Silver 2 Dec: 42.93 → 44.24 · Gold / silver ratio 2 Dec: 85.3 → 82.8. Charts and statistics use the revised values.",
+          "links": [
+            "credit_hy_oas",
+            "x_hyig",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "dxy",
+            "tsx",
+            "x_tsxusd",
+            "x_rel_tsxusd_spx"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "fills",
+          "t": "5 earlier readings filled late",
+          "b": "Empty in the previous archive, now recorded (since macro_archive_2026-12-02.json): Canada 2Y 2 Dec: 3.44 · Canada 10Y 2 Dec: 3.84 · Canada 2s10s 2 Dec: 40 · Canada − US 2Y 2 Dec: -142 · Canada − US 10Y 2 Dec: -123.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y"
+          ],
+          "severity": "low"
+        }
+      ]
     }
   }
 }

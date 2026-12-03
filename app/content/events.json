@@ -2,6 +2,98 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "r1",
+      "type": "Event",
+      "t": "Label held for an eighteenth session; volatility is the nearest edge",
+      "b": "Disinflation / Hawkish Pivot holds with no tag changes. VIX 18.46, 0.46 above 18: Risk Sentiment (boundary 0.066) is the closest dimension to a change, though risk-on also needs the S&P more than 2% above its 200-day (now 0.65%).",
+      "theme": "equity",
+      "date": "2026-12-03",
+      "links": [
+        "vix",
+        "x_spx200"
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "Event",
+      "t": "Chips rebound; the Dow's run ends",
+      "b": "S&P +0.06% to 7,405.98, Nasdaq +0.34%, Dow −0.20% (seven-day run ends). SMH +3.1%; cybersecurity jumped after a federal warning on AI and encryption (F5 +18.5%); financials −1.1%, energy −1.3%. 252 up / 230 down (first capture), equal-weight +9bp. Wednesday's count corrected to 323 up / 176 down.",
+      "theme": "equity",
+      "date": "2026-12-03",
+      "links": [
+        "x_pctadv",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "r3",
+      "type": "Policy",
+      "t": "Claims 181k, lowest since 1969",
+      "b": "Initial claims 181k for the week to 28 Nov (prior revised 189k → 191k). ISM services 55.8, prices 68.5. 2Y 4.86 (0), 10Y 5.08 (+1bp), 30Y 5.42 (0); 2s10s 22bp. December hike fully priced; jobs report Friday.",
+      "theme": "policy",
+      "date": "2026-12-03",
+      "links": [
+        "claims_init",
+        "usy10"
+      ]
+    },
+    {
+      "id": "r4",
+      "type": "Event",
+      "t": "High-yield spreads 3bp tighter",
+      "b": "HY OAS 3.48% as of 2 Dec; IG 0.94%. Credit NORMAL/STABLE, confirmation MIXED; funding TIGHTENING (SOFR 3.99, IORB 3.90).",
+      "theme": "credit",
+      "date": "2026-12-03",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "r5",
+      "type": "Event",
+      "t": "Dollar index 105.06",
+      "b": "+0.21% on the day; Dollar Regime stays USD strong. USD/CAD 1.4262. Wednesday's close reconciled to 104.84 from 104.85.",
+      "theme": "fx",
+      "date": "2026-12-03",
+      "links": [
+        "dxy",
+        "usdcad"
+      ]
+    },
+    {
+      "id": "r6",
+      "type": "Event",
+      "t": "Oil back to $5.00 from $90",
+      "b": "January WTI 84.36 (−2.63), February 83.30; reference 85.00. A close above $90 moves Supply back to persistent. February Brent 92.94 (−2.39), back below $95. Gold +2.7% to 3,761.",
+      "theme": "energy",
+      "date": "2026-12-03",
+      "links": [
+        "wti",
+        "brent",
+        "gold"
+      ]
+    },
+    {
+      "id": "r7",
+      "type": "Geo",
+      "t": "Strait reading carried at 46.1%",
+      "b": "No newer Kpler total-clearance print, so the declared substitute (7 days to 24 Nov) is carried, now 7 business days old. Vortexa puts Gulf loadings above 83% of pre-war for 1–25 Nov; that covers more than the strait and is recorded as a side field only.",
+      "theme": "energy",
+      "date": "2026-12-03",
+      "links": [
+        "hormuz_disruption_pct"
+      ]
+    },
+    {
+      "id": "r8",
+      "type": "Geo",
+      "t": "Record 134/7/6/0; weights held",
+      "b": "Three repeat entries: a cruise missile toward Riyadh intercepted, with debris injuring four in Olaya; a drone toward the south intercepted; late (2 Dec), the crude tanker Leader targeted by a drone on the exit route, separate from the LNG carrier Glasgow (correcting the Edition 135 merge). The IRGC mine claim scores zero. Base reconfirmation and the Kuwait flag await the operator. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-03"
+    },
+    {
       "id": "q1",
       "type": "Event",
       "t": "Label held; risk is now the nearest edge",

@@ -441,6 +441,8 @@ const releases = (instruments.releases?.items ?? []).map(c => {
   let v = at[0].assets[c.key], lead = null;
   // Text readings like "+76k (80k expected; …)": the figure is the value, the parenthetical is context.
   if (typeof v === 'string') { const m = v.match(/^\s*([^()]+?)\s*\((.+)\)\s*$/); if (m) { v = m[1]; lead = m[2]; } }
+  // fmt "note": a sentence-length data line (e.g. data_dec3) is shown in full as context, with no value column.
+  if (c.fmt === 'note') { lead = String(v); v = ''; }
   const ctx = [lead, c.ctx, ...Object.entries(c.ctxFields ?? {}).map(([lbl, f]) => at[0].assets?.[f] != null ? `${lbl} ${at[0].assets[f]}` : null)].filter(Boolean).join('; ') || null;
   return { key: c.key, label: c.label, fmt: c.fmt, dp: c.dp ?? 1, v, date: at[0].date, n: at.length, ctx };
 }).filter(Boolean).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

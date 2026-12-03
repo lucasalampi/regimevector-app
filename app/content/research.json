@@ -7,7 +7,7 @@
     "Special": "Special and single-name research"
   },
   "latest": [
-    "d14",
+    "d16",
     "x10",
     "x7",
     "x9",
@@ -16,13 +16,34 @@
   ],
   "docs": [
     {
+      "id": "d16",
+      "kind": "Daily",
+      "title": "Client Brief: Disinflation / Hawkish Pivot",
+      "code": "Day 226 · Ed 136",
+      "date": "3 Dec 2026",
+      "pages": "Client surface · prototype",
+      "daily": true,
+      "file": "client-brief-2026-12-03.pdf"
+    },
+    {
+      "id": "d17",
+      "kind": "Daily",
+      "title": "Operating-State Brief",
+      "code": "Day 226 · Ed 136",
+      "date": "3 Dec 2026",
+      "pages": "Internal surface",
+      "daily": true,
+      "internal": true,
+      "file": "brief-2026-12-03.pdf"
+    },
+    {
       "id": "d14",
       "kind": "Daily",
       "title": "Client Brief: Disinflation / Hawkish Pivot",
       "code": "Day 225 · Ed 135",
       "date": "2 Dec 2026",
       "pages": "Client surface · prototype",
-      "daily": true,
+      "daily": false,
       "file": "client-brief-2026-12-02.pdf"
     },
     {
@@ -32,7 +53,7 @@
       "code": "Day 225 · Ed 135",
       "date": "2 Dec 2026",
       "pages": "Internal surface",
-      "daily": true,
+      "daily": false,
       "internal": true,
       "file": "brief-2026-12-02.pdf"
     },

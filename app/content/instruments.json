@@ -1010,7 +1010,7 @@
           "fmt": "k",
           "freq": "weekly",
           "sub": "Activity",
-          "note": "Weekly initial jobless claims, thousands (field claims_init), carried between releases. The archive holds 215k from 2 Jul to 3 Sep with no weekly updates in between, so that stretch is a carried figure, not weekly prints. On 5 Nov the archive records a 189k release in a separate field (jobless_claims_k) while this series stays at 194k until 25 Nov."
+          "note": "Weekly initial jobless claims, thousands (field claims_init), carried between releases. The archive holds 215k from 2 Jul to 3 Sep with no weekly updates in between, so that stretch is a carried figure, not weekly prints. On 5 Nov the archive records a 189k release in a separate field (jobless_claims_k) while this series stays at 194k until 25 Nov. The 3 Dec release (181k, week to 28 Nov) revised the prior week from 189k to 191k; the archive does not back-fill revisions, so 2 Dec stays at 189k."
         },
         {
           "label": "Unemployment rate",
@@ -1593,8 +1593,13 @@
   },
   "pending": [],
   "releases": {
-    "$comment": "Single-release readings: archive fields recorded on one edition only (release-day snapshots), shown as a log on Macro › Activity rows. `ctx` restates the archive's own notes for that edition. Values and dates are read from the archive at build time.",
+    "$comment": "Single-release readings: archive fields recorded on one edition only (release-day snapshots), shown as a log on Macro › Activity rows. `ctx` restates the archive's own notes for that edition. Values and dates are read from the archive at build time. fmt is text | pct | pctchg | k | kchg | m | usdbn | level, or note: a sentence-length data line shown in full under the label, with no value column.",
     "items": [
+      {
+        "key": "data_dec3",
+        "label": "Claims and ISM services",
+        "fmt": "note"
+      },
       {
         "key": "adp_nov",
         "label": "ADP private payrolls, November",

@@ -105,5 +105,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.8 (+0.12% d/d)"
     }
+  },
+  "2026-12-03": {
+    "drivers": [
+      {
+        "t": "Oil gives back two days",
+        "b": "January WTI 84.36 (−2.63); reference 85.00, $5.00 below $90. February Brent 92.94 (−2.39), back below $95, after a fourth weekly US crude build."
+      },
+      {
+        "t": "Tight labour, firm services",
+        "b": "Jobless claims 181k, the lowest since 1969; ISM services 55.8, prices 68.5. 10Y 5.08 (+1bp). S&P +0.06% to 7,405.98 with chips +3.1%; VIX 18.46, 0.46 above 18."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 45/45 PASS · pre-publication gate 17/17 · revision #28 held (10/8/72/10) · record 134/7/6/0 (+3 repeat) · base reconfirmation and Kuwait flag await the operator · quiet 0/10 · Hormuz substitute 46.1 carried (age 7 bd) · PDBC 3 Dec held out.",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 105.1 (+0.21% d/d)"
+    }
   }
 }
