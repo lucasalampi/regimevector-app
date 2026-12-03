@@ -88,5 +88,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.8 (+0.35% d/d)"
     }
+  },
+  "2026-12-02": {
+    "drivers": [
+      {
+        "t": "Oil edges toward $90",
+        "b": "January WTI 86.99 (+0.58); reference 87.74, $2.26 below $90, the closest yet. February Brent 95.33, its first close above $95, after an LNG tanker was struck leaving the strait."
+      },
+      {
+        "t": "Broad tape, flat index",
+        "b": "S&P −0.04% to 7,401.26, 0.64% above its 200-day; 312 advancers / 170 decliners, equal-weight +51bp; Dow +0.63% (seventh gain); Nvidia −3.2%, SMH −2.6%. VIX 18.38, 0.38 above 18."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · gate 40/40 PASS · revision #28 held (10/8/72/10) · base 10 reconfirmed at gate review (ratification requested) · quiet 0/10 · record 131/7/6/0 · Hormuz declared substitute 71.7 → 46.1 · Kuwait flag open.",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.8 (+0.12% d/d)"
+    }
   }
 }

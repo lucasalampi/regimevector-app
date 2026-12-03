@@ -2,7 +2,7 @@
 // never forecast. Units follow the instrument: yields in bp, probabilities / monthly prints in pp, prices in %.
 import { DATES, REGIMES, SERIES, TRANSMISSION, type Row } from '@/data';
 
-export type Unit = 'bp' | 'pp' | 'pt' | '%' | 'σ';
+export type Unit = 'bp' | 'pp' | 'pt' | '%' | 'σ' | 'k';
 const MINUS = '−';
 
 /** One-period change in the instrument's own unit (bp / pp / pt as scaled differences, or %). */
@@ -10,7 +10,7 @@ export function change(a: number, b: number, row: Pick<Row, 'mode' | 'scale'>): 
   return row.mode === 'pct' ? (b / a - 1) * 100 : (b - a) * row.scale;
 }
 /** Step series (monthly prints, policy rates) hold between decisions; per-session statistics do not apply. */
-export const isStep = (row: Pick<Row, 'freq'>) => row.freq === 'monthly' || row.freq === 'policy' || row.freq === 'revised';
+export const isStep = (row: Pick<Row, 'freq'>) => row.freq === 'monthly' || row.freq === 'weekly' || row.freq === 'policy' || row.freq === 'revised';
 /** Flow series: each value is a daily return or spread (bars; sum / mean / hit-rate statistics). */
 export const isFlow = (row: Pick<Row, 'freq'>) => row.freq === 'flow';
 
@@ -28,7 +28,7 @@ export function flowStats(row: Row, w: Window): FlowStats | null {
 }
 
 export function fmtChange(v: number, unit: Unit, dpOverride?: number): string {
-  const dp = dpOverride ?? (unit === 'bp' ? 0 : unit === '%' || unit === 'σ' ? 2 : 1);
+  const dp = dpOverride ?? (unit === 'bp' || unit === 'k' ? 0 : unit === '%' || unit === 'σ' ? 2 : 1);
   const r = +v.toFixed(dp);
   const sign = r > 0 ? '+' : r < 0 ? MINUS : '';
   return sign + Math.abs(r).toFixed(dp) + (unit === '%' ? '%' : unit === 'pt' ? ' pt' : unit);
@@ -36,8 +36,8 @@ export function fmtChange(v: number, unit: Unit, dpOverride?: number): string {
 
 export function fmtValue(v: number, row: Pick<Row, 'fmt' | 'dp'>): string {
   const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: row.dp, maximumFractionDigits: row.dp });
-  const sign = v < 0 && +s.replace(/,/g, '') !== 0 ? MINUS : row.fmt === 'pctlvl' && v > 0 ? '+' : '';
-  return sign + s + (row.fmt === 'yield' || row.fmt === 'prob' || row.fmt === 'pctlvl' ? '%' : row.fmt === 'bp' ? 'bp' : row.fmt === 'pp' ? 'pp' : '');
+  const sign = v < 0 && +s.replace(/,/g, '') !== 0 ? MINUS : (row.fmt === 'pctlvl' || row.fmt === 'kchg') && v > 0 ? '+' : '';
+  return sign + s + (row.fmt === 'yield' || row.fmt === 'prob' || row.fmt === 'pctlvl' ? '%' : row.fmt === 'bp' ? 'bp' : row.fmt === 'pp' ? 'pp' : row.fmt === 'k' || row.fmt === 'kchg' ? 'k' : '');
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

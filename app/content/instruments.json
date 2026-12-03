@@ -1,5 +1,5 @@
 {
-  "$comment": "Cross-asset instrument catalogue. `key` is an archive asset field, or a derived id with `expr` (spread: (a−b)×scale · fly: (2×body−w1−w2)×scale · pctvs: (a/b−1)×100 · rel: a/b rebased to 100). `fmt`: yield | prob | bp | index | fx | level | pctlvl. `sub` groups rows inside a tab. `freq`: monthly (prints) or policy (decided rates), drawn as steps without per-session statistics. `note` explains a derived series in the drill-down. `label` may use {asof:<field>}. `dimensionLinks` maps each regime dimension to the instrument it reads, for navigation. Ops without carry-forward (gaps stay empty): coalesce (first present of `keys`), breadth (S&P 500 member counts: pct = adv/(adv+dec), ratio = adv/dec), relret (compound daily % of `a` against the archive series `b`, 100 at the close before the first observation). `freq: flow` marks a daily return or spread: drawn as bars with sum / mean / hit-rate statistics instead of level changes. ratio: a / b (unscaled). geo: geo_state[j][f] minus the archive series `minus`, × scale (G10 layer; no carry-forward).",
+  "$comment": "Cross-asset instrument catalogue. `key` is an archive asset field, or a derived id with `expr` (spread: (a−b)×scale · fly: (2×body−w1−w2)×scale · pctvs: (a/b−1)×100 · rel: a/b rebased to 100). `fmt`: yield | prob | bp | index | fx | level | pctlvl | k (thousands) | kchg (signed thousands). `sub` groups rows inside a tab. `freq`: monthly or weekly (prints) or policy (decided rates), drawn as steps without per-session statistics. `note` explains a derived series in the drill-down. `label` may use {asof:<field>}. `dimensionLinks` maps each regime dimension to the instrument it reads, for navigation. Ops without carry-forward (gaps stay empty): coalesce (first present of `keys`), breadth (S&P 500 member counts: pct = adv/(adv+dec), ratio = adv/dec), relret (compound daily % of `a` against the archive series `b`, 100 at the close before the first observation). `freq: flow` marks a daily return or spread: drawn as bars with sum / mean / hit-rate statistics instead of level changes. ratio: a / b (unscaled). geo: geo_state[j][f] minus the archive series `minus`, × scale (G10 layer; no carry-forward).",
   "groups": [
     {
       "id": "rates",
@@ -986,6 +986,22 @@
           "freq": "monthly",
           "sub": "Activity",
           "note": "ISM manufacturing employment index. The archive carried this field at 48.6 from 1 Jun until Edition 134 (1 Dec), when it was corrected to the November print 54.2; the archive notes give October's actual as 52.4. Values between those dates are the carried figure, not monthly prints."
+        },
+        {
+          "label": "Nonfarm payrolls",
+          "key": "nfp_last",
+          "fmt": "kchg",
+          "freq": "monthly",
+          "sub": "Activity",
+          "note": "Monthly change in nonfarm payrolls, thousands, as recorded in the archive at each release (field nfp_last). Each step is that release's headline; later revisions to earlier months are not restated in this series. No early-August release is recorded: the 2 Jul print (+57k) carries to 4 Sep."
+        },
+        {
+          "label": "Initial jobless claims",
+          "key": "claims_init",
+          "fmt": "k",
+          "freq": "weekly",
+          "sub": "Activity",
+          "note": "Weekly initial jobless claims, thousands (field claims_init), carried between releases. The archive holds 215k from 2 Jul to 3 Sep with no weekly updates in between, so that stretch is a carried figure, not weekly prints."
         }
       ]
     },
@@ -1025,7 +1041,7 @@
           "fmt": "prob",
           "dp": 1,
           "freq": "revised",
-          "note": "Archive estimate of Strait of Hormuz flow disruption, % of normal; revised as evidence arrives, so it draws as steps. Full archive history. A disruption above 40% is one of the escalation-cell triggers in the scenario matrix.",
+          "note": "Archive estimate of Strait of Hormuz flow disruption, % of normal; revised as evidence arrives, so it draws as steps. Full archive history. A disruption above 40% is one of the escalation-cell triggers in the scenario matrix. Basis change on 2 Dec: the canonical Kpler direct-crossing series (71.7% on a 20.0 mb/d basis, last observed 11 Nov) has not printed since, so the archive declares a substitute, Kpler Total Hormuz Clearance against its own pre-war 17.15 mb/d (46.1%, 7 days to 24 Nov), until the canonical series prints again. The 71.7 → 46.1 step is a change of measure, not of flows.",
           "sub": "Energy"
         },
         {
@@ -1545,7 +1561,8 @@
     "Inflation Regime": "cpi_yoy",
     "Policy Stance": "fed_hike_prob_dec",
     "Dollar Regime": "dxy",
-    "Market Structure": "x_spx200"
+    "Market Structure": "x_spx200",
+    "Growth Signal": "nfp_last"
   },
   "pending": []
 }

@@ -164,7 +164,7 @@ for (const [k, from] of Object.entries(coverage)) if (from > 0) console.log(`bui
 
 // ---------- formatting ----------
 const fmtNum = (v, dp) => v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
-const DP = { yield: 2, prob: 0, bp: 0, fx: 4, level: 1, pctlvl: 2, index: 2, pp: 2 };
+const DP = { yield: 2, prob: 0, bp: 0, fx: 4, level: 1, pctlvl: 2, index: 2, pp: 2, k: 0, kchg: 0 };
 function fmtValue(v, row) {
   const dp = row.dp ?? DP[row.fmt] ?? 2;
   const out = (() => {
@@ -174,6 +174,8 @@ function fmtValue(v, row) {
       case 'pp': return v.toFixed(dp) + 'pp';
       case 'bp': return Math.round(v) + 'bp';
       case 'pctlvl': return (v > 0 ? '+' : '') + v.toFixed(dp) + '%';
+      case 'k': return fmtNum(v, dp) + 'k';
+      case 'kchg': return (v > 0 ? '+' : '') + fmtNum(v, dp) + 'k';
       case 'fx': case 'level': return v.toFixed(dp);
       default: return fmtNum(v, dp);
     }
@@ -183,12 +185,13 @@ function fmtValue(v, row) {
 const signed = (x, s) => (x > 0 ? '+' : x < 0 ? MINUS : '') + s;
 // How each instrument moves: differences (scaled into bp / pp / pt) or percent changes.
 function moveOf(r) {
-  const step = r.freq === 'monthly';
+  const step = r.freq === 'monthly' || r.freq === 'weekly';
   switch (r.fmt) {
     case 'yield': return step ? { mode: 'diff', scale: 1, unit: 'pp' } : { mode: 'diff', scale: 100, unit: 'bp' };
     case 'bp': return { mode: 'diff', scale: 1, unit: 'bp' };
     case 'prob': case 'pctlvl': case 'pp': return { mode: 'diff', scale: 1, unit: 'pp' };
     case 'level': return { mode: 'diff', scale: 1, unit: 'pt' };
+    case 'k': case 'kchg': return { mode: 'diff', scale: 1, unit: 'k' };
     default: return { mode: 'pct', scale: 1, unit: '%' };
   }
 }
@@ -243,7 +246,7 @@ const groups = instruments.groups.map(g => ({
     // show the last one and mark it "as of" (staleAsof returns that date).
     let li = N - 1; while (li > 0 && s[li] == null) li--;
     const v = s[li];
-    const freq = ['monthly', 'policy', 'revised', 'flow'].includes(r.freq) ? r.freq : 'daily';
+    const freq = ['monthly', 'weekly', 'policy', 'revised', 'flow'].includes(r.freq) ? r.freq : 'daily';
     const mv = { ...moveOf(r), ...(r.unit ? { unit: r.unit } : {}) };
     // Latest session move; archive *_prev fields win where they exist (they are the attested prior close).
     // Gappy raw-op series (breadth) compare with their last reading, and say which day that was.
@@ -297,7 +300,7 @@ for (const [d, rs] of Object.entries(byDate).sort()) {
 // 2. Missing readings inside the recent window (excluding the latest edition, covered above).
 const holes = [];
 for (const r of flat) {
-  if (r.freq === 'monthly' || r.freq === 'policy' || r.freq === 'revised') continue;
+  if (r.freq === 'monthly' || r.freq === 'weekly' || r.freq === 'policy' || r.freq === 'revised') continue;
   const miss = [];
   for (let i = Math.max(r.from, N - GAP_WINDOW); i < N - 1; i++) if (!present(r.k, i)) miss.push(eds[i].date);
   if (miss.length) holes.push({ r, miss });
@@ -325,22 +328,33 @@ if (shortHist.length) add('history', `${shortHist.length} instruments with under
 // 5. Source flags published by the archive itself.
 const flags = [];
 if (typeof A.cmd_eia_lag_bd === 'number' && A.cmd_eia_lag_bd > 5) flags.push(`EIA reconciliation leg ${A.cmd_eia_lag_bd} business days stale (as of ${A.cmd_eia_asof ?? 'n/a'}); EIA spot fields are not instrumented for that reason`);
-if (typeof A.hormuz_canonical_age_bd === 'number' && A.hormuz_canonical_age_bd > 5) flags.push(`Hormuz canonical series ${A.hormuz_canonical_age_bd} business days old (${A.hormuz_status ?? 'carried'}); the disruption instrument holds its last print`);
+if (typeof A.hormuz_canonical_age_bd === 'number' && A.hormuz_canonical_age_bd > 5) flags.push(/SUBSTITUTE/.test(A.hormuz_status ?? '')
+  ? `Hormuz canonical direct series ${A.hormuz_canonical_age_bd} business days old (last obs ${A.hormuz_canonical_obs_date ?? 'n/a'}); the disruption instrument reads the declared substitute (obs ${A.hormuz_substitute_obs_date ?? 'n/a'}, ${A.hormuz_substitute_age_bd ?? '?'} business days old) until the canonical series prints`
+  : `Hormuz canonical series ${A.hormuz_canonical_age_bd} business days old (${A.hormuz_status ?? 'carried'}); the disruption instrument holds its last print`);
 if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Credit OAS lag ${A.credit_lag_bd} business day${A.credit_lag_bd > 1 ? 's' : ''} (source publishes T+2)`);
+// 5c. Basis changes: the Hormuz disruption series switched measure (status changed from the prior edition).
+{
+  const P = eds[eds.length - 2]?.assets ?? {};
+  if (A.hormuz_status && P.hormuz_status && A.hormuz_status !== P.hormuz_status) {
+    const r = flat.find(x => x.k === 'hormuz_disruption_pct');
+    add('basis-hormuz', 'Hormuz disruption changed basis',
+      `${P.hormuz_status} → ${A.hormuz_status}: ${P.hormuz_disruption_pct ?? '—'}% → ${A.hormuz_disruption_pct ?? '—'}%. The step on ${shortDate(last.date)} is a change of measure, not a market move. ${A.hormuz_basis_rule ?? ''}`.trim(), r ? [r] : [], 'high');
+  }
+}
 if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.', [rowDef.hormuz_disruption_pct, rowDef.credit_hy_oas].filter(Boolean).map(r => flat.find(x => x.k === r.key)).filter(Boolean), 'medium');
-// 5a. Monthly prints not refreshed: a monthly series whose value has not changed for more than 35 days
+// 5a. Prints not refreshed: a monthly series unchanged for more than 35 days (weekly: 10)
 // has probably missed a print (the archive carried ISM employment at 48.6 from Jun to Dec this way).
 {
   const lastT = Date.parse(last.date), stale = [];
-  for (const r of flat.filter(x => x.freq === 'monthly')) {
+  for (const r of flat.filter(x => x.freq === 'monthly' || x.freq === 'weekly')) {
     const s = series[r.k] ?? [];
     let i = s.length - 1;
     if (s[i] == null) continue;
     while (i > 0 && s[i - 1] === s[i]) i--;
     const days = Math.round((lastT - Date.parse(eds[i].date)) / 864e5);
-    if (days > 35) stale.push({ r, since: eds[i].date, days });
+    if (days > (r.freq === 'weekly' ? 10 : 35)) stale.push({ r, since: eds[i].date, days });
   }
-  if (stale.length) add('monthly-stale', `${stale.length} monthly print${stale.length > 1 ? 's' : ''} unchanged for over 35 days`,
+  if (stale.length) add('monthly-stale', `${stale.length} print${stale.length > 1 ? 's' : ''} unchanged past their release cycle (monthly 35 days, weekly 10)`,
     stale.map(x => `${x.r.s}: ${x.r.v} since ${shortDate(x.since)} (${x.days} days)`).join(' · ') + '. Either the release was skipped or the archive is carrying an old figure; confirm the latest print.', stale.map(x => x.r), 'medium');
   // Corrections the archive states in its own *_correction fields on the latest edition.
   const notes = Object.entries(A).filter(([k, v]) => k.endsWith('_correction') && typeof v === 'string' && v);

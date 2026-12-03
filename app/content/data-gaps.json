@@ -169,6 +169,113 @@
           "severity": "low"
         }
       ]
+    },
+    "2026-12-02": {
+      "edition": 135,
+      "archive": "macro_archive_2026-12-02.json",
+      "instruments": 131,
+      "items": [
+        {
+          "id": "stale-2026-12-01",
+          "t": "10 instruments carried from 1 Dec",
+          "b": "Not re-observed in Edition 135 (2 Dec); the app shows \"as of 1 Dec\" and no daily move: HY OAS (1 Dec), IG OAS, CCC OAS, HY − IG, Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y, Silver.",
+          "links": [
+            "credit_hy_oas",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "x_hyig",
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "holes",
+          "t": "2 instruments with missing sessions (last 21)",
+          "b": "S&P 500 % advancing: 9 Nov, 11 Nov, 12 Nov, 24 Nov · S&P 500 A/D ratio: 9 Nov, 11 Nov, 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "links": [
+            "x_pctadv",
+            "x_adratio"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "history",
+          "t": "68 instruments with under 3 months of history",
+          "b": "from 26 Oct (1): SPY · from 2 Nov (2): RSP / SPY relative, RSP − S&P (daily) · from 5 Nov (2): S&P 500 % advancing, S&P 500 A/D ratio · from 9 Nov (51): ECB − Fed, BoE − Fed, SNB − Fed, RBA − Fed, Norges Bank − Fed, Riksbank − Fed and 45 more · from 10 Nov (6): US 3M, US 5Y, 3M–10Y, 5s30s, Commodity ETFs % advancing, Sleeves above 9 Nov level · from 19 Nov (6): PC1 variance share, PC2 variance share, PC1 move (market), z, PC2 move (tech vs defensives), z, PC3 move (energy), z, Market-factor share of the day. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.",
+          "links": [
+            "usy3m",
+            "usy5",
+            "x_us3m10y",
+            "x_us5s30s",
+            "x_pol_ea",
+            "x_pol_gb",
+            "x_pol_ch",
+            "x_pol_au"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "basis-hormuz",
+          "t": "Hormuz disruption changed basis",
+          "b": "CANONICAL_CARRIED_RULE6_GUARD → DECLARED_SUBSTITUTE_TOTAL_CLEARANCE: 71.7% → 46.1%. The step on 2 Dec is a change of measure, not a market move. ADR-0009 rev.3 rule 3 DECLARED SUBSTITUTE (operator 2026-12-02 17:53 ET): Kpler Total Hormuz Clearance on its same-definition pre-war 17.15; canonical direct series unpublished since Nov-11 — reverts at its next print",
+          "links": [
+            "hormuz_disruption_pct"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "flags",
+          "t": "Archive source flags",
+          "b": "EIA reconciliation leg 21 business days stale (as of 2026-11-03); EIA spot fields are not instrumented for that reason · Hormuz canonical direct series 15 business days old (last obs 2026-11-11); the disruption instrument reads the declared substitute (obs 2026-11-24, 6 business days old) until the canonical series prints · Credit OAS lag 1 business day (source publishes T+2).",
+          "links": [
+            "hormuz_disruption_pct",
+            "credit_hy_oas"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "monthly-stale",
+          "t": "2 prints unchanged past their release cycle (monthly 35 days, weekly 10)",
+          "b": "CPI YoY: 3.7 since 14 Oct (49 days) · Core CPI YoY: 2.6 since 14 Oct (49 days). Either the release was skipped or the archive is carrying an old figure; confirm the latest print.",
+          "links": [
+            "cpi_yoy",
+            "core_cpi_yoy"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "revisions",
+          "t": "10 archived values revised in earlier editions",
+          "b": "Changed since macro_archive_2026-12-01.json: HY OAS 1 Dec: 360 → 351 · IG OAS 1 Dec: 96 → 95 · CCC OAS 1 Dec: 1371 → 1353 · DXY 1 Dec: 104.76 → 104.72 · TSX 1 Dec: 34991.76 → 34991.8 · spx_200dma (S&P vs 200-day) 1 Dec: 7351.41 → 7352.5 · br_adv (S&P 500 % advancing, S&P 500 A/D ratio) 1 Dec: 233 → 254 · br_dec (S&P 500 % advancing, S&P 500 A/D ratio) 1 Dec: 251 → 248 · Silver 1 Dec: 42.95 → 42.93 · Gold / silver ratio 1 Dec: 84.2 → 84.3. Charts and statistics use the revised values.",
+          "links": [
+            "credit_hy_oas",
+            "x_hyig",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "dxy",
+            "tsx",
+            "x_tsxusd",
+            "x_rel_tsxusd_spx"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "fills",
+          "t": "5 earlier readings filled late",
+          "b": "Empty in the previous archive, now recorded (since macro_archive_2026-12-01.json): Canada 2Y 1 Dec: 3.39 · Canada 10Y 1 Dec: 3.79 · Canada 2s10s 1 Dec: 40 · Canada − US 2Y 1 Dec: -145 · Canada − US 10Y 1 Dec: -127.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y"
+          ],
+          "severity": "low"
+        }
+      ]
     }
   }
 }

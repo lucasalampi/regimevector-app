@@ -12,9 +12,9 @@ export interface Row {
   chg: string | null;
   fmt: string; dp: number;
   /** How the instrument moves: differences scaled into bp / pp / pt, or percent changes. */
-  mode: 'diff' | 'pct'; scale: number; unit: 'bp' | 'pp' | 'pt' | '%' | 'σ';
+  mode: 'diff' | 'pct'; scale: number; unit: 'bp' | 'pp' | 'pt' | '%' | 'σ' | 'k';
   /** daily sessions, monthly prints / policy decisions / irregular revisions (steps), or flow: the value is itself a daily return or spread. */
-  freq: 'daily' | 'monthly' | 'policy' | 'revised' | 'flow';
+  freq: 'daily' | 'monthly' | 'weekly' | 'policy' | 'revised' | 'flow';
   /** First archive index with an observation. */
   from: number;
   sub: string | null; note: string | null; derived: boolean;

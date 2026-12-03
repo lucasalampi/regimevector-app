@@ -2,6 +2,96 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "q1",
+      "type": "Event",
+      "t": "Label held; risk is now the nearest edge",
+      "b": "Disinflation / Hawkish Pivot holds for a seventeenth session with no tag changes. VIX 18.38, 0.38 above 18: Risk Sentiment (boundary 0.054) is the closest dimension to a change, though risk-on also needs the S&P more than 2% above its 200-day (now 0.64%).",
+      "theme": "equity",
+      "date": "2026-12-02",
+      "links": [
+        "vix",
+        "x_spx200"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "Event",
+      "t": "Broad day under a flat index: 312 up, 170 down",
+      "b": "S&P −0.04%, Nasdaq −0.45% as Nvidia fell 3.2% and chips 2.6%; equal-weight +51bp; Dow +0.63% (seventh gain); TSX +1.19%. Tuesday’s count corrected to 254 up / 248 down.",
+      "theme": "equity",
+      "date": "2026-12-02",
+      "links": [
+        "x_pctadv",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "Policy",
+      "t": "Yields hold above 5%; ADP +76k",
+      "b": "ADP private payrolls +76k (80k expected). 2Y 4.86 (+2bp), 10Y 5.07 (+1bp), 30Y 5.42 (+1bp); 2s10s 21bp. FedWatch: December hike fully priced (91.5% 25bp, 8.5% 50bp). Jobs report Friday.",
+      "theme": "policy",
+      "date": "2026-12-02",
+      "links": [
+        "usy10",
+        "nfp_last"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "Event",
+      "t": "High-yield spreads 9bp tighter",
+      "b": "HY OAS 3.51% as of 1 Dec; credit NORMAL/STABLE, confirmation MIXED; funding TIGHTENING (SOFR 4.02).",
+      "theme": "credit",
+      "date": "2026-12-02",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "Event",
+      "t": "Dollar index 104.85",
+      "b": "Dollar Regime stays USD strong. Tuesday’s close reconciled to 104.72 from 104.76.",
+      "theme": "fx",
+      "date": "2026-12-02",
+      "links": [
+        "dxy"
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "Event",
+      "t": "Oil $2.26 from $90; Brent above $95",
+      "b": "January WTI 86.99 (+0.58), February 85.81; reference 87.74. A close above $90 moves Supply back to persistent. February Brent 95.33 (+0.54), first close above $95.",
+      "theme": "energy",
+      "date": "2026-12-02",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "q7",
+      "type": "Geo",
+      "t": "Strait measure changes: 71.7% → 46.1%",
+      "b": "The direct-crossing series has not printed since 11 Nov, so the archive now reads Kpler total clearance (9.25 mb/d, 7 days to 24 Nov) against its pre-war 17.15: 46.1% below normal. A change of measure, not of flows; below the 70% chokepoint condition. Two of four conditions stay counted.",
+      "theme": "energy",
+      "date": "2026-12-02",
+      "links": [
+        "hormuz_disruption_pct"
+      ]
+    },
+    {
+      "id": "q8",
+      "type": "Geo",
+      "t": "Record 131/7/6/0; base 10 reconfirmed",
+      "b": "Eight repeat entries: LNG tanker struck outbound (UKMTO); intercepts over the Western Region, Riyadh and Jazan; Hajjah launch platform destroyed; two late entries. Mine claims score zero. Base anchor gate fired and was reconfirmed at 10 under the standing delegation; ratification requested. Kuwait flag still open. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-02"
+    },
+    {
       "id": "p1",
       "type": "Event",
       "t": "Back above the 200-day, label held",
