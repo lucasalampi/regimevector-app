@@ -2,9 +2,10 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { openDoc } from '@/components/edition';
+import { openIntraday, snapLabel } from '@/components/Intraday';
 import { ChevronRight } from '@/components/icons';
-import { Kicker, PrimaryButton, Screen } from '@/components/ui';
-import { ED, rowByKey, todaysBrief, todaysMidday, todaysResearch, visibleAlerts, visibleThemes, type Alert, type Theme } from '@/data';
+import { Kicker, OutlineButton, PrimaryButton, Screen } from '@/components/ui';
+import { docIso, ED, intradayById, LIVE_INTRADAY, rowByKey, todaysBrief, todaysMidday, todaysResearch, visibleAlerts, visibleThemes, type Alert, type Theme } from '@/data';
 import { useApp } from '@/store';
 import { C, changeColor, font, MUTED, tabular } from '@/theme';
 
@@ -69,11 +70,17 @@ function EventItem({ a, theme, unread, onRead }: { a: Alert; theme?: Theme; unre
           <Text style={[styles.itemKicker, { color: theme?.color ?? C.a700 }]} numberOfLines={1}>{theme?.short ?? a.theme}</Text>
           <Text style={styles.itemKickerMuted}>· {a.type}</Text>
           {a.internal ? <View style={styles.internal}><Text style={[font(700, 8), { color: C.noticeInk, letterSpacing: 0.6 }]}>INTERNAL</Text></View> : null}
+          {a.intraday ? <View style={styles.internal}><Text style={[font(700, 8), { color: C.noticeInk, letterSpacing: 0.6 }]}>INTRADAY · NOT ARCHIVED</Text></View> : null}
           {unread ? <View style={styles.unread} accessibilityLabel="unread" /> : null}
         </View>
         <Text style={[font(unread ? 600 : 500, 15, 1.3), { color: C.text }]}>{a.t}</Text>
         <Text style={[font(400, 13, 1.45), { color: MUTED }]}>{a.b}</Text>
         {a.links?.length ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>{a.links.map(k => <InstrumentChip key={k} k={k} now={past} />)}</View> : null}
+        {a.intraday ? (
+          <Pressable onPress={() => openIntraday(intradayById(a.intraday))} accessibilityRole="link" hitSlop={6}>
+            <Text style={[font(600, 12.5), { color: C.a700 }]}>Open intraday watch ›</Text>
+          </Pressable>
+        ) : null}
       </View>
     </Pressable>
   );
@@ -92,7 +99,10 @@ export default function Events() {
   const byId = Object.fromEntries(themes.map(t => [t.id, t]));
   const unreadOf = (xs: Alert[]) => xs.filter(a => !read.includes(a.id)).length;
   const days = useMemo(() => [...new Set(shown.map(a => a.date))].sort().reverse(), [shown]);
-  const midday = todaysMidday(role);
+  const middayAny = todaysMidday(role);
+  // The live watch's note sits with the watch; the edition box keeps the archived day's own note.
+  const middayLive = middayAny && LIVE_INTRADAY && docIso(middayAny) === LIVE_INTRADAY.date ? middayAny : undefined;
+  const midday = middayAny && docIso(middayAny) === ED.date ? middayAny : undefined;
   const brief = todaysBrief(role);
   const research = todaysResearch(role)[0];
 
@@ -127,12 +137,12 @@ export default function Events() {
       <View style={{ paddingHorizontal: 18 }}>
         {days.map(day => {
           const items = shown.filter(a => a.date === day);
-          const today = day === ED.date;
+          const today = day === ED.date, after = day > ED.date;
           return (
             <View key={day} style={{ marginBottom: 14 }}>
-              <View style={[styles.dayBar, today && { borderTopColor: C.gold }]}>
-                <Text style={[font(700, 11), { letterSpacing: 0.9, textTransform: 'uppercase', color: '#fff' }]}>{today ? 'Today · ' : ''}{dayLabel(day)}</Text>
-                <Text style={[font(400, 10), { color: C.a400 }]}>{today ? `Edition ${ED.n} · ` : ''}{items.length} {items.length === 1 ? 'item' : 'items'}</Text>
+              <View style={[styles.dayBar, today && { borderTopColor: C.gold }, after && { backgroundColor: C.noticeInk, borderTopColor: C.noticeInk }]}>
+                <Text style={[font(700, 11), { letterSpacing: 0.9, textTransform: 'uppercase', color: '#fff' }]}>{today ? 'Today · ' : after ? 'Intraday · ' : ''}{dayLabel(day)}</Text>
+                <Text style={[font(400, 10), { color: after ? '#f3e3bd' : C.a400 }]}>{today ? `Edition ${ED.n} · ` : after ? `after Edition ${ED.n} · not archived · ` : ''}{items.length} {items.length === 1 ? 'item' : 'items'}</Text>
               </View>
               {items.map(a => <EventItem key={a.id} a={a} theme={byId[a.theme]} unread={!read.includes(a.id)} onRead={() => markRead(a.id)} />)}
             </View>
@@ -143,6 +153,15 @@ export default function Events() {
 
       {/* Today's edition: the mid-day note only on its own day; otherwise the daily brief and the archive */}
       <View style={styles.edition}>
+        {LIVE_INTRADAY ? (
+          <View style={{ gap: 6, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.divider }}>
+            <Text style={[font(700, 9), { letterSpacing: 0.9, color: C.noticeInk }]}>INTRADAY WATCH · {snapLabel(LIVE_INTRADAY).toUpperCase()} · NOT ARCHIVED</Text>
+            <Text style={[font(600, 15, 1.3), { color: C.text }]}>{LIVE_INTRADAY.title}</Text>
+            <Text style={[font(400, 12, 1.45), { color: MUTED }]}>Read against the archived {ED.dateShort} close (Edition {ED.n}); the daily edition below is still the archived state.</Text>
+            <PrimaryButton label="Open intraday watch" onPress={() => openIntraday(LIVE_INTRADAY)} />
+            {middayLive ? <OutlineButton label="Mid-day orientation note (PDF)" onPress={() => openDoc(middayLive)} /> : null}
+          </View>
+        ) : null}
         <Text style={[font(700, 9), { letterSpacing: 0.9, color: C.gold }]}>TODAY'S EDITION · {ED.dateShort.toUpperCase()}</Text>
         {midday ? (
           <>

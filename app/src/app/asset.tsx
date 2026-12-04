@@ -7,6 +7,7 @@ import { InstrumentChart, Sparkline } from '@/components/InstrumentChart';
 import { Kicker, Seg, Tap } from '@/components/ui';
 import { Calibration, EQ_SUB, EqTable } from '@/components/EqDecomp';
 import { ACTIVITY_SUB, ReleaseLog } from '@/components/ReleaseLog';
+import { IntradayQuotePanel } from '@/components/Intraday';
 import { ALL_ROWS, DATES, DIM_LINKS, ED, GROUPS, REGIMES, TRANSMISSION, type Group, type Row } from '@/data';
 import { byRegime, coMovement, flowStats, fmtChange, fmtValue, isFlow, BOARD, MEMBER_BOARD, relBoard, SLEEVE_BOARD, type BoardSpec, isStep, shortDate, stats, windowFor, type Unit } from '@/lib/analytics';
 import { useKeys, useTerminal, useTerminalWide } from '@/lib/terminal';
@@ -156,6 +157,7 @@ export default function Asset() {
           <Text style={[font(500, 12), { color: C.text, flexShrink: 1 }]} numberOfLines={1}>{cur.name}</Text>
           <Text style={[font(400, 12), tabular, { color: MUTED }]}>since {shortDate(DATES[cur.from])}</Text>
         </View>
+        <IntradayQuotePanel row={row} />
         {row.note ? (
           <View style={styles.analytic}>
             <Text style={[font(700, 9), { letterSpacing: 0.9, color: C.gold }]}>RV ANALYTIC{row.derived ? ' · DERIVED' : ''}</Text>

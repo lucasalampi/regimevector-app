@@ -165,6 +165,43 @@ Research entries flagged `midday: true` are mid-day orientation notes, and they 
 
 If the day's daily briefs are not yet in the library, Events says so and offers research published that day instead (for 27 Nov, the XA-E3 Cross-Asset Equilibrium Brief).
 
+## Intraday watch (extra archive type)
+
+An intraday watch is an event snapshot taken **between daily closes**. It is a separate archive type: it never changes the macro archive, the classification, the scenario weights or any series, chart or statistic.
+
+- **Files:** `project/intraday/intraday_YYYY-MM-DD.json` holds the capture record (schema `intraday-capture/1`). `project/intraday/sources/` keeps the operator-supplied sources (the E-special HTML and the mid-day note PDF) with `SHA256SUMS`. Numbers in the record are taken from those sources. `basis` names the archived edition the snapshot was read against.
+- **Build checks:** `npm run build:data` loads every capture and checks it against the macro archive:
+  - the basis edition and date, label, tenure and scenario weights;
+  - the archived dimension tags and boundary distances;
+  - the prior closes it quotes (S&P 500, VIX, 200-day);
+  - the S&P path it draws;
+  - the nominal par curve;
+  - the note's archive-alignment column;
+  - the source files' SHA-256.
+
+  A difference is logged under **Build checks** (Internal), and the terminal shows the archive. The capture itself is not corrected. A capture that names an unknown instrument or a missing basis edition stops the build.
+- **Status:**
+  - `live` while the capture is newer than the latest archived edition and was read against it.
+  - `closed` once the archive holds that day's close: the CP3 checkpoints then read the archived close and mark each rule held or broke.
+  - `superseded` if the archive moved on without that day.
+- **Where it shows while live**, labelled with its snapshot time and the archived close it is read against:
+  - Terminal: an amber strip under the ticker, plus an **Intraday watch** rail item (`g i`, LIVE badge).
+  - Today: an intraday card above the archived regime.
+  - Drill-down: an *Intraday* panel on every instrument the capture quotes. It shows a level, a session %, an ETF-implied bp change, a currency vs USD, or an ETF stand-in, each named as such. The value above the chart, the chart and the statistics stay archived.
+  - Events: a feed item on its own day bar ("Intraday · not archived"), and the watch plus its mid-day note above Today's edition.
+  - More: an Intraday watch entry.
+- **The watch screen (`/intraday`)** has these sections:
+  - governance mark, archive basis and key stats;
+  - the operator-approved view;
+  - regime strip (archived close vs shadow replay; boundary distances for Internal only);
+  - band positions, drivers, transmission map, cross-asset tape;
+  - S&P path, drawn from **archived** closes plus a dashed snapshot step;
+  - regional, breadth and rates context;
+  - what's underpriced, the other side, the timeline and the CP3 checkpoints;
+  - Internal only: archive alignment, build checks and findings;
+  - sources, governance, and a link to the PDF note.
+- **Edition export:** the export sets `localStorage['rv-export']`, so the archived edition's PDF carries no intraday overlay.
+
 ## Positioning book
 
 `content/positioning.json` holds the Saturday book (from the executive brief and the sidecar). Each test is a `level` test on a series (`above`) or a `tag` test on a dimension (`passTags` / `failTags`). A test's window runs from the first edition after `weekIso` to the first edition on or after `resolves`; it is falsified by any failing edition and confirmed when the window closes clean. `build-data` writes `tagHistory` (published tags per edition) so tag tests resolve from the archive. To publish a new week, replace the file and add the two PDFs to `research.json` (set `briefDoc` and `sidecarDoc`).

@@ -17,7 +17,7 @@ export const TABS = [
 const TITLES: Record<string, string> = {
   '/': 'RegimeVector', '/markets': 'Markets', '/research': 'Research', '/events': 'Events', '/more': 'More',
   '/asset': 'Drill-down', '/reader': 'Reader', '/viewer': 'Edition', '/positioning': 'Positioning', '/watchlist': 'Watchlist',
-  '/names': 'Single-name', '/name': 'Issuer', '/search': 'Search', '/settings': 'Settings',
+  '/names': 'Single-name', '/name': 'Issuer', '/search': 'Search', '/settings': 'Settings', '/intraday': 'Intraday watch',
 };
 
 const isTab = (p: string) => TABS.some(t => t.path === p);

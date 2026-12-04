@@ -4,8 +4,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { goTab } from '@/components/Chrome';
 import { openDoc } from '@/components/edition';
+import { IntradayStrip } from '@/components/Intraday';
 import { Bell, FileText, Grid, Menu, Search, Star, Sun } from '@/components/icons';
-import { ALL_ROWS, ED, REGIMES, rowByKey, visibleAlerts, visibleDocs, visibleIssuers, type FlatRow } from '@/data';
+import { ALL_ROWS, ED, INTRADAY, LIVE_INTRADAY, REGIMES, rowByKey, visibleAlerts, visibleDocs, visibleIssuers, type FlatRow } from '@/data';
 import { useApp } from '@/store';
 import { alpha, C, changeColor, font, MUTED, tabular } from '@/theme';
 import { typing } from '@/lib/terminal';
@@ -19,6 +20,7 @@ export const RAIL = [
   { path: '/positioning', label: 'Positioning', key: 'p', Icon: Menu },
   { path: '/watchlist', label: 'Watchlist', key: 'w', Icon: Star },
   { path: '/names', label: 'Single-name', key: 'n', Icon: FileText },
+  ...(INTRADAY.length ? [{ path: '/intraday', label: 'Intraday watch', key: 'i', Icon: Bell }] as const : []),
   { path: '/settings', label: 'Settings', key: 's', Icon: Menu },
 ] as const;
 
@@ -93,6 +95,7 @@ function Rail({ onHelp }: { onHelp: () => void }) {
             style={({ hovered }: { pressed: boolean; hovered?: boolean }) => [s.item, on && s.itemOn, !on && hovered && { backgroundColor: C.a100 }]}>
             <Icon size={17} color={on ? C.a700 : MUTED} />
             <Text style={[font(on ? 600 : 500, 13), { color: on ? C.a700 : C.text, flex: 1 }]}>{label}</Text>
+            {p === '/intraday' && LIVE_INTRADAY ? <View style={[s.badge, { backgroundColor: C.noticeInk }]}><Text style={[font(700, 9), { color: '#fff', letterSpacing: 0.6 }]}>LIVE</Text></View> : null}
             {p === '/events' && unread ? <View style={s.badge}><Text style={[font(600, 10), { color: '#fff' }]}>{unread}</Text></View> : null}
             <Text style={s.hint}>g {key}</Text>
           </Pressable>
@@ -172,7 +175,7 @@ function Palette({ onClose }: { onClose: () => void }) {
 
 const SHORTCUTS: [string, string][] = [
   ['Ctrl K  or  /', 'Search everything'],
-  ['g then t · m · d · e · r · p · w · n · s', 'Go to Today, Markets, Drill-down, Events, Research, Positioning, Watchlist, Single-name, Settings'],
+  [`g then t · m · d · e · r · p · w · n${INTRADAY.length ? ' · i' : ''} · s`, `Go to Today, Markets, Drill-down, Events, Research, Positioning, Watchlist, Single-name, ${INTRADAY.length ? 'Intraday watch, ' : ''}Settings`],
   ['j / k  or  ↓ / ↑', 'Next / previous instrument (Drill-down) or document (Research)'],
   ['[  /  ]', 'Previous / next instrument group (Drill-down)'],
   ['← / →', 'Step the chart crosshair one session; Esc clears it'],
@@ -237,6 +240,7 @@ export function TerminalShell({ children }: { children: ReactNode }) {
     <View style={{ flex: 1, backgroundColor: C.bg }}>
       <StatusBar onSearch={() => setPalette(true)} />
       <Ticker />
+      <IntradayStrip />
       <View style={{ flex: 1, flexDirection: 'row', minHeight: 0 }}>
         <Rail onHelp={() => setHelp(true)} />
         <View style={{ flex: 1, minWidth: 0 }}>{children}</View>

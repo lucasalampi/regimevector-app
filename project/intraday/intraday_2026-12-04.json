@@ -1,0 +1,1355 @@
+{
+  "$schema": "intraday-capture/1",
+  "$comment": "Intraday watch capture: an analytical snapshot taken between daily closes. It is NOT an archived edition: it never changes the archive, the classification, the scenario weights or any series. The app shows it beside the archived state, labelled with its snapshot time. Values are transcribed from the sources listed; build-data checks the stated archive basis against the macro archive.",
+  "id": "C-2026-12-04-4730e5",
+  "date": "2026-12-04",
+  "kind": "E6 intraday special",
+  "status": "Mockup · not engine output",
+  "mark": "Event special · Mockup · Not engine output · Intraday shadow replay is not classification · Weights as archived 3 Dec, not revised",
+  "title": "An AI-revenue scare hits chips as payrolls miss and the market broadens",
+  "short": "AI-revenue scare hits chips; payrolls miss",
+  "sub": "Control watch C-2026-12-04-4730e5 · F5 equity with cross-asset spillover (breadth, confirmed by the 2Y) · ESCALATE by the operator",
+  "dayLabel": "Day 227 (intraday)",
+  "ts": {
+    "eq": "12:43",
+    "idx_eu": "12:00",
+    "idx_jp": "01:45",
+    "fx": "12:58"
+  },
+  "tsNote": "Equities 12:43 ET · FX 12:58 ET · Euro indices 12:00 ET print · Nikkei is the Tokyo close · EODHD delayed 15–20 min",
+  "basis": {
+    "edition": 136,
+    "date": "2026-12-03",
+    "day": 226,
+    "label": "Disinflation / Hawkish Pivot",
+    "tenure": 18,
+    "weights": {
+      "resolution": 0.1,
+      "base": 0.1,
+      "stalemate": 0.08,
+      "escalation": 0.72
+    },
+    "robustness": "0.53 · MODERATE",
+    "transmission": "2 of 4"
+  },
+  "view": {
+    "text": "The label holds; the shock is concentrated, not broad. A reported stall in OpenAI revenue hits AI hardware: semiconductors fall more than five percent, Nvidia and Broadcom about eight, while equal-weight leads cap-weight by one and a half points. The macro leg is rates. November payrolls fell, and the ETF-implied 2Y drops about 10bp into next week's FOMC, against a Policy tilt archived at full strength. Credit is quiet, and Market Structure stays well inside its −2% line.",
+    "approved": "4 Dec 13:04 ET",
+    "note": "Approved by the operator. No trade, level or odds language (A-2, I11)."
+  },
+  "stats": [
+    {
+      "l": "NVDA",
+      "v": -8.202165105930792,
+      "u": "%",
+      "s": "vs 150.57 prior close"
+    },
+    {
+      "l": "Semiconductors (SMH)",
+      "v": -5.521452778310643,
+      "u": "%",
+      "s": "sector laggard"
+    },
+    {
+      "l": "Equal-wt minus cap-wt",
+      "v": 1.5384,
+      "u": "pp",
+      "s": "RSP vs SPY · CTL fire 1.109"
+    },
+    {
+      "l": "2Y (ETF-implied)",
+      "v": -10.06,
+      "u": "bp",
+      "s": "SHY-implied · p90 10bp · payrolls miss"
+    },
+    {
+      "l": "VIX",
+      "v": 20.56,
+      "u": "lvl",
+      "s": "+2.10 pts from 18.46"
+    }
+  ],
+  "snapshot": {
+    "spx": 7312.25,
+    "spx_prev": 7405.9763,
+    "spx_hi": 7372.1401,
+    "spx_lo": 7299.25,
+    "vix": 20.56,
+    "vix_prev": 18.46,
+    "vix_hi": 21.6,
+    "dma": 7358.43,
+    "derived": {
+      "sv": -0.6276,
+      "sv_lo": -0.8042,
+      "fv_eq": 83.666,
+      "fv_lo": 82.4654,
+      "fv_hi": 84.0177,
+      "dxy_c": 104.895,
+      "dxy_c_prev": 105.0736,
+      "dxy_eq": 104.895,
+      "hyx": -0.3878,
+      "g4": -0.2192,
+      "rsp_spy": 1.5384,
+      "vix_d": 2.1,
+      "dd_high": 6.485,
+      "rk_bd": 0.3657,
+      "sp_bd": 0.4223,
+      "ms_bd": 0.3431,
+      "dx_bd": null
+    }
+  },
+  "shadow": [
+    {
+      "name": "Risk Sentiment",
+      "atag": "RISK_TRANSITIONAL",
+      "abd": 0.066,
+      "acol": "a",
+      "tag": "RISK_TRANSITIONAL",
+      "col": "a",
+      "bd": 0.36571428571428555,
+      "note": "VIX 20.56 (high 21.60); bands 18 / 25 / 35",
+      "flip": false
+    },
+    {
+      "name": "Supply Shock",
+      "atag": "EASING",
+      "abd": 0.333,
+      "acol": "a",
+      "tag": "EASING",
+      "col": "a",
+      "bd": 0.42226660959718554,
+      "note": "fv-equiv ≈ 83.67 (USO -1.57%); session 82.5–84.0; bands 75 / 90 / 110",
+      "flip": false
+    },
+    {
+      "name": "Inflation Regime",
+      "atag": "COST_PUSH_TRANSMISSION",
+      "abd": 0.4,
+      "acol": "r",
+      "tag": "COST_PUSH_TRANSMISSION",
+      "col": "r",
+      "bd": 0.4,
+      "note": "monthly inputs — unchanged intraday",
+      "flip": false
+    },
+    {
+      "name": "Policy Stance",
+      "atag": "HAWKISH_TILT",
+      "abd": 1.0,
+      "acol": "r",
+      "tag": "HAWKISH_TILT",
+      "col": "r",
+      "bd": 1.0,
+      "note": "not readable intraday; ETF-implied 2Y ≈ -10bp (≥ p90) after a negative November payrolls print; FOMC 8–9 Dec; no futures pricing in the sources read",
+      "flip": false
+    },
+    {
+      "name": "Growth Signal",
+      "atag": "RESILIENT",
+      "abd": 0.667,
+      "acol": "g",
+      "tag": "RESILIENT",
+      "col": "g",
+      "bd": 0.667,
+      "note": "monthly inputs — November payrolls −6k (BLS, via StockTitan) is new evidence for the daily build",
+      "flip": false
+    },
+    {
+      "name": "Dollar Regime",
+      "atag": "USD_STRONG",
+      "abd": 0.177,
+      "acol": "a",
+      "tag": "outside coded bands",
+      "col": "a",
+      "bd": null,
+      "note": "DXY constructed (ICE weights, EODHD pairs) 104.90 vs 105.07 prior close; bands 100 / 104",
+      "flip": false
+    },
+    {
+      "name": "Market Structure",
+      "atag": "TECHNICAL_NEUTRAL",
+      "abd": 0.338,
+      "acol": "a",
+      "tag": "TECHNICAL_NEUTRAL",
+      "col": "a",
+      "bd": 0.3431051188908486,
+      "note": "SPX 7,312 = -0.63% vs 200DMA 7,358; bands −8 / −2 / +2 / +8",
+      "flip": false
+    }
+  ],
+  "shadowNote": "Composite under replay: no row changes tag at the snapshot. Risk stays RISK_TRANSITIONAL (VIX 20.56, +2.10 pts), and its margin widens from the archived 0.066 to 0.366 because VIX moved away from the 18 edge. Market Structure stays TECHNICAL_NEUTRAL at −0.63% vs the 200DMA (bd 0.343; session low −0.80%). Supply stays EASING (fv-equiv ≈ 83.67). The constructed DXY (104.90) sits above the kit's coded 100–104 band, so the Dollar row is not tagged. The label reads Disinflation / Hawkish Pivot, weights as archived.",
+  "shadowFoot": "fv-equivalent = archived reference 85.0 × (1 + USO session %); the CL settlement curve is canonical. Rows apply the bands as coded (EV-KIT-1.0); values outside a coded band are not tagged; bd not carried in the state file reads n/r. The EV-1.0 BOUNDARY class needs the vendored engine and is not evaluated here.",
+  "gauges": [
+    {
+      "name": "Risk Sentiment",
+      "unit": "VIX",
+      "prev": 18.46,
+      "now": 20.56,
+      "edges": [
+        18,
+        25,
+        35
+      ],
+      "min": 10,
+      "max": 45,
+      "labels": [
+        "ON",
+        "TRANSITIONAL",
+        "OFF",
+        "ACUTE"
+      ]
+    },
+    {
+      "name": "Market Structure",
+      "unit": "% vs 200DMA",
+      "prev": 0.646,
+      "now": -0.628,
+      "edges": [
+        -8,
+        -2,
+        2,
+        8
+      ],
+      "min": -10,
+      "max": 10,
+      "labels": [
+        "",
+        "BREAKDOWN",
+        "NEUTRAL",
+        "ADVANCE",
+        ""
+      ]
+    },
+    {
+      "name": "Dollar Regime",
+      "unit": "DXY (constructed)",
+      "prev": 105.07,
+      "now": 104.9,
+      "edges": [
+        100,
+        104
+      ],
+      "min": 98,
+      "max": 106,
+      "labels": [
+        "",
+        "USD_FIRM",
+        "STRONG (not coded)"
+      ]
+    },
+    {
+      "name": "Supply Shock",
+      "unit": "WTI fv-equiv $",
+      "prev": 85.0,
+      "now": 83.67,
+      "edges": [
+        75,
+        90,
+        110
+      ],
+      "min": 70,
+      "max": 115,
+      "labels": [
+        "",
+        "EASING",
+        "PERSISTENT",
+        ""
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "t": "AI-revenue scare hits hardware",
+      "b": "NVDA −8.20%, AVGO −8.29%, SMH −5.52%, XLK −3.47%, MSFT −3.48%. Forbes, citing the WSJ: OpenAI revenue growth stalled in Q4, at about $50bn annualized at end-November. Forbes and Motley Fool also cite reports of a possible delay to Nvidia's quarterly SEC filing (underlying report not named). Bitcoin −5.05%."
+    },
+    {
+      "t": "Payrolls miss reaches the front end",
+      "b": "November payrolls −6k against a +86k consensus; unemployment 4.0%; Sep–Oct revised down 78k (BLS via StockTitan). ETF-implied 2Y ≈ −10bp, 10Y ≈ −8bp. UMich sentiment 55.7, year-ahead inflation expectations 3.5% (StockTitan, single source)."
+    },
+    {
+      "t": "Rotation, not de-risking",
+      "b": "Equal-weight RSP +0.27% against SPY −1.27%; Dow −0.29%, Russell 2000 +0.11%, Nasdaq −2.19%. Health care +1.70%, staples +1.11%, real estate +0.95% and materials +0.92% lead. VIX +2.10 pts to 20.56; HY excess −0.39, below p90."
+    }
+  ],
+  "transmission": [
+    {
+      "ch": "Equity → vol",
+      "state": "Contained",
+      "b": "VIX +2.10 to 20.56, inside RISK_TRANSITIONAL (18–25)."
+    },
+    {
+      "ch": "Equity → credit",
+      "state": "Quiet",
+      "b": "HYG +0.03%, LQD +0.40%; HY excess −0.39, below p90; IG rallies with duration."
+    },
+    {
+      "ch": "Equity → rates",
+      "state": "Active",
+      "b": "2Y ≈ −10, 10Y ≈ −8, 20Y+ ≈ −6bp ETF-implied; payrolls-led, bull steepener."
+    },
+    {
+      "ch": "Equity → FX",
+      "state": "Muted",
+      "b": "G4 basket −0.22% (below p90); USD/JPY −0.13%; AUD weakest (−0.49%)."
+    },
+    {
+      "ch": "Oil channel",
+      "state": "Off",
+      "b": "fv-equiv ≈ 83.7 (USO −1.57%), well below $90."
+    }
+  ],
+  "fxVsUsd": [
+    [
+      "CAD",
+      0.4
+    ],
+    [
+      "GBP",
+      0.19
+    ],
+    [
+      "EUR",
+      0.17
+    ],
+    [
+      "JPY",
+      0.13
+    ],
+    [
+      "CHF",
+      0.07
+    ],
+    [
+      "CNH",
+      -0.09
+    ],
+    [
+      "AUD",
+      -0.49
+    ]
+  ],
+  "groups": {
+    "Equities": [
+      [
+        "Nasdaq Comp.",
+        -2.189196193867271
+      ],
+      [
+        "S&P 500",
+        -1.2655495535409678
+      ],
+      [
+        "Dow Jones",
+        -0.28967819962402164
+      ],
+      [
+        "S&P 500 equal-wt",
+        0.27280167318359805
+      ],
+      [
+        "Russell 2000",
+        0.11022369990243419
+      ],
+      [
+        "S&P/TSX",
+        0.14478990990922647
+      ],
+      [
+        "Euro Stoxx 50",
+        -0.31296848302666547
+      ],
+      [
+        "EM Equity",
+        -2.303881090008253
+      ],
+      [
+        "Japan (EWJ)",
+        -1.1157069772504635
+      ],
+      [
+        "China large-cap",
+        -0.27217419148255484
+      ]
+    ],
+    "Sectors": [
+      [
+        "Semiconductors",
+        -5.521452778310643
+      ],
+      [
+        "Technology",
+        -3.474774073852427
+      ],
+      [
+        "Cons. Discretionary",
+        -0.4471309099941978
+      ],
+      [
+        "Industrials",
+        -0.5861868833430206
+      ],
+      [
+        "Communication",
+        -0.0368222406333385
+      ],
+      [
+        "Materials",
+        0.9195402298850519
+      ],
+      [
+        "Financials",
+        -0.017667844522961662
+      ],
+      [
+        "Utilities",
+        -0.3135498320268715
+      ],
+      [
+        "Health Care",
+        1.6984440061363015
+      ],
+      [
+        "Real Estate",
+        0.954659375711997
+      ],
+      [
+        "Cons. Staples",
+        1.1123227917120948
+      ],
+      [
+        "Energy",
+        -0.1750756008276344
+      ]
+    ],
+    "Megacaps": [
+      [
+        "NVDA",
+        -8.202165105930792
+      ],
+      [
+        "AVGO",
+        -8.293652638921179
+      ],
+      [
+        "META",
+        0.7999872511991857
+      ],
+      [
+        "MSFT",
+        -3.4809787844404916
+      ],
+      [
+        "AMZN",
+        -2.1485431640775876
+      ],
+      [
+        "GOOGL",
+        -1.6626101264954785
+      ],
+      [
+        "AAPL",
+        0.18451780308490484
+      ]
+    ],
+    "Rates & credit": [
+      [
+        "UST 1-3Y (SHY)",
+        0.1911220715166584
+      ],
+      [
+        "UST 7-10Y (IEF)",
+        0.5711915034849024
+      ],
+      [
+        "UST 20Y+ (TLT)",
+        0.9390259171153215
+      ],
+      [
+        "TIPS",
+        0.34167468719921157
+      ],
+      [
+        "IG Credit",
+        0.4030300087404237
+      ],
+      [
+        "HY Credit",
+        0.03275252194419043
+      ],
+      [
+        "Regional banks",
+        -0.44016711429424316
+      ]
+    ],
+    "Commodities & FX": [
+      [
+        "Gold (GLD)",
+        0.6169418353654921
+      ],
+      [
+        "Silver (SLV)",
+        0.45750060197446984
+      ],
+      [
+        "Copper (CPER)",
+        -0.5331753554502328
+      ],
+      [
+        "WTI (USO)",
+        -1.5694107575973892
+      ],
+      [
+        "Brent (BNO)",
+        -1.4670619235836568
+      ],
+      [
+        "Nat gas (UNG)",
+        -2.279340446168776
+      ],
+      [
+        "USD (UUP)",
+        -0.18308921438082715
+      ],
+      [
+        "EUR vs USD",
+        0.16754429738541354
+      ],
+      [
+        "JPY vs USD",
+        0.12742926560994627
+      ],
+      [
+        "GBP vs USD",
+        0.1859095403365263
+      ],
+      [
+        "CHF vs USD",
+        0.07156136448733807
+      ],
+      [
+        "CAD vs USD",
+        0.3959745591617936
+      ],
+      [
+        "Bitcoin",
+        -5.052531151992678
+      ]
+    ]
+  },
+  "hist": [
+    [
+      "10-15",
+      7744.06
+    ],
+    [
+      "10-16",
+      7659.44
+    ],
+    [
+      "10-19",
+      7690.73
+    ],
+    [
+      "10-20",
+      7712.57
+    ],
+    [
+      "10-21",
+      7757.17
+    ],
+    [
+      "10-22",
+      7663.43
+    ],
+    [
+      "10-23",
+      7623.68
+    ],
+    [
+      "10-26",
+      7676.77
+    ],
+    [
+      "10-27",
+      7722.6
+    ],
+    [
+      "10-28",
+      7743.98
+    ],
+    [
+      "10-29",
+      7720.39
+    ],
+    [
+      "10-30",
+      7580.07
+    ],
+    [
+      "11-02",
+      7541.4
+    ],
+    [
+      "11-03",
+      7568.92
+    ],
+    [
+      "11-04",
+      7688.62
+    ],
+    [
+      "11-05",
+      7353.73
+    ],
+    [
+      "11-06",
+      7376.86
+    ],
+    [
+      "11-09",
+      7549.94
+    ],
+    [
+      "11-10",
+      7520.93
+    ],
+    [
+      "11-11",
+      7619.38
+    ],
+    [
+      "11-12",
+      7592.4
+    ],
+    [
+      "11-13",
+      7561.67
+    ],
+    [
+      "11-16",
+      7416.59
+    ],
+    [
+      "11-17",
+      7340.53
+    ],
+    [
+      "11-18",
+      7323.63
+    ],
+    [
+      "11-19",
+      7175.83
+    ],
+    [
+      "11-20",
+      6910.39
+    ],
+    [
+      "11-23",
+      7237.17
+    ],
+    [
+      "11-24",
+      7201.09
+    ],
+    [
+      "11-25",
+      7182.78
+    ],
+    [
+      "11-27",
+      7297.49
+    ],
+    [
+      "11-30",
+      7344.73
+    ],
+    [
+      "12-01",
+      7404.2
+    ],
+    [
+      "12-02",
+      7401.26
+    ],
+    [
+      "12-03",
+      7405.98
+    ]
+  ],
+  "regional": [
+    {
+      "region": "Japan",
+      "local": "Nikkei 59,945",
+      "lchg": -2.7,
+      "proxy": "EWJ",
+      "pchg": "−1.12",
+      "read": "Nikkei closed −2.70% before the US catalysts; no attribution in the sources read"
+    },
+    {
+      "region": "Euro area",
+      "local": "Euro Stoxx 50 6,202",
+      "lchg": -0.31,
+      "proxy": "—",
+      "pchg": "—",
+      "read": "12:00 ET print; DAX +0.40% against Euro Stoxx −0.31%: the AI move is US-centred"
+    },
+    {
+      "region": "Canada",
+      "local": "TSX 35,523",
+      "lchg": 0.14,
+      "proxy": "EWC",
+      "pchg": "+0.60",
+      "read": "TSX firmer on materials; CAD stronger, USD/CAD −0.40%"
+    },
+    {
+      "region": "Emerging / China",
+      "local": "—",
+      "lchg": null,
+      "proxy": "EEM · FXI",
+      "pchg": "−2.30 · −0.27",
+      "read": "EEM −2.30% vs FXI −0.27%: chip-weighted markets lead the decline (by weight, not attributed)"
+    }
+  ],
+  "megacaps": [
+    [
+      "AVGO",
+      315.54,
+      -8.29
+    ],
+    [
+      "NVDA",
+      138.22,
+      -8.2
+    ],
+    [
+      "MSFT",
+      450.85,
+      -3.48
+    ],
+    [
+      "AMZN",
+      253.22,
+      -2.15
+    ],
+    [
+      "GOOGL",
+      286.86,
+      -1.66
+    ],
+    [
+      "AAPL",
+      347.49,
+      0.18
+    ],
+    [
+      "META",
+      632.53,
+      0.8
+    ]
+  ],
+  "rangePos": [
+    [
+      "Semiconductors",
+      57
+    ],
+    [
+      "Nasdaq-100",
+      24
+    ],
+    [
+      "S&P 500",
+      13
+    ],
+    [
+      "S&P equal-wt",
+      23
+    ],
+    [
+      "Russell 2000",
+      51
+    ],
+    [
+      "Cons. Staples",
+      14
+    ],
+    [
+      "HY Credit",
+      34
+    ],
+    [
+      "IG Credit",
+      53
+    ],
+    [
+      "UST 7-10Y",
+      71
+    ],
+    [
+      "Brent",
+      79
+    ],
+    [
+      "Gold",
+      87
+    ]
+  ],
+  "breadthRead": "The damage is narrow. Semis (−5.52%) and technology (−3.47%) carry the index while health care (+1.70%), staples (+1.11%), real estate (+0.95%) and materials (+0.92%) rise and financials are flat (−0.02%). Equal-weight leads cap-weight by +1.54 pp, the CTL breadth lever at fire (1.109). The megacap table splits: NVDA −8.20%, AVGO −8.29% and MSFT −3.48% against META +0.80% and AAPL +0.18%. Intraday shape: SMH sits at 57% of its range and RSP at 23%.",
+  "rates": {
+    "etf": [
+      {
+        "etf": "SHY (UST 1-3Y)",
+        "px": 0.19,
+        "dur": 1.9,
+        "dy": -10.1,
+        "key": "usy2"
+      },
+      {
+        "etf": "IEF (UST 7-10Y)",
+        "px": 0.57,
+        "dur": 7.1,
+        "dy": -8.0,
+        "key": "usy10"
+      },
+      {
+        "etf": "TLT (UST 20Y+)",
+        "px": 0.94,
+        "dur": 16.0,
+        "dy": -5.9,
+        "key": "usy30"
+      }
+    ],
+    "par": [
+      {
+        "t": "5Y",
+        "nom": [
+          4.91,
+          4.92
+        ],
+        "real": [
+          2.72,
+          2.77
+        ],
+        "be": [
+          2.19,
+          2.15
+        ],
+        "beBp": -4,
+        "key": "usy5"
+      },
+      {
+        "t": "10Y",
+        "nom": [
+          5.07,
+          5.08
+        ],
+        "real": [
+          2.91,
+          2.95
+        ],
+        "be": [
+          2.16,
+          2.13
+        ],
+        "beBp": -3,
+        "key": "usy10"
+      },
+      {
+        "t": "30Y",
+        "nom": [
+          5.42,
+          5.42
+        ],
+        "real": [
+          3.28,
+          3.3
+        ],
+        "be": [
+          2.14,
+          2.12
+        ],
+        "beBp": -2,
+        "key": "usy30"
+      }
+    ],
+    "parNote": "Par real curve via EODHD (Treasury); breakeven derived. 2 → 3 Dec closes.",
+    "read": "Intraday direction: lower yields, led by the front end (ETF-implied 2Y ≈ −10, 10Y ≈ −8, 20Y+ ≈ −6bp). The 2Y lever is just over p90 (10bp) and confirms the F5 fire. TIP-implied real 10Y ≈ −5bp, so breakevens fall about 3bp. One source conflict: Motley Fool has the 10Y near 5.08% at 11:31 ET, the prior close level, while IEF implies about −8bp (F2). The payrolls miss lands four sessions before the 8–9 Dec FOMC, against a Policy tilt archived at bd 1.000."
+  },
+  "underpriced": "A labour-market miss against a full-strength hawkish tilt. Policy is archived HAWKISH_TILT at bd 1.000, yet November payrolls fell and the front end rallies about 10bp into the 8–9 Dec FOMC. The intraday tape cannot read Policy, and no futures pricing appears in the sources read, so the daily build has to say whether the tilt survives. Separately, the AI-revenue story is a fundamental read on the AI-capex chain, not a single-name governance event, and Broadcom reports after the close on 9 Dec.",
+  "otherSide": [
+    {
+      "t": "This is sector rotation, not macro stress.",
+      "b": "RSP and IWM are up, credit is quiet (HYG +0.03%) and VIX is still in the transitional band."
+    },
+    {
+      "t": "The OpenAI figures are single-source.",
+      "b": "Forbes attributes them to the WSJ, citing unnamed people; the WSJ report was not read."
+    },
+    {
+      "t": "One payrolls print is noisy.",
+      "b": "BLS called the change essentially unchanged, and unemployment fell to 4.0% from the 4.1% consensus."
+    },
+    {
+      "t": "The rates move is ETF-implied.",
+      "b": "ETF-implied moves have overstated cash moves before (E2, E3), and one source has the 10Y unchanged."
+    }
+  ],
+  "timeline": [
+    [
+      "3 Dec, close",
+      "S&P 500 closes at 7,405.98, inside TECHNICAL_NEUTRAL; the archive holds Disinflation / Hawkish Pivot with Policy at full strength (bd 1.000).",
+      "EODHD · archive n=136"
+    ],
+    [
+      "4 Dec, Tokyo",
+      "Nikkei 225 closes −2.70%, before the US catalysts; no attribution in the sources read.",
+      "EODHD"
+    ],
+    [
+      "4 Dec, 08:30 ET",
+      "November payrolls −6k against a +86k consensus; unemployment 4.0%; September and October revised down a combined 78k.",
+      "BLS via StockTitan (consensus: Dow Jones via CNBC)"
+    ],
+    [
+      "4 Dec, morning",
+      "WSJ, as cited by Forbes: OpenAI revenue growth stalled in Q4, at about $50bn annualized. Forbes and Motley Fool also cite reports of a possible delay to Nvidia's quarterly SEC filing (underlying report not named). Chips and AI-infrastructure names lead the decline.",
+      "Forbes (citing WSJ) · Motley Fool · StockTitan"
+    ],
+    [
+      "4 Dec, 12:43 ET",
+      "Snapshot: NVDA −8.20%, SMH −5.52%, S&P 500 −1.27%, equal-weight +0.27%, 2Y ≈ −10bp. Control watch C-2026-12-04-4730e5 lit equity+x on breadth with the 2Y as confirmation; operator ESCALATE.",
+      "EODHD · ledger #25–26"
+    ],
+    [
+      "8–9 Dec",
+      "FOMC meeting with a Summary of Economic Projections; Broadcom reports after the close on 9 Dec.",
+      "StockTitan · cb_calendar_v1"
+    ]
+  ],
+  "checkpoints": [
+    {
+      "leg": "S&P 500",
+      "intraday": "EODHD 7,312 (−0.63% vs 200DMA 7,358)",
+      "canonical": "dual-source close; 200DMA via ADR-MS-001",
+      "test": "close ≥ 7,211 (−2% line)",
+      "at": "inside",
+      "why": "Market Structure holds above the −2% line (≈7,211)",
+      "key": "x_spx200",
+      "rule": {
+        "gte": -2
+      }
+    },
+    {
+      "leg": "UST 2Y / 10Y",
+      "intraday": "ETF-implied −10 / −8bp",
+      "canonical": "Treasury par close",
+      "test": "Treasury par close vs 4.86 / 5.08",
+      "at": "at close",
+      "why": "Size of the payrolls move into the FOMC",
+      "key": "usy2"
+    },
+    {
+      "leg": "Breadth",
+      "intraday": "RSP−SPY +1.54 pp (CTL fire 1.109)",
+      "canonical": "official closes",
+      "test": "official closes vs fire 1.109",
+      "at": "inside",
+      "why": "Does the F5 breadth lever hold at the close",
+      "key": "x_rspspx",
+      "rule": {
+        "gte": 110.9
+      },
+      "ruleNote": "fire 1.109 pp = 110.9 bp in the archive series"
+    },
+    {
+      "leg": "VIX",
+      "intraday": "EODHD 20.56",
+      "canonical": "Cboe 4:15 settle (VIXCLS)",
+      "test": "18 ≤ settle < 25",
+      "at": "inside",
+      "why": "Risk stays RISK_TRANSITIONAL (18–25)",
+      "key": "vix",
+      "rule": {
+        "gte": 18,
+        "lt": 25
+      }
+    },
+    {
+      "leg": "NVDA / AVGO / SMH",
+      "intraday": "EODHD −8.20% / −8.29% / −5.52%",
+      "canonical": "official close",
+      "test": "close ÷ snapshot",
+      "at": "at close",
+      "why": "Move persistence (close ÷ snapshot)"
+    }
+  ],
+  "alignment": [
+    {
+      "leg": "S&P 500",
+      "key": "spx",
+      "note": 7405.98,
+      "eodhd": 7405.98,
+      "disp": "match"
+    },
+    {
+      "leg": "Nasdaq Comp.",
+      "key": "nasdaq",
+      "note": 24773.02,
+      "eodhd": 24773.02,
+      "disp": "match"
+    },
+    {
+      "leg": "Dow Jones",
+      "key": "dow",
+      "note": 51156.87,
+      "eodhd": 51156.87,
+      "disp": "match"
+    },
+    {
+      "leg": "S&P/TSX",
+      "key": "tsx",
+      "note": 35471.63,
+      "eodhd": 35471.6,
+      "disp": "match"
+    },
+    {
+      "leg": "VIX",
+      "key": "vix",
+      "note": 18.46,
+      "eodhd": 18.46,
+      "disp": "match"
+    },
+    {
+      "leg": "USDCAD",
+      "key": "usdcad",
+      "note": 1.4262,
+      "eodhd": 1.4268,
+      "disp": "Δ0.05% — basis/timestamp; canonical stands"
+    },
+    {
+      "leg": "EURUSD",
+      "key": "eurusd",
+      "note": 1.0822,
+      "eodhd": 1.0813,
+      "disp": "Δ0.08% — basis/timestamp; canonical stands"
+    },
+    {
+      "leg": "USDJPY",
+      "key": "usdjpy",
+      "note": 160.676,
+      "eodhd": 160.875,
+      "disp": "Δ0.12% — basis/timestamp; canonical stands"
+    },
+    {
+      "leg": "UST 2Y",
+      "key": "usy2",
+      "note": 4.86,
+      "eodhd": 4.86,
+      "disp": "match (Treasury par)"
+    },
+    {
+      "leg": "UST 10Y",
+      "key": "usy10",
+      "note": 5.08,
+      "eodhd": 5.08,
+      "disp": "match (Treasury par)"
+    },
+    {
+      "leg": "UST 30Y",
+      "key": "usy30",
+      "note": 5.42,
+      "eodhd": 5.42,
+      "disp": "match (Treasury par)"
+    },
+    {
+      "leg": "DXY (constructed, ICE weights)",
+      "key": "dxy",
+      "note": 105.06,
+      "eodhd": 105.07,
+      "disp": "match"
+    }
+  ],
+  "findings": [
+    [
+      "F1",
+      "CTL fire at 12:32 ET: RSP−SPY +1.44 pp ≥ fire 1.109, confirmed by ETF-implied 2Y −10.06bp vs p90 10.0, a thin margin. At this snapshot breadth is +1.54 pp and 2Y ≈ −10.1bp.",
+      "Logged; the note stands on the operator's ESCALATE. CP3 rechecks at the close."
+    ],
+    [
+      "F2",
+      "Motley Fool reports the 10Y near 5.08% at 11:31 ET (the 3 Dec close); IEF implies ≈ −8bp at the 12:43 ET snapshot.",
+      "Source conflict; size owed at the official close."
+    ],
+    [
+      "F3",
+      "The constructed DXY (104.90) sits above the kit's coded Dollar band (100–104); the archived tag USD_STRONG is not coded in the kit.",
+      "Logged; no tag inferred. The daily build decides."
+    ],
+    [
+      "F4",
+      "Euro indices at the 12:00 ET print; the Nikkei is today's Tokyo close, before the US catalysts.",
+      "Noted."
+    ],
+    [
+      "F5",
+      "Sources: Forbes (citing WSJ), Motley Fool, StockTitan (citing BLS, Dow Jones/CNBC). 24/7 Wall St page unreachable. OpenAI figures and the Nvidia filing report are single-source or unnamed.",
+      "Logged per I12."
+    ],
+    [
+      "F6",
+      "event_trigger_v1.py not run (no vendored engine); BOUNDARY UNEVALUATED. The product exists on the operator's ESCALATE of C-2026-12-04-4730e5.",
+      "Standing footnote."
+    ]
+  ],
+  "sources": [
+    {
+      "t": "Forbes (citing the WSJ)",
+      "url": "https://www.forbes.com/sites/antoniopequenoiv/2026/12/04/major-tech-stocks-tumble-amid-nvidia-filing-delay-and-poor-jobs-report/"
+    },
+    {
+      "t": "Motley Fool midday",
+      "url": "https://fool.com/coverage/stock-market-today/2026/12/04/stock-market-midday-dec-4-nasdaq-plunges-nearly-2-as-nvidia-and-amd-lead-ai-sell-off"
+    },
+    {
+      "t": "StockTitan live (citing BLS)",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-4-2026"
+    }
+  ],
+  "sourceNote": "Market data EODHD (delayed 15–20 min); Treasury par and real curves via EODHD. Intraday figures differ by source and time. The OpenAI revenue figures are single-source (Forbes citing the WSJ, which was not read); the Nvidia filing report is unnamed. A 24/7 Wall St page on the OpenAI report could not be read.",
+  "governance": "Never classifies, never writes the archive, weights, flags or declarations. Companion to the 4-page Mid-Day Macro Orientation Note under EV-FMT-1.2. Ledger: #25 CTL_FIRE, #26 ADJUDICATION, #27 TRIGGER. Compliance: public data and syndicated public news only; no desk-sourced content (I12). No probability or confidence language on the view surface (I11). Shadow replay applies coded bands and writes nothing; label, weights and governance flags are untouched. The A-2 view text was approved by the operator (4 Dec 13:04 ET). Built with EV-KIT-1.0.",
+  "quotes": [
+    {
+      "key": "spx",
+      "basis": "level",
+      "v": 7312.25,
+      "pct": -1.2655495535409678,
+      "range": [
+        7299.25,
+        7372.1401
+      ],
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "nasdaq",
+      "basis": "pct",
+      "pct": -2.189196193867271,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "dow",
+      "basis": "pct",
+      "pct": -0.28967819962402164,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "russell2k",
+      "basis": "pct",
+      "pct": 0.11022369990243419,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "tsx",
+      "basis": "level",
+      "v": 35523,
+      "pct": 0.14478990990922647,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "vix",
+      "basis": "level",
+      "v": 20.56,
+      "chgPts": 2.1,
+      "hi": 21.6,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "x_spx200",
+      "basis": "pp",
+      "v": -0.6276,
+      "lo": -0.8042,
+      "unit": "% vs 200DMA",
+      "src": "SPX 7,312 vs archived 200DMA 7,358.43"
+    },
+    {
+      "key": "x_rspspx",
+      "basis": "pp",
+      "v": 1.5384,
+      "unit": "pp (RSP − SPY)",
+      "src": "EODHD 12:43 ET · CTL fire 1.109"
+    },
+    {
+      "key": "usy2",
+      "basis": "bp",
+      "v": -10.1,
+      "src": "SHY-implied (eff. duration 1.9, assumed)"
+    },
+    {
+      "key": "usy10",
+      "basis": "bp",
+      "v": -8.0,
+      "src": "IEF-implied (eff. duration 7.1, assumed)"
+    },
+    {
+      "key": "usy30",
+      "basis": "bp",
+      "v": -5.9,
+      "src": "TLT-implied, 20Y+ bucket (eff. duration 16.0, assumed)"
+    },
+    {
+      "key": "dxy",
+      "basis": "level",
+      "v": 104.895,
+      "prev": 105.0736,
+      "src": "constructed from ICE weights, EODHD pairs, 12:58 ET"
+    },
+    {
+      "key": "eurusd",
+      "basis": "vsusd",
+      "ccy": "EUR",
+      "pct": 0.16754429738541354,
+      "src": "EODHD 12:58 ET"
+    },
+    {
+      "key": "gbpusd",
+      "basis": "vsusd",
+      "ccy": "GBP",
+      "pct": 0.1859095403365263,
+      "src": "EODHD 12:58 ET"
+    },
+    {
+      "key": "usdjpy",
+      "basis": "vsusd",
+      "ccy": "JPY",
+      "pct": 0.12742926560994627,
+      "src": "EODHD 12:58 ET"
+    },
+    {
+      "key": "usdcad",
+      "basis": "vsusd",
+      "ccy": "CAD",
+      "pct": 0.3959745591617936,
+      "src": "EODHD 12:58 ET"
+    },
+    {
+      "key": "wti",
+      "basis": "level",
+      "v": 83.666,
+      "range": [
+        82.4654,
+        84.0177
+      ],
+      "approx": true,
+      "src": "fv-equivalent = archived reference 85.0 × (1 + USO session %); the CL settlement curve is canonical"
+    },
+    {
+      "key": "cmd_px_uso",
+      "basis": "pct",
+      "pct": -1.5694107575973892,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "brent",
+      "basis": "proxy",
+      "proxy": "BNO",
+      "pct": -1.4670619235836568,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_px_bno",
+      "basis": "pct",
+      "pct": -1.4670619235836568,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "gold",
+      "basis": "proxy",
+      "proxy": "GLD",
+      "pct": 0.6169418353654921,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_px_gld",
+      "basis": "pct",
+      "pct": 0.6169418353654921,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_silver_spot",
+      "basis": "proxy",
+      "proxy": "SLV",
+      "pct": 0.45750060197446984,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_px_slv",
+      "basis": "pct",
+      "pct": 0.45750060197446984,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_snap_copper",
+      "basis": "proxy",
+      "proxy": "CPER",
+      "pct": -0.5331753554502328,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_px_cper",
+      "basis": "pct",
+      "pct": -0.5331753554502328,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "cmd_px_ung",
+      "basis": "pct",
+      "pct": -2.279340446168776,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "credit_proxy_hyg",
+      "basis": "pct",
+      "pct": 0.03275252194419043,
+      "src": "EODHD 12:43 ET"
+    },
+    {
+      "key": "credit_hy_oas",
+      "basis": "proxy",
+      "proxy": "HYG price",
+      "pct": 0.03275252194419043,
+      "src": "EODHD 12:43 ET; a price change, not a spread"
+    },
+    {
+      "key": "credit_ig_oas",
+      "basis": "proxy",
+      "proxy": "LQD price",
+      "pct": 0.4030300087404237,
+      "src": "EODHD 12:43 ET; a price change, not a spread"
+    },
+    {
+      "key": "nfp_last",
+      "basis": "release",
+      "text": "November payrolls −6k (consensus +86k); September and October revised down a combined 78k",
+      "src": "BLS via StockTitan (consensus: Dow Jones via CNBC)"
+    },
+    {
+      "key": "unemployment",
+      "basis": "release",
+      "text": "November unemployment 4.0% (consensus 4.1%)",
+      "src": "BLS via StockTitan"
+    }
+  ],
+  "doc": "midday-2026-12-04.pdf",
+  "files": [
+    {
+      "name": "E6_AI_Revenue_Scare_Special_2026-12-04.html",
+      "sha256": "248d19425f1268c381102dcdca4af6b8a3621dcf393c64b8b2d4dd1a66e6b07e",
+      "role": "E6 intraday special (interactive)"
+    },
+    {
+      "name": "RV_MidDay_Macro_Orientation_Note_2026-12-04_MOCKUP.pdf",
+      "sha256": "f9ec11a17365206f1657dfe91a114b531478009c00108233a33651cda5d5133e",
+      "role": "Mid-Day Macro Orientation Note, 4 pages"
+    }
+  ]
+}

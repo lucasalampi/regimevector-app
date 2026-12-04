@@ -249,7 +249,7 @@ async function shots(browser) {
   const base = `http://127.0.0.1:${server.address().port}`;
   const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5 })).newPage();
   await page.goto(base + '/');
-  await page.evaluate(r => localStorage.setItem('rv-app', JSON.stringify({ state: { authed: true, email: 'analyst@firm.com', role: r }, version: 3 })), role);
+  await page.evaluate(r => { localStorage.setItem('rv-app', JSON.stringify({ state: { authed: true, email: 'analyst@firm.com', role: r }, version: 3 })); localStorage.setItem('rv-export', '1'); }, role);
   const list = [
     ['Today', '/'], ['Markets', '/markets'], ['Drill-down · S&P vs 200-day', `/asset?group=equities&sym=${encodeURIComponent('S&P vs 200-day')}`],
     ['Events', '/events'], ['Research', '/research'], ['Drill-down · 2s10s', '/asset?group=rates&sym=2s10s'],

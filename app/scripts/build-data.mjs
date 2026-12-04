@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rel = (...p) => path.join(ROOT, ...p);
@@ -542,6 +543,73 @@ const scenarios = {
     chg: priorW ? Math.round(((w[k] ?? 0) - (priorW[k] ?? 0)) * 100) : 0,
   })),
 };
+// ---------- intraday watch captures (extra archive type; never written into series or the classification) ----------
+// project/intraday/intraday_*.json: snapshots taken between daily closes. Each names the archived edition it was taken
+// against (`basis`); the build checks that basis, the prior closes it quotes and its source files against the archive,
+// and marks it `live` while it is newer than the latest archived edition.
+const intraday = (() => {
+  const dir = rel('..', 'project', 'intraday');
+  if (!fs.existsSync(dir)) return [];
+  const rowKeys = new Set(instruments.groups.flatMap(g => g.rows.map(r => r.key)));
+  const idxOf = d => eds.findIndex(e => e.date === d);
+  const dpOf = v => (String(v).split('.')[1] ?? '').length;
+  const near = (a, b, dp) => a != null && b != null && Math.abs(a - b) <= 0.5 * 10 ** -dp + 1e-9;
+  const caps = fs.readdirSync(dir).filter(f => /^intraday_.*\.json$/.test(f)).sort().map(f => ({ f, c: readJson(path.join(dir, f)) }));
+  return caps.map(({ f, c }) => {
+    const checks = [];
+    const chk = (t, ok, b) => checks.push({ t, ok: !!ok, b });
+    const bi = c.basis.edition - 1, be = eds[bi];
+    if (!be || be.date !== c.basis.date) fail(`${f}: basis edition ${c.basis.edition} (${c.basis.date}) is not in the archive`);
+    chk('Basis edition', true, `Edition ${c.basis.edition}, ${shortDate(c.basis.date)} close (${path.basename(archivePath)})`);
+    chk('Archived label', labelOf(be) === c.basis.label, `archive ${labelOf(be)} · capture ${c.basis.label}`);
+    if (c.basis.tenure != null) chk('Tenure', be.hy_state?.published_tenure === c.basis.tenure, `archive ${be.hy_state?.published_tenure} · capture ${c.basis.tenure}`);
+    const bw = be.scenario_weights ?? {};
+    const wOk = Object.entries(c.basis.weights ?? {}).every(([k, v]) => Math.abs((bw[k] ?? 0) - v) < 1e-9);
+    chk('Scenario weights', wOk, Object.keys(c.basis.weights ?? {}).map(k => `${k} ${Math.round((bw[k] ?? 0) * 100)}`).join(' · '));
+    const dimsB = be.regime_tags?.dimensions ?? {};
+    const badDims = (c.shadow ?? []).filter(d => dimsB[d.name]?.tag !== d.atag || !near(dimsB[d.name]?.boundary_distance, d.abd, 3));
+    chk('Archived dimension tags', !badDims.length, badDims.length ? badDims.map(d => `${d.name}: archive ${dimsB[d.name]?.tag} ${dimsB[d.name]?.boundary_distance} · capture ${d.atag} ${d.abd}`).join('; ') : `${(c.shadow ?? []).length} of ${(c.shadow ?? []).length} match the archive`);
+    const sn = c.snapshot ?? {};
+    const priors = [['S&P 500', 'spx', sn.spx_prev], ['VIX', 'vix', sn.vix_prev]].filter(x => x[2] != null)
+      .map(([l, k, v]) => ({ l, a: series[k]?.[bi], v, ok: near(series[k]?.[bi], v, 2) }));
+    if (sn.dma != null) priors.push({ l: '200-day average', a: be.assets?.spx_200dma, v: sn.dma, ok: near(be.assets?.spx_200dma, sn.dma, 2) });
+    chk('Prior closes quoted', priors.every(p => p.ok), priors.map(p => `${p.l} ${p.v} vs archive ${p.a}`).join(' · '));
+    const hist = (c.hist ?? []).map(([md, v]) => { const d = `${c.basis.date.slice(0, 4)}-${md}`, i = idxOf(d); return { d, v, a: i >= 0 ? series.spx?.[i] : null }; });
+    const histBad = hist.filter(h => !near(h.a, h.v, 2));
+    if (hist.length) chk('S&P path closes', !histBad.length, histBad.length ? histBad.map(h => `${shortDate(h.d)} ${h.v} vs archive ${h.a ?? 'none'}`).join(' · ') : `${hist.length} of ${hist.length} closes match the archive`);
+    const align = (c.alignment ?? []).map(a => {
+      const v = series[a.key]?.[bi];
+      return { ...a, archive: v ?? null, ok: near(v, a.note, dpOf(a.note)) };
+    });
+    if (align.length) chk('Archive alignment', align.every(a => a.ok), `${align.filter(a => a.ok).length} of ${align.length} legs: the note's archive column matches the archive`);
+    const par = (c.rates?.par ?? []).filter(r => r.key && series[r.key]);
+    if (par.length) {
+      const bad = par.filter(r => !near(series[r.key][bi - 1], r.nom[0], 2) || !near(series[r.key][bi], r.nom[1], 2));
+      chk('Par curve (nominal)', !bad.length, bad.length ? bad.map(r => `${r.t} ${r.nom.join(' → ')} vs archive ${series[r.key][bi - 1]} → ${series[r.key][bi]}`).join(' · ') : `${par.map(r => r.t).join(' / ')} match the archive on ${shortDate(eds[bi - 1].date)} and ${shortDate(c.basis.date)}`);
+    }
+    const unknown = (c.quotes ?? []).filter(q => !rowKeys.has(q.key)).map(q => q.key);
+    if (unknown.length) fail(`${f}: quotes name unknown instruments ${unknown.join(', ')}`);
+    const srcDir = path.join(dir, 'sources');
+    for (const file of c.files ?? []) {
+      const p = path.join(srcDir, file.name);
+      const ok = fs.existsSync(p) && createHash('sha256').update(fs.readFileSync(p)).digest('hex') === file.sha256;
+      chk('Source file', ok, `${file.name} ${ok ? 'sha256 verified' : 'missing or hash mismatch'}`);
+    }
+    if (c.doc && !research.docs.some(d => d.file === c.doc)) fail(`${f}: doc ${c.doc} is not in content/research.json`);
+    // Once the archive holds that day's close, the watch is a record: checkpoints read the archived close.
+    const ci = idxOf(c.date);
+    const status = ci >= 0 ? 'closed' : c.basis.edition === N ? 'live' : 'superseded';
+    const checkpoints = (c.checkpoints ?? []).map(k => {
+      const close = ci >= 0 && k.key ? series[k.key]?.[ci] ?? null : null;
+      const r = k.rule, pass = close == null || !r ? null : (r.gte == null || close >= r.gte) && (r.lt == null || close < r.lt);
+      return { ...k, close, pass };
+    });
+    const failed = checks.filter(x => !x.ok);
+    console.log(`build-data: intraday ${c.id} (${c.date}) ${status}; ${checks.length - failed.length}/${checks.length} checks pass${failed.length ? ' — ' + failed.map(x => x.t).join(', ') : ''}`);
+    return { ...c, file: f, status, checks, alignment: align, checkpoints, closeEdition: ci >= 0 ? ci + 1 : null };
+  }).reverse();
+})();
+
 const out = {
   generatedFrom: path.basename(archivePath),
   edition: {
@@ -560,6 +628,7 @@ const out = {
   dates: eds.map(e => e.date),
   // Published dimension tags per edition (positioning tests resolve on tags, not on levels).
   releases,
+  intraday,
   tagHistory: Object.fromEntries(Object.keys(dimsRaw).map(name => [name, eds.map(e => e.regime_tags?.dimensions?.[name]?.tag ?? null)])),
   regimeTints: instruments.regimeTints,
   dimensionLinks: instruments.dimensionLinks ?? {},

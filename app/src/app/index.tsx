@@ -1,8 +1,9 @@
 import { Text, View } from 'react-native';
 import { DriverList, openDoc, RegimeCard, viewTitle, ViewText } from '@/components/edition';
+import { IntradayCard } from '@/components/Intraday';
 import { router } from 'expo-router';
 import { DocRow, Kicker, Screen, Tap } from '@/components/ui';
-import { DIM_LINKS, ED, latestDocs, rowByKey, visibleAlerts, visibleThemes } from '@/data';
+import { DIM_LINKS, ED, LIVE_INTRADAY, latestDocs, rowByKey, visibleAlerts, visibleThemes } from '@/data';
 import { useTerminal } from '@/lib/terminal';
 import { useApp } from '@/store';
 import { C, changeColor, font, LEVEL_TINT, MUTED, tabular } from '@/theme';
@@ -21,7 +22,8 @@ export default function Today() {
 
   const topEl = (
     <>
-      <Text style={[font(400, 13), { color: MUTED }]}>{ED.dateLong} · Day {ED.day} · Edition {ED.n}</Text>
+      <IntradayCard />
+      <Text style={[font(400, 13), { color: MUTED }]}>{ED.dateLong} · Day {ED.day} · Edition {ED.n}{LIVE_INTRADAY ? ' · archived close' : ''}</Text>
       <RegimeCard />
 
       <View style={{ gap: 8 }}>

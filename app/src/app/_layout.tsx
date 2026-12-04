@@ -38,6 +38,7 @@ export default function RootLayout() {
         <Stack.Screen name="name/[tk]" />
         <Stack.Screen name="search" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="intraday" />
       </Stack.Protected>
     </Stack>
   ) : null;

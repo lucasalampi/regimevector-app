@@ -48,6 +48,8 @@ export interface Alert {
   t: string; b: string; internal?: boolean;
   /** Instrument keys shown as live chips. */
   links?: string[];
+  /** Intraday watch id: the item reports a snapshot between closes, not an archived edition. */
+  intraday?: string;
 }
 export interface Theme { id: string; name: string; short: string; color: string; key?: string; internal?: boolean }
 
@@ -84,7 +86,7 @@ const gapAlerts: Alert[] = Object.entries(DATA_GAPS).flatMap(([date, e]) => e.it
   id: `gap-${date}-${g.id}`, type: 'Data' as const, theme: 'ops', date, internal: true,
   t: `Data gap · ${SEV[g.severity]}: ${g.t}`, b: g.b, links: g.links,
 })));
-export const ALERTS = [...(events.alerts as Alert[]), ...gapAlerts];
+export const ALERTS: Alert[] = [...(events.alerts as Alert[]), ...gapAlerts];
 export const THEMES = (events as unknown as { themes: Theme[] }).themes;
 export interface PosTest {
   id: string; name: string; kind: 'level' | 'tag'; key: string; rule: string; hypothesis: string; counter: string;
@@ -125,16 +127,74 @@ const PDF_META = (edition as unknown as { pdfMeta: Record<string, { pages: numbe
 export const pdfMeta = (d: Pick<Doc, 'file'>) => PDF_META[d.file];
 export const docFormat = (d: Doc) => (/\.pdf$/i.test(d.file) ? 'pdf' : /\.html?$/i.test(d.file) ? 'html' : 'other');
 
+// ---------- intraday watch (extra archive type: snapshots between daily closes) ----------
+export interface IntradayQuote {
+  key: string;
+  /** level: a level at the snapshot · pct: session % change · bp: ETF-implied yield change · pp: spread or distance in the source's units ·
+   *  vsusd: currency vs USD, % (positive = stronger than USD) · proxy: an ETF stand-in's % change · release: a data release (text). */
+  basis: 'level' | 'pct' | 'bp' | 'pp' | 'vsusd' | 'proxy' | 'release';
+  v?: number; pct?: number; prev?: number; chgPts?: number; hi?: number; lo?: number; range?: [number, number];
+  unit?: string; ccy?: string; proxy?: string; text?: string; approx?: boolean; src: string;
+}
+export interface ShadowDim { name: string; atag: string; abd: number; acol: string; tag: string; col: string; bd: number | null; note: string; flip: boolean }
+export interface Gauge { name: string; unit: string; prev: number; now: number; edges: number[]; min: number; max: number; labels: string[] }
+export interface Checkpoint { leg: string; intraday: string; canonical: string; test: string; at: string; why: string; key?: string; rule?: { gte?: number; lt?: number }; ruleNote?: string; close: number | null; pass: boolean | null }
+export interface IntradayCapture {
+  id: string; date: string; kind: string; status: 'live' | 'closed' | 'superseded'; mark: string; title: string; short: string; sub: string; dayLabel: string;
+  ts: { eq: string; fx: string; idx_eu: string; idx_jp: string }; tsNote: string;
+  basis: { edition: number; date: string; day: number; label: string; tenure: number; weights: Record<string, number>; robustness: string; transmission: string };
+  view: { text: string; approved: string; note: string };
+  stats: { l: string; v: number; u: '%' | 'pp' | 'bp' | 'lvl'; s: string }[];
+  snapshot: { spx: number; spx_prev: number; spx_hi: number; spx_lo: number; vix: number; vix_prev: number; vix_hi: number; dma: number; derived: Record<string, number | null> };
+  shadow: ShadowDim[]; shadowNote: string; shadowFoot: string; gauges: Gauge[];
+  drivers: { t: string; b: string }[];
+  transmission: { ch: string; state: string; b: string }[];
+  fxVsUsd: [string, number][];
+  groups: Record<string, [string, number][]>;
+  hist: [string, number][];
+  regional: { region: string; local: string; lchg: number | null; proxy: string; pchg: string; read: string }[];
+  megacaps: [string, number, number][]; rangePos: [string, number][]; breadthRead: string;
+  rates: { etf: { etf: string; px: number; dur: number; dy: number; key: string }[]; par: { t: string; nom: [number, number]; real: [number, number]; be: [number, number]; beBp: number; key: string }[]; parNote: string; read: string };
+  underpriced: string; otherSide: { t: string; b: string }[];
+  timeline: [string, string, string][];
+  checkpoints: Checkpoint[];
+  alignment: { leg: string; key: string; note: number; eodhd: number; disp: string; archive: number | null; ok: boolean }[];
+  findings: [string, string, string][];
+  sources: { t: string; url: string }[]; sourceNote: string; governance: string;
+  quotes: IntradayQuote[]; doc: string; files: { name: string; sha256: string; role: string }[];
+  checks: { t: string; ok: boolean; b: string }[];
+  file: string; closeEdition: number | null;
+}
+/** Intraday captures, newest first. Never part of SERIES, the regime or the weights. */
+export const INTRADAY = ((edition as unknown as { intraday?: IntradayCapture[] }).intraday ?? []) as IntradayCapture[];
+/** The capture taken after the latest archived close, if any: shown beside the archived state until the next edition. */
+/** The edition export (scripts/export-edition.mjs) sets this flag: an archived edition's pages carry no intraday overlay. */
+const EXPORTING = (() => { try { return typeof localStorage !== 'undefined' && localStorage.getItem('rv-export') === '1'; } catch { return false; } })();
+export const LIVE_INTRADAY = EXPORTING ? undefined : INTRADAY.find(c => c.status === 'live');
+// One feed item per capture, on its own day.
+ALERTS.push(...(EXPORTING ? [] : INTRADAY).map(c => ({
+  id: `intraday-${c.id}`, type: 'Event' as const, theme: 'equity', date: c.date, intraday: c.id,
+  t: `Intraday watch, ${c.ts.eq} ET: ${c.short}`,
+  b: `${c.drivers.map(d => d.t).join('; ')}. Snapshot only, read against the archived ${+c.basis.date.slice(8)} ${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+c.basis.date.slice(5, 7) - 1]} close (Edition ${c.basis.edition}); the regime and weights are not revised.`,
+})));
+export const intradayById = (id?: string) => (id ? INTRADAY.find(c => c.id === id) : undefined) ?? LIVE_INTRADAY ?? INTRADAY[0];
+/** The live capture's snapshot reading for an instrument. */
+export const intradayQuote = (key: string) => LIVE_INTRADAY?.quotes.find(q => q.key === key);
+
 const MONTH: Record<string, string> = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
 /** "24 Nov 2026" → "2026-11-24". */
 export const docIso = (d: Pick<Doc, 'date'>) => {
   const [day, mon, year] = d.date.split(' ');
   return `${year}-${MONTH[mon] ?? '01'}-${day.padStart(2, '0')}`;
 };
-/** Mid-day notes are offered only on the day they were published; everything else is always current. */
-export const isCurrent = (d: Doc) => !d.midday || docIso(d) === ED.date;
-/** The mid-day note for the current edition's day, if one was issued. */
-export const todaysMidday = (role: Role) => visibleDocs(role).find(d => d.midday && docIso(d) === ED.date);
+/** Mid-day notes are offered only on the day they were published (the latest edition's day, or the live intraday watch's day). */
+const middayDay = (d: Doc) => docIso(d) === ED.date || (!!LIVE_INTRADAY && docIso(d) === LIVE_INTRADAY.date);
+export const isCurrent = (d: Doc) => !d.midday || middayDay(d);
+/** The current mid-day note: the live intraday watch's note first, else one for the edition's day. */
+export const todaysMidday = (role: Role) => {
+  const xs = visibleDocs(role).filter(d => d.midday && middayDay(d));
+  return xs.find(d => LIVE_INTRADAY && docIso(d) === LIVE_INTRADAY.date) ?? xs[0];
+};
 /** The daily brief for the current edition: the internal operating-state brief for Internal, the client brief otherwise. */
 export const todaysBrief = (role: Role) => {
   const today = visibleDocs(role).filter(d => d.kind === 'Daily' && docIso(d) === ED.date);

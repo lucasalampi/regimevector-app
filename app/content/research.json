@@ -184,6 +184,16 @@
       "daily": false
     },
     {
+      "id": "e5",
+      "kind": "Events",
+      "title": "Mid-Day Macro Orientation Note",
+      "code": "EV-1.0 · E6",
+      "date": "4 Dec 2026",
+      "pages": "Mockup",
+      "file": "midday-2026-12-04.pdf",
+      "midday": true
+    },
+    {
       "id": "d3",
       "kind": "Events",
       "title": "Mid-Day Macro Orientation Note",

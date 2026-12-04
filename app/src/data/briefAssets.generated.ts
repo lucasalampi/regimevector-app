@@ -17,6 +17,7 @@ export const BRIEF_ASSETS: Record<string, number> = {
   "brief-2026-11-24.pdf": require('../../assets/briefs/brief-2026-11-24.pdf'),
   "client-brief-2026-11-23.pdf": require('../../assets/briefs/client-brief-2026-11-23.pdf'),
   "brief-2026-11-23.pdf": require('../../assets/briefs/brief-2026-11-23.pdf'),
+  "midday-2026-12-04.pdf": require('../../assets/briefs/midday-2026-12-04.pdf'),
   "midday-2026-11-24.pdf": require('../../assets/briefs/midday-2026-11-24.pdf'),
   "midday-2026-11-23.pdf": require('../../assets/briefs/midday-2026-11-23.pdf'),
   "midday-2026-11-20.pdf": require('../../assets/briefs/midday-2026-11-20.pdf'),
