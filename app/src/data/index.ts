@@ -158,11 +158,12 @@ export interface IntradayCapture {
   underpriced: string; otherSide: { t: string; b: string }[];
   timeline: [string, string, string][];
   checkpoints: Checkpoint[];
-  alignment: { leg: string; key: string; note: number; eodhd: number; disp: string; archive: number | null; ok: boolean }[];
+  /** archive: the value in the archive the capture was read against; now: the same date in the current archive (later revisions). */
+  alignment: { leg: string; key: string; note: number; eodhd: number; disp: string; archive: number | null; now?: number | null; ok: boolean }[];
   findings: [string, string, string][];
   sources: { t: string; url: string }[]; sourceNote: string; governance: string;
   quotes: IntradayQuote[]; doc: string; files: { name: string; sha256: string; role: string }[];
-  checks: { t: string; ok: boolean; b: string }[];
+  checks: { t: string; ok: boolean; b: string; note?: boolean }[];
   file: string; closeEdition: number | null;
 }
 /** Intraday captures, newest first. Never part of SERIES, the regime or the weights. */

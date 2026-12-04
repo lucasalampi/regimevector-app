@@ -2,6 +2,98 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "s1",
+      "type": "Event",
+      "t": "Growth moves to bifurcated; the label holds",
+      "b": "Payrolls −6k take the Growth Signal from RESILIENT to BIFURCATED at boundary 0.000 (score 5 → 1); one more negative point would read SLOWING. Disinflation / Hawkish Pivot holds for a nineteenth session; Growth is now the nearest edge.",
+      "theme": "policy",
+      "date": "2026-12-04",
+      "links": [
+        "nfp_last",
+        "claims_init"
+      ]
+    },
+    {
+      "id": "s2",
+      "type": "Event",
+      "t": "AI sell-off, but more stocks rose",
+      "b": "S&P −1.47% to 7,297.07, Nasdaq −2.37%, Dow −0.77%, Russell −0.21%. The WSJ reported OpenAI's revenue run rate flat near $50bn and Semafor that Nvidia would delay its 10-Q: Nvidia −7.8%, SMH −6.1%; health care +1.6%, staples +1.0%. 248 up / 246 down (first capture); equal-weight +140bp vs the index. Thursday's count corrected to 257 / 239.",
+      "theme": "equity",
+      "date": "2026-12-04",
+      "links": [
+        "spx",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "Event",
+      "t": "S&P 0.89% below its 200-day; VIX 21.67",
+      "b": "Market Structure stays TECHNICAL_NEUTRAL (boundary 0.277; the −2% line is 7,215.67). Risk Sentiment stays transitional with VIX 21.67, now 3.33 below 25 (boundary 0.476).",
+      "theme": "equity",
+      "date": "2026-12-04",
+      "links": [
+        "x_spx200",
+        "vix"
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "Policy",
+      "t": "Payrolls −6k; yields fall 5–7bp",
+      "b": "November payrolls −6k (86k expected; October 144k, September 3k revised), unemployment 4.0%, hourly earnings +0.2% m/m, 3.0% y/y. 2Y 4.79 (−7bp), 10Y 5.01 (−7bp), 30Y 5.37 (−5bp); 2s10s 22bp. The 9 Dec hike is still fully priced.",
+      "theme": "policy",
+      "date": "2026-12-04",
+      "links": [
+        "usy2",
+        "unemployment"
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "Event",
+      "t": "Dollar index 104.94",
+      "b": "−0.10% on the day; Dollar Regime stays USD strong (boundary 0.157). Thursday's close reconciled to 105.04 from 105.06. USD/CAD 1.4212.",
+      "theme": "fx",
+      "date": "2026-12-04",
+      "links": [
+        "dxy",
+        "usdcad"
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "Event",
+      "t": "Oil reference 83.77, $6.23 below $90",
+      "b": "January WTI 83.15 (−1.21), February 82.05; Brent February 91.63 (−1.31; −4.0% on the week). Supply stays EASING (boundary 0.415). Gold +0.6% to 3,784.",
+      "theme": "energy",
+      "date": "2026-12-04",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "s7",
+      "type": "Geo",
+      "t": "Strait reading 47.5% on a new Kpler print",
+      "b": "The declared substitute is re-declared on Kpler's total clearance of 9.0 mb/d for the 7 days to 1 Dec (53% of pre-war): 47.5% below normal, from 46.1% (the print is rounded, so 47.2–47.8). Still below the 70% chokepoint condition; the direct-crossing series has not printed since 11 Nov.",
+      "theme": "energy",
+      "date": "2026-12-04",
+      "links": [
+        "hormuz_disruption_pct"
+      ]
+    },
+    {
+      "id": "s8",
+      "type": "Geo",
+      "t": "Record 136/7/6/0; two items held",
+      "b": "Two repeat entries: a cruise missile toward the Riyadh region intercepted early 4 Dec (second day running); late (3 Dec), US aircraft destroyed an IRGC mine-laying sea drone in the strait (CENTCOM). Held: four Syrian officers killed at a Saudi naval camp (ministries say a training error; officials to AP say a Houthi strike) and a tanker fire off Fujairah, cause unconfirmed. IRGC mine claims score zero. Base reconfirmation and the Kuwait flag await the operator. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-04"
+    },
+    {
       "id": "r1",
       "type": "Event",
       "t": "Label held for an eighteenth session; volatility is the nearest edge",

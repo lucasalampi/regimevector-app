@@ -1145,7 +1145,7 @@
               "cmd_px_pdbc"
             ]
           },
-          "note": "Diversified commodity ETF (PDBC) rebased to 100 = 9 Nov close: the benchmark for the sleeve relatives.",
+          "note": "Diversified commodity ETF (PDBC) rebased to 100 = 9 Nov close: the benchmark for the sleeve relatives. Values before 3 Dec are multiplied by 0.750022, the distribution adjustment the archive states for the 3 Dec ex-date ($4.48708); the archive enters 3 Dec on, as received, on that basis.",
           "sub": "Sleeves"
         },
         {
@@ -1596,6 +1596,11 @@
     "$comment": "Single-release readings: archive fields recorded on one edition only (release-day snapshots), shown as a log on Macro › Activity rows. `ctx` restates the archive's own notes for that edition. Values and dates are read from the archive at build time. fmt is text | pct | pctchg | k | kchg | m | usdbn | level, or note: a sentence-length data line shown in full under the label, with no value column.",
     "items": [
       {
+        "key": "data_dec4",
+        "label": "Payrolls, unemployment and earnings",
+        "fmt": "note"
+      },
+      {
         "key": "data_dec3",
         "label": "Claims and ISM services",
         "fmt": "note"
@@ -1736,6 +1741,18 @@
         "fmt": "k",
         "dp": 0,
         "ctx": "consensus 653k; −0.6% m/m"
+      }
+    ]
+  },
+  "adjustments": {
+    "$comment": "Basis adjustments the archive declares in its notes but does not apply to the values it already holds. For each item the build multiplies the field's values dated before `before` by `factor`; values from `before` on are used as entered. Each item is logged under Desk ops and cited in the row note.",
+    "items": [
+      {
+        "key": "cmd_px_pdbc",
+        "before": "2026-12-03",
+        "factor": 0.750022,
+        "why": "PDBC distribution",
+        "source": "Archive Edition 137 notes: PDBC annual distribution $4.48708 (ex 3 Dec, declared 2 Dec, paid 4 Dec; EODHD dividends); the proxy series is restated on the distribution-adjusted basis (factor 0.750022, as for the PPLT/PALL consolidations), and 3 Dec 13.38 / 4 Dec 13.31 enter on that basis. Earlier values in the archive file are unadjusted (2 Dec 17.965); the archive's own 20-session change for 3 Dec, −4.24%, is on the adjusted basis."
       }
     ]
   }

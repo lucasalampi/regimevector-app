@@ -119,8 +119,10 @@ function SpxPath({ c }: { c: IntradayCapture }) {
   const i0 = Math.max(0, DATES.findIndex(d => d >= from)), i1 = DATES.indexOf(c.basis.date);
   const pts = (SERIES.spx ?? []).slice(i0, i1 + 1).map((v, j) => ({ d: DATES[i0 + j], v: v as number })).filter(p => p.v != null);
   const s = c.snapshot, edge = s.dma * 0.98;
+  // Once that day is archived, its close is drawn beside the snapshot.
+  const close = c.closeEdition ? (SERIES.spx?.[c.closeEdition - 1] ?? null) : null;
   const H = 230, L = 52, T = 14, B = 196, R = Math.max(L + 40, w - 70);
-  const ys = [...pts.map(p => p.v), s.spx, s.spx_lo, s.dma, edge];
+  const ys = [...pts.map(p => p.v), s.spx, s.spx_lo, s.dma, edge, ...(close != null ? [close] : [])];
   const lo = Math.min(...ys) - 40, hi = Math.max(...ys) + 40, n = pts.length;
   const x = (i: number) => L + (i / n) * (R - L), y = (v: number) => T + ((hi - v) / (hi - lo)) * (B - T);
   const ticks = [6800, 7000, 7200, 7400, 7600, 7800].filter(v => v > lo && v < hi);
@@ -141,6 +143,8 @@ function SpxPath({ c }: { c: IntradayCapture }) {
           <SvgText fontFamily="Inter_600SemiBold" x={x(n) + 8} y={y(s.spx) + 4} fontSize={11} fill={C.down}>{c.ts.eq} {num(s.spx, 0)}</SvgText>
           {[0, Math.floor(n / 3), Math.floor((2 * n) / 3)].map(i => <SvgText fontFamily="Inter_400Regular" key={i} x={x(i)} y={B + 18} fontSize={10.5} fill={MUTED} textAnchor="middle">{shortDate(pts[i].d)}</SvgText>)}
           <SvgText fontFamily="Inter_400Regular" x={x(n)} y={B + 18} fontSize={10.5} fill={C.down} textAnchor="middle">{shortDate(c.date)}</SvgText>
+          {close != null ? [<Circle key="c" cx={x(n)} cy={y(close)} r={5} fill="#fff" stroke={C.navyMid} strokeWidth={2} />,
+            <SvgText key="ct" fontFamily="Inter_600SemiBold" x={x(n) + 8} y={y(close) + (close < s.spx ? 14 : -6)} fontSize={11} fill={C.navyMid}>close {num(close, 0)}</SvgText>] : null}
         </Svg>
       ) : <View style={{ height: H }} />}
     </View>
@@ -278,6 +282,7 @@ export default function IntradayScreen() {
         <SpxPath c={c} />
         <P muted size={12}>
           Closes from the macro archive to {shortDate(c.basis.date)}; the dashed step is the {c.ts.eq} ET snapshot {num(c.snapshot.spx)} ({sg(c.snapshot.derived.sv ?? 0)}% vs the archived 200-day), session {num(c.snapshot.spx_lo)}–{num(c.snapshot.spx_hi)}. The session low stayed above the −2% line.
+          {c.closeEdition && SERIES.spx?.[c.closeEdition - 1] != null ? ` The archived ${shortDate(c.date)} close, ${num(SERIES.spx[c.closeEdition - 1]!)}, is the open circle (Edition ${c.closeEdition}).` : ''}
           {pathCheck && !pathCheck.ok ? ` The special's own path differs from the archive on some sessions (${pathCheck.b.split(' · ').length} closes); the archive is drawn.` : ''}
         </P>
       </Section>
@@ -344,13 +349,13 @@ export default function IntradayScreen() {
         <>
           <Section title="Archive alignment" note="the note's archive column re-checked against the macro archive at build" pad={0}>
             <Table head={['Leg', 'Note: archive', 'Macro archive', 'EODHD prior close', 'Disposition']} widths={[150, 96, 104, 120, undefined]} align={['left', 'right', 'right', 'right', 'left']}
-              rows={c.alignment.map(a => [a.leg, String(a.note), a.archive == null ? '—' : String(a.archive), String(a.eodhd),
+              rows={c.alignment.map(a => [a.leg, String(a.note), a.archive == null ? '—' : `${a.archive}${a.now != null && a.now !== a.archive ? ` (now ${a.now})` : ''}`, String(a.eodhd),
                 <View key="d" style={{ gap: 3 }}><Pill kind={a.ok ? 'ok' : 'no'} label={a.ok ? 'archive verified' : 'archive differs'} /><Text style={[font(400, 11.5), { color: MUTED }]}>{a.disp}</Text></View>])} />
           </Section>
-          <Section title="Build checks" note={`${c.checks.filter(x => x.ok).length} of ${c.checks.length} pass · ${c.file}`}>
+          <Section title="Build checks" note={`${c.checks.filter(x => x.ok && !x.note).length} of ${c.checks.filter(x => !x.note).length} pass · ${c.file}`}>
             {c.checks.map((x, i) => (
               <View key={i} style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
-                <Pill kind={x.ok ? 'ok' : 'amb'} label={x.ok ? 'pass' : 'differs'} />
+                <Pill kind={x.note ? 'amb' : x.ok ? 'ok' : 'no'} label={x.note ? 'note' : x.ok ? 'pass' : 'differs'} />
                 <Text style={[font(400, 12, 1.45), tabular, { flex: 1, color: C.text }]}><Text style={{ fontFamily: 'Inter_600SemiBold' }}>{x.t}.</Text> {x.b}</Text>
               </View>
             ))}

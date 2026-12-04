@@ -38,6 +38,20 @@ const research = readJson(rel('content', 'research.json'));
 const events = readJson(rel('content', 'events.json'));
 const positioning = readJson(rel('content', 'positioning.json'));
 
+// Basis adjustments the archive declares but leaves unapplied to the values it already holds (instruments.json › adjustments):
+// values dated before `before` are multiplied by the archive's stated factor, once, before anything is computed,
+// so every series and basket built on the field is on one basis. The raw values are kept for the archive-to-archive diff.
+const adjApplied = [];
+const unadjusted = {};
+for (const adj of instruments.adjustments?.items ?? []) {
+  let n = 0;
+  for (const e of eds) {
+    const v = e.assets?.[adj.key];
+    if (e.date < adj.before && typeof v === 'number') { (unadjusted[adj.key] ??= {})[e.date] = v; e.assets[adj.key] = +(v * adj.factor).toFixed(6); n++; }
+  }
+  adjApplied.push({ ...adj, n });
+  console.log(`build-data: ${adj.key} × ${adj.factor} on ${n} editions before ${adj.before} (${adj.why})`);
+}
 const last = eds[eds.length - 1];
 const A = last.assets || {};
 const N = eds.length;
@@ -406,7 +420,7 @@ if (prevArchivePath) {
     const p = prevByDate[e.date];
     if (!p || e.date >= last.date) continue;
     for (const f of Object.keys(usedBy)) {
-      const o = p.assets?.[f], n = e.assets?.[f];
+      const o = p.assets?.[f], n = unadjusted[f]?.[e.date] ?? e.assets?.[f]; // compare raw archive values, before any declared adjustment
       if (typeof n !== 'number') continue;
       if (typeof o === 'number' && o !== n) revised.push({ f, d: e.date, o, n });
       else if (o == null) filled.push({ f, d: e.date, n });
@@ -422,6 +436,12 @@ if (prevArchivePath) {
   const revs = (last.corrections ?? []).filter(c => usedBy[c.field] && c.date && c.date < last.date);
   if (revs.length) add('revisions', `${revs.length} revision${revs.length > 1 ? 's' : ''} to instrumented fields`,
     revs.map(c => `${label(c.field)}: ${c.old} → ${c.new} (${shortDate(c.date)})`).join(' · ') + '.', revs.flatMap(c => usedBy[c.field]), 'low');
+}
+// 8. Basis adjustments applied at build (declared by the archive, see instruments.json › adjustments).
+for (const adj of adjApplied) {
+  const rs = flat.filter(r => r.k === adj.key || (rowDef[r.k]?.expr && operands(rowDef[r.k].expr).includes(adj.key)));
+  add(`adjust-${adj.key}`, `${label(adj.key)}: earlier values adjusted × ${adj.factor}`,
+    `${adj.source} The build multiplies the ${adj.n} values before ${shortDate(adj.before)} by ${adj.factor} so the series and everything built on it (${listOf(rs)}) stay on one basis; the archive's own values from ${shortDate(adj.before)} are used as entered.`, rs, 'low');
 }
 // 7. Archive fields waiting on definitions before they can be instrumented.
 for (const pdg of instruments.pending ?? []) {
@@ -557,10 +577,18 @@ const intraday = (() => {
   const caps = fs.readdirSync(dir).filter(f => /^intraday_.*\.json$/.test(f)).sort().map(f => ({ f, c: readJson(path.join(dir, f)) }));
   return caps.map(({ f, c }) => {
     const checks = [];
-    const chk = (t, ok, b) => checks.push({ t, ok: !!ok, b });
-    const bi = c.basis.edition - 1, be = eds[bi];
-    if (!be || be.date !== c.basis.date) fail(`${f}: basis edition ${c.basis.edition} (${c.basis.date}) is not in the archive`);
-    chk('Basis edition', true, `Edition ${c.basis.edition}, ${shortDate(c.basis.date)} close (${path.basename(archivePath)})`);
+    const chk = (t, ok, b, note = false) => checks.push({ t, ok: !!ok, b, ...(note ? { note: true } : null) });
+    // Check against the archive as it stood when the snapshot was taken (that day's archive file), not as later revised.
+    const basisFile = path.join(rel('..', 'project', 'uploads'), `macro_archive_${c.basis.date}.json`);
+    const basisName = fs.existsSync(basisFile) ? path.basename(basisFile) : path.basename(archivePath);
+    const B = basisName === path.basename(archivePath) ? eds : readJson(basisFile).editions;
+    const bAt = d => B.findIndex(e => e.date === d);
+    /** Raw archive field on a date, carried forward from its last observation (as the series are). */
+    const raw = (E, k, d) => { let v = null; for (const e of E) { if (e.date > d) break; if (typeof e.assets?.[k] === 'number') v = e.assets[k]; } return v; };
+    const bv = (k, d) => raw(B, k, d);
+    const bi = c.basis.edition - 1, be = B[bAt(c.basis.date)];
+    if (!be || bAt(c.basis.date) !== bi || eds[bi]?.date !== c.basis.date) fail(`${f}: basis edition ${c.basis.edition} (${c.basis.date}) is not in the archive`);
+    chk('Basis edition', true, `Edition ${c.basis.edition}, ${shortDate(c.basis.date)} close, checked against ${basisName}`);
     chk('Archived label', labelOf(be) === c.basis.label, `archive ${labelOf(be)} · capture ${c.basis.label}`);
     if (c.basis.tenure != null) chk('Tenure', be.hy_state?.published_tenure === c.basis.tenure, `archive ${be.hy_state?.published_tenure} · capture ${c.basis.tenure}`);
     const bw = be.scenario_weights ?? {};
@@ -570,22 +598,32 @@ const intraday = (() => {
     const badDims = (c.shadow ?? []).filter(d => dimsB[d.name]?.tag !== d.atag || !near(dimsB[d.name]?.boundary_distance, d.abd, 3));
     chk('Archived dimension tags', !badDims.length, badDims.length ? badDims.map(d => `${d.name}: archive ${dimsB[d.name]?.tag} ${dimsB[d.name]?.boundary_distance} · capture ${d.atag} ${d.abd}`).join('; ') : `${(c.shadow ?? []).length} of ${(c.shadow ?? []).length} match the archive`);
     const sn = c.snapshot ?? {};
-    const priors = [['S&P 500', 'spx', sn.spx_prev], ['VIX', 'vix', sn.vix_prev]].filter(x => x[2] != null)
-      .map(([l, k, v]) => ({ l, a: series[k]?.[bi], v, ok: near(series[k]?.[bi], v, 2) }));
-    if (sn.dma != null) priors.push({ l: '200-day average', a: be.assets?.spx_200dma, v: sn.dma, ok: near(be.assets?.spx_200dma, sn.dma, 2) });
+    const priors = [['S&P 500', 'spx', sn.spx_prev], ['VIX', 'vix', sn.vix_prev], ['200-day average', 'spx_200dma', sn.dma]].filter(x => x[2] != null)
+      .map(([l, k, v]) => ({ l, a: bv(k, c.basis.date), v, ok: near(bv(k, c.basis.date), v, 2) }));
     chk('Prior closes quoted', priors.every(p => p.ok), priors.map(p => `${p.l} ${p.v} vs archive ${p.a}`).join(' · '));
-    const hist = (c.hist ?? []).map(([md, v]) => { const d = `${c.basis.date.slice(0, 4)}-${md}`, i = idxOf(d); return { d, v, a: i >= 0 ? series.spx?.[i] : null }; });
+    const hist = (c.hist ?? []).map(([md, v]) => { const d = `${c.basis.date.slice(0, 4)}-${md}`; return { d, v, a: bAt(d) >= 0 ? bv('spx', d) : null }; });
     const histBad = hist.filter(h => !near(h.a, h.v, 2));
     if (hist.length) chk('S&P path closes', !histBad.length, histBad.length ? histBad.map(h => `${shortDate(h.d)} ${h.v} vs archive ${h.a ?? 'none'}`).join(' · ') : `${hist.length} of ${hist.length} closes match the archive`);
     const align = (c.alignment ?? []).map(a => {
-      const v = series[a.key]?.[bi];
-      return { ...a, archive: v ?? null, ok: near(v, a.note, dpOf(a.note)) };
+      const v = bv(a.key, c.basis.date), now = raw(eds, a.key, c.basis.date);
+      return { ...a, archive: v ?? null, now: now ?? null, ok: near(v, a.note, dpOf(a.note)) };
     });
     if (align.length) chk('Archive alignment', align.every(a => a.ok), `${align.filter(a => a.ok).length} of ${align.length} legs: the note's archive column matches the archive`);
-    const par = (c.rates?.par ?? []).filter(r => r.key && series[r.key]);
+    const par = (c.rates?.par ?? []).filter(r => r.key);
     if (par.length) {
-      const bad = par.filter(r => !near(series[r.key][bi - 1], r.nom[0], 2) || !near(series[r.key][bi], r.nom[1], 2));
-      chk('Par curve (nominal)', !bad.length, bad.length ? bad.map(r => `${r.t} ${r.nom.join(' → ')} vs archive ${series[r.key][bi - 1]} → ${series[r.key][bi]}`).join(' · ') : `${par.map(r => r.t).join(' / ')} match the archive on ${shortDate(eds[bi - 1].date)} and ${shortDate(c.basis.date)}`);
+      const prevD = B[bAt(c.basis.date) - 1]?.date;
+      const bad = par.filter(r => !near(bv(r.key, prevD), r.nom[0], 2) || !near(bv(r.key, c.basis.date), r.nom[1], 2));
+      chk('Par curve (nominal)', !bad.length, bad.length ? bad.map(r => `${r.t} ${r.nom.join(' → ')} vs archive ${bv(r.key, prevD)} → ${bv(r.key, c.basis.date)}`).join(' · ') : `${par.map(r => r.t).join(' / ')} match the archive on ${shortDate(prevD)} and ${shortDate(c.basis.date)}`);
+    }
+    // Later archives may revise the basis day; list those revisions (they are not capture errors).
+    if (B !== eds) {
+      const keys = [...new Set([...align.map(a => a.key), 'spx', 'vix', 'spx_200dma'])];
+      const rev = keys.map(k => ({ k, o: bv(k, c.basis.date), n: raw(eds, k, c.basis.date) })).filter(x => x.o != null && x.n != null && x.o !== x.n);
+      const dimsNow = eds[bi].regime_tags?.dimensions ?? {};
+      const dimRev = Object.keys(dimsB).filter(n => dimsNow[n] && (dimsNow[n].tag !== dimsB[n].tag || dimsNow[n].boundary_distance !== dimsB[n].boundary_distance))
+        .map(n => `${n} ${dimsB[n].tag} ${dimsB[n].boundary_distance} → ${dimsNow[n].tag} ${dimsNow[n].boundary_distance}`);
+      const lines = [...rev.map(x => `${x.k} ${x.o} → ${x.n}`), ...dimRev];
+      chk('Revised since capture', true, lines.length ? `${path.basename(archivePath)} revises the ${shortDate(c.basis.date)} close: ${lines.join(' · ')}. The capture was right against the archive it was read from; the terminal shows the revised values.` : `${path.basename(archivePath)} leaves the ${shortDate(c.basis.date)} values the capture quotes unchanged.`, true);
     }
     const unknown = (c.quotes ?? []).filter(q => !rowKeys.has(q.key)).map(q => q.key);
     if (unknown.length) fail(`${f}: quotes name unknown instruments ${unknown.join(', ')}`);

@@ -114,6 +114,10 @@ A value the latest edition did not re-observe shows **"as of <date>"** instead o
 
 The script fails loudly if a listed brief file is missing or if content refers to an unknown document id.
 
+### Declared basis adjustments
+
+When the archive states that a series was restated (a distribution or consolidation) but leaves its earlier values unadjusted, `instruments.json › adjustments` records the archive's own factor and cut-off date. The build multiplies the values before that date once, on load, so every series, basket and relative built on the field stays on one basis. It logs the step under Desk ops ("earlier values adjusted"). The archive-to-archive revision check still compares raw values. First case: PDBC, × 0.750022 before 3 Dec (archive Edition 137: $4.48708 distribution, ex 3 Dec).
+
 ## Edition report (portable PDF + CSV)
 
 ```bash

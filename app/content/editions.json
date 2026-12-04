@@ -122,5 +122,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 105.1 (+0.21% d/d)"
     }
+  },
+  "2026-12-04": {
+    "drivers": [
+      {
+        "t": "AI revenue scare, narrow damage",
+        "b": "S&P −1.47% to 7,297.07, 0.89% below its 200-day; Nasdaq −2.37%; Nvidia −7.8%, SMH −6.1%. Breadth 248 up / 246 down, equal-weight +140bp vs the index. VIX 21.67."
+      },
+      {
+        "t": "Payrolls fall, yields drop",
+        "b": "November payrolls −6k (86k expected), unemployment 4.0%, hourly earnings 3.0% y/y. 2Y 4.79 (−7bp), 10Y 5.01 (−7bp), 30Y 5.37 (−5bp). December hike still priced."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 50/50 PASS · pre-publication gate 17/17 · revision #28 held (10/8/72/10) · record 136/7/6/0 (+2 repeat; Syrian officers and Fujairah fire held) · base reconfirmation and Kuwait flag await the operator · quiet 0/10 · Growth RESILIENT → BIFURCATED (0.000) · Hormuz substitute re-declared 46.1 → 47.5 · PDBC distribution restatement.",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.9 (−0.10% d/d)"
+    }
   }
 }
