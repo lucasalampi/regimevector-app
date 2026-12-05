@@ -15,6 +15,8 @@ const STATUS: Record<TestStatus, { bg: string; fg: string; label: (n: number) =>
   Holding: { bg: alpha(C.up, 0.12), fg: C.up, label: n => `Holding · ${n} session${n === 1 ? "" : "s"}` },
   Confirmed: { bg: C.up, fg: '#fff', label: () => 'Confirmed' },
   Falsified: { bg: C.down, fg: '#fff', label: () => 'Falsified' },
+  Scheduled: { bg: C.a100, fg: C.a700, label: () => 'Scheduled event' },
+  Pending: { bg: C.noticeBg, fg: C.noticeInk, label: () => 'Awaiting recorded outcome' },
 };
 const OUTCOME: Record<string, string> = { Confirmed: C.up, Falsified: C.down, Unresolved: C.n500 };
 
@@ -99,7 +101,7 @@ export default function Positioning() {
           <Kicker>In the book · {P.tests.length} dated tests</Kicker>
           <Text style={[font(600, 11), { color: C.text }]}>Resolves {shortDate(P.resolves)}{left > 0 ? ` · ${left} to run` : ''}</Text>
         </View>
-        <Small>Each test passes only if it holds on every edition in its window: from the first edition after {shortDate(P.weekIso)} to the first on or after {shortDate(P.resolves)}. Cushions update with every archive edition; tap a test to open its instrument.</Small>
+        <Small>Each level or tag test passes only if it holds on every edition in its window: from the first edition after {shortDate(P.weekIso)} to the first on or after {shortDate(P.resolves)}. Cushions update with every archive edition; tap a test to open its instrument.{P.tests.some(t => t.kind === 'event') ? ' An event test is decided by the recorded outcome of the named decision, with its public source; nothing is inferred from prices.' : ''}</Small>
         <View style={terminal ? { flexDirection: 'row', gap: 14, alignItems: 'stretch' } : { gap: 10 }}>
           {P.tests.map(t => <View key={t.id} style={terminal ? { flex: 1, minWidth: 0 } : null}><TestCard t={t} /></View>)}
         </View>
@@ -124,7 +126,7 @@ export default function Positioning() {
 
       {internal ? (
         <View style={{ gap: 8, backgroundColor: C.paper, borderWidth: 1, borderColor: C.divider, padding: 14 }}>
-          <Kicker color={C.a700}>Internal · regime state 23 → 27 Nov</Kicker>
+          <Kicker color={C.a700}>Internal · regime state {P.internal.stateRange}</Kicker>
           {P.internal.stateRows.map(r => (
             <View key={r.dim} style={{ gap: 2, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.divider }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>

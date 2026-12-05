@@ -2,9 +2,9 @@
 // A test window opens with the first edition after the book's week-ending date and closes on the first
 // edition dated on or after the resolution date. Every window edition must pass; one failure falsifies.
 import { DATES, ED, POSITIONING, rowByKey, SERIES, TAG_HISTORY, type PosTest } from '@/data';
-import { fmtValue } from '@/lib/analytics';
+import { fmtValue, shortDate } from '@/lib/analytics';
 
-export type TestStatus = 'Waiting' | 'Holding' | 'Confirmed' | 'Falsified';
+export type TestStatus = 'Waiting' | 'Holding' | 'Confirmed' | 'Falsified' | 'Scheduled' | 'Pending';
 export interface TestState {
   status: TestStatus;
   /** Window editions so far, each with its pass / fail. */
@@ -26,7 +26,19 @@ function passes(t: PosTest, i: number): boolean | null {
   return !(t.failTags ?? []).includes(tag);
 }
 
+/** Event tests resolve on a recorded outcome, never on prices: Scheduled before the decision date, Pending after it until recorded. */
+function eventState(t: PosTest): TestState {
+  const N = DATES.length - 1, v = SERIES[t.key]?.[N] ?? null, row = rowByKey(t.key);
+  const out = t.outcome ?? null;
+  const status: TestStatus = out ? ((t.confirms ?? []).includes(out) ? 'Confirmed' : (t.falsifies ?? []).includes(out) ? 'Falsified' : 'Pending')
+    : ED.date < (t.decides ?? '') ? 'Scheduled' : 'Pending';
+  const now = v != null && row ? `${row.s} ${fmtValue(v, row)}${row.asof ? ` (as of ${row.asof})` : ''}` : '—';
+  const cushion = out ? `${out.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase())} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${t.decides ? shortDate(t.decides) : '—'}`);
+  return { status, sessions: [], failedOn: status === 'Falsified' ? t.decides ?? null : null, now, cushion, tag: null };
+}
+
 export function testState(t: PosTest): TestState {
+  if (t.kind === 'event') return eventState(t);
   const sessions: TestState['sessions'] = [];
   let closed = false;
   for (let i = 0; i < DATES.length && !closed; i++) {

@@ -89,7 +89,10 @@ const gapAlerts: Alert[] = Object.entries(DATA_GAPS).flatMap(([date, e]) => e.it
 export const ALERTS: Alert[] = [...(events.alerts as Alert[]), ...gapAlerts];
 export const THEMES = (events as unknown as { themes: Theme[] }).themes;
 export interface PosTest {
-  id: string; name: string; kind: 'level' | 'tag'; key: string; rule: string; hypothesis: string; counter: string;
+  id: string; name: string; kind: 'level' | 'tag' | 'event'; key: string; rule: string; hypothesis: string; counter: string;
+  /** event tests: the dated decision, the outcomes that confirm / falsify, and the outcome once the operator records it
+   *  (with its public source). The archive does not decide these; nothing is inferred from prices. */
+  event?: string; decides?: string; confirms?: string[]; falsifies?: string[]; outcome?: string | null; outcomeSource?: string;
   /** level tests: pass while the series stays above this line */
   above?: number;
   /** tag tests: the dimension read, and the tags that pass / fail */
@@ -102,7 +105,7 @@ export const POSITIONING = positioning as unknown as {
   headline: string; view: string;
   prior: { weekEnding: string; summary: string; note: string; legs: { name: string; outcome: 'Confirmed' | 'Falsified' | 'Unresolved'; b: string }[] };
   resolves: string; tests: PosTest[]; reserve: string; notHeld: { t: string; b: string }[]; watch: string[];
-  internal: { stateRows: { dim: string; from: string; to: string; read: string }[]; commodity: string; sizing: string };
+  internal: { stateRange: string; stateRows: { dim: string; from: string; to: string; read: string }[]; commodity: string; sizing: string };
 };
 /** Published dimension tag per edition. */
 export interface Release { key: string; label: string; fmt: string; dp: number; v: number | string; date: string; n: number; ctx: string | null }

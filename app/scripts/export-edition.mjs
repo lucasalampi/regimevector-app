@@ -199,6 +199,13 @@ function transmission() {
 // Positioning book: the same window rule as the app (src/lib/positioning.ts).
 function positioningSection() {
   const st = t => {
+    if (t.kind === 'event') {
+      // Decided by the recorded outcome of the named decision, never by prices (src/lib/positioning.ts).
+      const out = t.outcome ?? null, r = byKey(t.key);
+      const status = out ? ((t.confirms ?? []).includes(out) ? 'Confirmed' : (t.falsifies ?? []).includes(out) ? 'Falsified' : 'Awaiting record')
+        : ED.date < (t.decides ?? '') ? `Decision ${short(t.decides)}` : 'Awaiting record';
+      return { status, cushion: out ? `${out} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${short(t.decides)}`), now: r ? `${r.s} ${r.val}` : '' };
+    }
     const ses = []; let closed = false;
     for (let i = 0; i < N && !closed; i++) {
       if (DATES[i] <= POS.weekIso) continue;
