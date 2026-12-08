@@ -2,6 +2,97 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "t1",
+      "type": "Event",
+      "t": "Market Structure 0.035 from a breakdown",
+      "b": "The S&P closed 1.86% below its 200-day (7,359.45); the −2% line that would read Technical breakdown is 7,212.26, 10.28 points under Monday's close. Disinflation / Hawkish Pivot holds for a twentieth session with no tag changes; growth (0.000) and market structure are the nearest edges.",
+      "theme": "equity",
+      "date": "2026-12-07",
+      "links": [
+        "x_spx200",
+        "spx"
+      ]
+    },
+    {
+      "id": "t2",
+      "type": "Event",
+      "t": "AI and Tesla sell-off; breadth turns",
+      "b": "S&P −1.02% to 7,222.54, Nasdaq −1.49%, Dow −0.67%, Russell −1.72%. Nvidia −5.7% (delayed quarterly report), Tesla −10.4% (SpaceX merger talks ended), Micron −6.7%; Meta +4.0%, Microsoft +1.9%. 131 up / 350 down (first capture); equal-weight −0.91%. Friday's count corrected to 278 / 223.",
+      "theme": "equity",
+      "date": "2026-12-07",
+      "links": [
+        "x_pctadv",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "t3",
+      "type": "Event",
+      "t": "VIX 23.26; risk margin narrows",
+      "b": "Risk Sentiment stays transitional, boundary 0.476 → 0.249, with VIX 1.74 below 25.",
+      "theme": "equity",
+      "date": "2026-12-07",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "t4",
+      "type": "Policy",
+      "t": "Yields unchanged; 25bp hike at 94.9%",
+      "b": "2Y 4.79, 10Y 5.01, 30Y 5.37, all unchanged; 2s10s 22bp. FedWatch for 9 Dec: 94.9% for 25bp, about 5% for 50bp. The NY Fed survey showed near-term inflation expectations easing. Growth stays bifurcated at boundary 0.000.",
+      "theme": "policy",
+      "date": "2026-12-07",
+      "links": [
+        "fed_hike_prob_dec",
+        "usy2"
+      ]
+    },
+    {
+      "id": "t5",
+      "type": "Event",
+      "t": "High-yield spreads 7bp wider",
+      "b": "HY OAS 3.55% as of 4 Dec (+23bp over 20 sessions); IG 0.94%. Credit NORMAL/STABLE, confirmation MIXED; funding CALM (SOFR 3.91).",
+      "theme": "credit",
+      "date": "2026-12-07",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "t6",
+      "type": "Event",
+      "t": "Dollar index 104.68",
+      "b": "−0.21% on the day; Dollar Regime stays USD strong (boundary 0.113). EURUSD 1.0872 (+0.39%). Friday's close reconciled to 104.90 from 104.94.",
+      "theme": "fx",
+      "date": "2026-12-07",
+      "links": [
+        "dxy",
+        "eurusd"
+      ]
+    },
+    {
+      "id": "t7",
+      "type": "Event",
+      "t": "Brent below $90; oil reference 82.01",
+      "b": "February Brent 89.89 (−1.74), a third straight decline as Gulf supply recovers; Aramco cut its January price to Asia. January WTI 81.59 (−1.56); the reference is $7.99 below $90 and Supply stays EASING (boundary 0.467). The strait reading is carried at 47.5% (Kpler, 7 days to 1 Dec).",
+      "theme": "energy",
+      "date": "2026-12-07",
+      "links": [
+        "brent",
+        "wti"
+      ]
+    },
+    {
+      "id": "t8",
+      "type": "Geo",
+      "t": "Record 149/7/6/0; resolution reconfirmed at 10",
+      "b": "Fourteen repeat entries over 5–7 Dec plus one late: missiles and drones at Riyadh, the south and the west; a drone hit a Riyadh office tower; the Farasan port pier and power plant attacked; coalition strikes on Sanaa and five provinces (scale flag); a US aircraft disabled the tanker Fogas in the Gulf of Oman; two tankers struck by projectiles. The F-16 loss was US incorrect targeting (not scored). The resolution anchor was reconfirmed at 10 at the gate under the standing delegation; base, resolution, the Kuwait flag and the scale flag await the operator. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-07"
+    },
+    {
       "id": "s1",
       "type": "Event",
       "t": "Growth moves to bifurcated; the label holds",

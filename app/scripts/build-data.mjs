@@ -350,7 +350,11 @@ if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Cred
 // 5c. Basis changes: the Hormuz disruption series switched measure (status changed from the prior edition).
 {
   const P = eds[eds.length - 2]?.assets ?? {};
-  if (A.hormuz_status && P.hormuz_status && A.hormuz_status !== P.hormuz_status) {
+  // The status string can gain annotations ("…; carried") with no change of basis or value: only a new basis, or the same
+  // basis re-declared at a different value, is a change of measure.
+  const root = s => String(s).replace(/\s*\(.*\)\s*$/, '');
+  const sameMeasure = root(A.hormuz_status) === root(P.hormuz_status) && A.hormuz_disruption_pct === P.hormuz_disruption_pct;
+  if (A.hormuz_status && P.hormuz_status && A.hormuz_status !== P.hormuz_status && !sameMeasure) {
     const r = flat.find(x => x.k === 'hormuz_disruption_pct');
     add('basis-hormuz', 'Hormuz disruption changed basis',
       `${P.hormuz_status} → ${A.hormuz_status}: ${P.hormuz_disruption_pct ?? '—'}% → ${A.hormuz_disruption_pct ?? '—'}%. The step on ${shortDate(last.date)} is a change of measure, not a market move. ${A.hormuz_basis_rule ?? ''}`.trim(), r ? [r] : [], 'high');

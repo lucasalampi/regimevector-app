@@ -139,5 +139,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.9 (−0.10% d/d)"
     }
+  },
+  "2026-12-07": {
+    "drivers": [
+      {
+        "t": "AI and Tesla sell-off, breadth turns",
+        "b": "S&P −1.02% to 7,222.54, 1.86% below its 200-day; Nasdaq −1.49%, Russell −1.72%. Nvidia −5.7% on its delayed quarterly report, Tesla −10.4% as SpaceX merger talks ended. Breadth 131 up / 350 down. VIX 23.26."
+      },
+      {
+        "t": "Heavy weekend in the Gulf",
+        "b": "Fourteen repeat attack entries over 5–7 Dec: a drone hit a Riyadh office tower, the Farasan port and power plant were attacked, coalition strikes hit Sanaa and five provinces, tankers were struck near the strait. Oil still fell: February Brent 89.89, below $90."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 55/55 PASS · pre-publication gate 16/17 → resolution anchor reconfirmed at 10 (delegated, ratification requested) → 17/17 · revision #28 held (10/8/72/10) · record 149/7/6/0 (+14 repeat; three items held) · base and resolution reconfirmations, Kuwait flag and the Dec-5 scale flag await the operator · quiet 0/10 · Hormuz substitute 47.5 carried (age 4 bd).",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.7 (−0.21% d/d)"
+    }
   }
 }
