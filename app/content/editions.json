@@ -156,5 +156,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.7 (−0.21% d/d)"
     }
+  },
+  "2026-12-08": {
+    "drivers": [
+      {
+        "t": "Narrow tech-led rebound",
+        "b": "S&P +0.48% to 7,257.08, Nasdaq +0.84%, technology +1.5%; but breadth 224 up / 278 down, equal-weight flat (−48bp vs the index), Russell −0.32%. VIX 21.83. The S&P is 1.45% below its 200-day."
+      },
+      {
+        "t": "Brent back above $90",
+        "b": "February Brent 90.75 (+0.86) and January WTI 82.29 (+0.70) after US sanctions on an Iranian shipping network; reference 82.67, $7.33 below $90. Ten repeat attack entries, including a Qatari LNG tanker struck near Khasab."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 60/60 PASS · pre-publication gate 16/17 → stalemate and escalation anchors reconfirmed at 8/72 (delegated, ratification requested) → 17/17 · revision #28 held (10/8/72/10) · record 159/7/6/0 (+10 repeat; one item held) · base, resolution, stalemate and escalation reconfirmations; Kuwait, scale and Qatar flags await the operator · quiet 0/10 · Hormuz substitute 47.5 carried (age 5 bd).",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.8 (+0.11% d/d)"
+    }
   }
 }
