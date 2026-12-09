@@ -204,7 +204,7 @@ function positioningSection() {
       const out = t.outcome ?? null, r = byKey(t.key);
       const status = out ? ((t.confirms ?? []).includes(out) ? 'Confirmed' : (t.falsifies ?? []).includes(out) ? 'Falsified' : 'Awaiting record')
         : ED.date < (t.decides ?? '') ? `Decision ${short(t.decides)}` : 'Awaiting record';
-      return { status, cushion: out ? `${out} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${short(t.decides)}`), now: r ? `${r.s} ${r.val}` : '' };
+      return { status, cushion: out ? `${(m => (m ? `${m[1] === 'HIKE' ? '+' : MINUS}${m[2]}bp ${m[1].toLowerCase()}` : out))(out.match(/^(HIKE|CUT)_(\d+)$/))} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${short(t.decides)}`), now: r ? `${r.s} ${r.val}` : '' };
     }
     const ses = []; let closed = false;
     for (let i = 0; i < N && !closed; i++) {

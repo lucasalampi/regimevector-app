@@ -26,6 +26,9 @@ function passes(t: PosTest, i: number): boolean | null {
   return !(t.failTags ?? []).includes(tag);
 }
 
+/** HIKE_25 → "+25bp hike", HOLD → "Hold". */
+export const outcomeLabel = (o: string) => { const m = o.match(/^(HIKE|CUT)_(\d+)$/); return m ? `${m[1] === 'HIKE' ? '+' : '−'}${m[2]}bp ${m[1].toLowerCase()}` : o[0] + o.slice(1).toLowerCase().replace(/_/g, ' '); };
+
 /** Event tests resolve on a recorded outcome, never on prices: Scheduled before the decision date, Pending after it until recorded. */
 function eventState(t: PosTest): TestState {
   const N = DATES.length - 1, v = SERIES[t.key]?.[N] ?? null, row = rowByKey(t.key);
@@ -33,7 +36,7 @@ function eventState(t: PosTest): TestState {
   const status: TestStatus = out ? ((t.confirms ?? []).includes(out) ? 'Confirmed' : (t.falsifies ?? []).includes(out) ? 'Falsified' : 'Pending')
     : ED.date < (t.decides ?? '') ? 'Scheduled' : 'Pending';
   const now = v != null && row ? `${row.s} ${fmtValue(v, row)}${row.asof ? ` (as of ${row.asof})` : ''}` : '—';
-  const cushion = out ? `${out.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase())} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${t.decides ? shortDate(t.decides) : '—'}`);
+  const cushion = out ? `${outcomeLabel(out)} recorded` : (t.event?.replace(/,? \d{4}$/, '') ?? `Decision ${t.decides ? shortDate(t.decides) : '—'}`);
   return { status, sessions: [], failedOn: status === 'Falsified' ? t.decides ?? null : null, now, cushion, tag: null };
 }
 

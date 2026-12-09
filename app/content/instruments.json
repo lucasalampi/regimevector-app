@@ -112,7 +112,8 @@
           "label": "Dec 25bp hike",
           "key": "fed_hike_prob_dec",
           "fmt": "prob",
-          "sub": "Policy"
+          "sub": "Policy",
+          "note": "From 9 Dec the December meeting has passed: the archive holds this field at 100 as the delivered decision (FOMC +25bp to 4.00–4.25%) and flags it; whether it rolls to the next meeting is an operator decision the archive has not applied."
         },
         {
           "label": "2Y − Fed funds",

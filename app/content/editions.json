@@ -173,5 +173,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.8 (+0.11% d/d)"
     }
+  },
+  "2026-12-09": {
+    "drivers": [
+      {
+        "t": "Fed and BoC hikes",
+        "b": "Fed +25bp to 4.00–4.25% (12-0; the median projection has two more hikes in 2027); Bank of Canada +25bp to 2.75%. Long yields fell: 10Y 4.92 (−9bp), back below 5%; 2Y 4.78 (−5bp); 2s10s 14bp. The S&P recovered a ~1.4% intraday drop to close +0.01%."
+      },
+      {
+        "t": "Oil eases on a US stock build",
+        "b": "January WTI 82.01 (−0.28), February Brent 89.70 (−1.05) after a 2.4 mb crude build; reference 82.35, $7.65 below $90. Gold +1.9% to 3,836. VIX 20.73."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 65/65 PASS · pre-publication gate 17/17 · TS-1.0 23/5 rule ratified (as_of sealed) · revision #28 held (10/8/72/10) · record 161/7/6/0 (+2 repeat; three items held) · four reconfirmations; Kuwait, scale and Qatar flags and the new policy-field flag await the operator · quiet 0/10 · Twelve Data unreachable (EODHD substituted; cross-check owed) · Hormuz substitute 47.5 carried (age 6 bd).",
+    "dimData": {
+      "Policy Stance": "Hike prob 100% / Cut prob 6%",
+      "Dollar Regime": "DXY 104.6 (−0.13% d/d)"
+    }
   }
 }

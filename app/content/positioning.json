@@ -48,8 +48,8 @@
         "HOLD",
         "CUT"
       ],
-      "outcome": null,
-      "outcomeSource": "",
+      "outcome": "HIKE_25",
+      "outcomeSource": "FOMC decision 9 Dec 2026: +25bp to 4.00–4.25% (12-0), as recorded in macro archive Edition 140 (policy_decisions_dec9; fed_funds 4.00 → 4.25); public sources cited by the brief: Reuters, US News, Stock Analysis.",
       "rule": "Decided by the committee's announced decision on 9 Dec, recorded with its public source. Any increase in the policy rate confirms; a hold or a cut falsifies.",
       "hypothesis": "The committee raises its policy rate on 9 December despite a payroll decline: with a hike fully priced, core inflation at a two-year high, claims at a fifty-seven-year low and the policy leg at full margin, the decision confirms the hawkish half of the label.",
       "counter": "Payrolls fell for the third time this year and the growth leg sits exactly on its edge; wages slowed to 3%, the AI equity scare tightened conditions on Friday, and a committee that hiked in September with two dissents for more could as easily pause with dissents for a hike."

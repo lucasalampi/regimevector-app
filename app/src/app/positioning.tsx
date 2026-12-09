@@ -56,6 +56,7 @@ function TestCard({ t }: { t: PosTest }) {
         <Small><Text style={font(600, 12.5)}>Counter. </Text>{t.counter}</Small>
         <View style={{ borderTopWidth: 1, borderTopColor: C.divider, paddingTop: 8 }}>
           <Small><Text style={font(600, 12.5)}>Exit rule. </Text>{t.rule}</Small>
+          {t.kind === 'event' && t.outcome && t.outcomeSource ? <Small><Text style={font(600, 12.5)}>Recorded. </Text>{t.outcomeSource}</Small> : null}
         </View>
       </Tap>
     </View>
