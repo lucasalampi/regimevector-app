@@ -974,41 +974,26 @@
       "instruments": 134,
       "items": [
         {
-          "id": "stale-2026-12-09",
-          "t": "5 instruments carried from 9 Dec",
-          "b": "Not re-observed in Edition 142 (11 Dec); the app shows \"as of 9 Dec\" and no daily move: Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y.",
-          "links": [
-            "ca2y",
-            "ca10y",
-            "ca_2s10s",
-            "ca_us_2y",
-            "ca_us_10y"
-          ],
-          "severity": "high"
-        },
-        {
           "id": "stale-2026-12-10",
-          "t": "5 instruments carried from 10 Dec",
-          "b": "Not re-observed in Edition 142 (11 Dec); the app shows \"as of 10 Dec\" and no daily move: HY OAS (10 Dec), IG OAS, CCC OAS, HY − IG, Silver.",
+          "t": "10 instruments carried from 10 Dec",
+          "b": "Not re-observed in Edition 142 (11 Dec); the app shows \"as of 10 Dec\" and no daily move: HY OAS (10 Dec), IG OAS, CCC OAS, HY − IG, Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y, Silver.",
           "links": [
             "credit_hy_oas",
             "credit_ig_oas",
             "credit_ccc_oas",
             "x_hyig",
-            "cmd_silver_spot"
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y"
           ],
           "severity": "high"
         },
         {
           "id": "holes",
-          "t": "7 instruments with missing sessions (last 21)",
-          "b": "Canada 2Y: 10 Dec · Canada 10Y: 10 Dec · Canada 2s10s: 10 Dec · Canada − US 2Y: 10 Dec · Canada − US 10Y: 10 Dec · S&P 500 % advancing: 12 Nov, 24 Nov · S&P 500 A/D ratio: 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "t": "2 instruments with missing sessions (last 21)",
+          "b": "S&P 500 % advancing: 12 Nov, 24 Nov · S&P 500 A/D ratio: 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
           "links": [
-            "ca2y",
-            "ca10y",
-            "ca_2s10s",
-            "ca_us_2y",
-            "ca_us_10y",
             "x_pctadv",
             "x_adratio"
           ],
@@ -1060,6 +1045,19 @@
             "tsx",
             "x_tsxusd",
             "x_rel_tsxusd_spx"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "fills",
+          "t": "5 earlier readings filled late",
+          "b": "Empty in the previous archive, now recorded (since macro_archive_2026-12-10.json): Canada 2Y 10 Dec: 3.19 · Canada 10Y 10 Dec: 3.59 · Canada 2s10s 10 Dec: 40 · Canada − US 2Y 10 Dec: -159 · Canada − US 10Y 10 Dec: -134.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y"
           ],
           "severity": "low"
         },

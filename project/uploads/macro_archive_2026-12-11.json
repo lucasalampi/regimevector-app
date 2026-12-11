@@ -75773,7 +75773,7 @@
      "ruling": "operator 2026-11-19 02:49 ET",
      "status": "PROPOSED"
     },
-    "data_layer": "EODHD + US Treasury + official endpoints via browser bridge; Twelve Data FX 7/7, gold and SPY (reachable again); OilPriceAPI overview (written on receipt; information only \u2014 taken inside the night session)",
+    "data_layer": "EODHD + US Treasury + official endpoints via browser bridge; Twelve Data FX 7/7, gold and SPY (reachable again); OilPriceAPI overview (information only). GoC Dec-10 row filled 2026-12-11 18:35 ET (BoC Valet second pass)",
     "wti_f1_source": "JAN (CLF27) SETTLE 81.91 (-0.10; Reuters via Kaohoon, The Circuitry); FEB (CLG27) SETTLE 81.27 (CME quotes page: last 79.55, change -1.72 -> prior settle; CME settlements page final owed)",
     "supply_distance_below_90_usd": 7.86,
     "oil_channel": "OFF (12.86 below 95)",
@@ -75873,7 +75873,22 @@
     "dec10_events": "+1 repeat: coalition video of a destroyed Houthi training camp (al-Maliki via Khaleej Times, 22:22 UAE). HELD: Saudi danger alerts with all-clear (Jazan, Abha, Khamis Mushait); Kuwaiti shrapnel headline; Dec-10 republication of the Dec-8 Riyadh wave. Zero: Iranian navy mine claim; Saree; US officer on mine-free routes; Netanyahu; House war-powers vote",
     "breadth_dec9_second_pass": "CappNotes closing 241 adv / 259 dec (S&P 500 members), replaces swingfolio 264/234",
     "cp3_1210": "Ed 140: DXY 104.60->104.65, TSX 35,679.24->35,679.20 (finals); GoC Dec-9 row; FEB 81.15->81.18 (CME), wti 82.35->82.34; FX/gold restored to Twelve Data closes (EUR 1.08825, JPY 161.14725, GBP 1.30472, CAD 1.43032, gold 3,788.77); CNH kept at the build value (geo ledger append-only). The Ed 141 archive notes string written at save says 'CNH 6.67663 with EODHD 6.67445 as check' \u2014 superseded by this field",
-    "ca_rates_status": "OWED \u2014 Dec-10 GoC row: Bank of Canada Valet unreachable from the browser bridge at the Dec-11 pull; second pass owed"
+    "ca_rates_status": "BOC_FINAL",
+    "ca2y": 3.19,
+    "ca5y": 3.33,
+    "ca10y": 3.59,
+    "ca_long": 4.04,
+    "corra": 2.75,
+    "ca_tbill3m": 2.79,
+    "usdcad_boc_avg": 1.4378,
+    "boc_target_valet": 2.75,
+    "ca_2s10s": 40.0,
+    "ca_us_2y": -159.0,
+    "ca_us_10y": -134.0,
+    "curve_diff": 25.0,
+    "curve_regime": "NORMAL",
+    "diff_regime_10": "DISCOUNT",
+    "ca_rates_source": "BoC Valet API via the operator browser bridge (pulled 2026-12-11 ~18:35 ET, same-origin fetch): BD.CDN.2YR/5YR/10YR/LONG.DQ.YLD, TB.CDN.90D.MID, AVG.INTWO (CORRA), V39079 (target, 2.75 effective Dec-10), FXUSDCAD"
    },
    "regime_tags": {
     "composite": "Stagflationary Pressure / Supply Easing",
@@ -76129,6 +76144,46 @@
      "method": "reconciliation",
      "source": "engine fair-value spot (reference); EIA spot via FRED/EODHD (reconciliation); EODHD FOREX (XAU/XAG); EODHD US ETF closes (proxies); OilPriceAPI snapshot",
      "note": "CM-1.0 daily apply \u2014 fields: 3; asof 2026-12-10; directive: operator 2026-12-11 17:44 ET: 'Dec 11th trading day pls' [re-apply Dec-10: XAG Dec-9/Dec-10 full-volume bars added]"
+    },
+    {
+     "date": "2026-12-11",
+     "field": "cad_rates_layer",
+     "old": {
+      "ca2y": null,
+      "ca5y": null,
+      "ca10y": null,
+      "ca_long": null,
+      "corra": null,
+      "ca_tbill3m": null,
+      "usdcad_boc_avg": null,
+      "boc_target_valet": null,
+      "ca_2s10s": null,
+      "ca_us_2y": null,
+      "ca_us_10y": null,
+      "curve_diff": null,
+      "curve_regime": null,
+      "diff_regime_10": null,
+      "ca_rates_status": "OWED \u2014 Dec-10 GoC row: Bank of Canada Valet unreachable from the browser bridge at the Dec-11 pull; second pass owed"
+     },
+     "new": {
+      "ca2y": 3.19,
+      "ca5y": 3.33,
+      "ca10y": 3.59,
+      "ca_long": 4.04,
+      "corra": 2.75,
+      "ca_tbill3m": 2.79,
+      "usdcad_boc_avg": 1.4378,
+      "boc_target_valet": 2.75,
+      "ca_2s10s": 40.0,
+      "ca_us_2y": -159.0,
+      "ca_us_10y": -134.0,
+      "curve_diff": 25.0,
+      "curve_regime": "NORMAL",
+      "diff_regime_10": "DISCOUNT",
+      "ca_rates_status": "BOC_FINAL"
+     },
+     "method": "cp3_reconciliation_boc_valet",
+     "source": "BoC Valet API via the operator browser bridge (pulled 2026-12-11 ~18:35 ET, same-origin fetch): BD.CDN.2YR/5YR/10YR/LONG.DQ.YLD, TB.CDN.90D.MID, AVG.INTWO (CORRA), V39079 (target, 2.75 effective Dec-10), FXUSDCAD | operator 2026-12-11 18:28 ET: 'reach the Valet browser and grab the yields pls'"
     }
    ],
    "schema_version": "6.1",
@@ -76829,7 +76884,7 @@
      "ruling": "operator 2026-11-19 02:49 ET",
      "status": "PROPOSED"
     },
-    "data_layer": "EODHD + US Treasury + official endpoints via browser bridge; Twelve Data FX 7/7, gold and SPY; OilPriceAPI overview (written on receipt; information only \u2014 POST session). Bank of Canada Valet unreachable from the bridge (GoC and Valet FX owed)",
+    "data_layer": "EODHD + US Treasury + official endpoints via browser bridge; Twelve Data FX 7/7, gold and SPY; OilPriceAPI overview (information only \u2014 POST session). Bank of Canada Valet reached on a second pass (18:35 ET): GoC Dec-10 row filled into Ed 141; Dec-11 yields post next business day (FXUSDCAD Dec-11 1.4371)",
     "wti_f1_source": "JAN (CLF27) SETTLE 77.20 (-4.71; CNBC market data via StockTitan; Global Eye 24; EnergyNow/WSJ); FEB (CLG27) DERIVED 76.48 (CME quotes page 16:39-16:40 CT pair 76.95/76.23, spread 0.72, applied to the settle; settlements-page final owed)",
     "supply_distance_below_90_usd": 12.56,
     "oil_channel": "OFF (17.56 below 95)",
@@ -76933,7 +76988,8 @@
     "dec11_events": "+2 repeat: two Houthi drones toward Riyadh region and southern Saudi Arabia intercepted (al-Maliki via SPA, 03:33 UTC; Arab News; Kuwait Times); one Houthi drone toward western Saudi Arabia intercepted (SPA 13:54 GMT). Zero: House war-powers concurrent resolution (213-208, Dec-10, non-binding); coalition denial of a Sanaa University strike; Houthi claims",
     "breadth_dec10_second_pass": "CNBC: 29 S&P 500 members higher on Dec-10 (confirms the advancer count); decliners not stated \u2014 454 kept",
     "cp3_1211": "Ed 141 (on r140a): DXY 105.55->105.67, TSX 34,845.65->34,845.70 (finals); CME settlements (trade date Dec-10) confirm JAN 81.91 / FEB 81.27 (reference 82.14 unchanged); GoC Dec-10 owed (Valet unreachable); SPY Dec-10 final unchanged",
-    "base_archive": "r140a (ca313eb0\u2026, ADJ-1210 + revision #29 registration) adopted into the r140 tree after a field-level diff vs r140 (48da6e89\u2026): differences confined to ADJ-1210 rulings (Ed 140/141 FR-1.0 second-pass fields, Ed 141 slot 80->76 and policy wording, metadata rulings). Side-field store and FR-1.0 capture synced"
+    "base_archive": "r140a (ca313eb0\u2026, ADJ-1210 + revision #29 registration) adopted into the r140 tree after a field-level diff vs r140 (48da6e89\u2026): differences confined to ADJ-1210 rulings (Ed 140/141 FR-1.0 second-pass fields, Ed 141 slot 80->76 and policy wording, metadata rulings). Side-field store and FR-1.0 capture synced",
+    "ca_rates_status": "OWED \u2014 Dec-11 GoC row: the Bank posts benchmark yields the next business day (Valet reached 18:35 ET Dec-11; FXUSDCAD Dec-11 1.4371 posted; latest yield row Dec-10, filled into Ed 141); full row lands with the next CP3"
    },
    "regime_tags": {
     "composite": "Stagflationary Pressure / Supply Easing",
@@ -77141,6 +77197,14 @@
      "method": "reconciliation",
      "source": "GII companion ledger geo_spine/ (hash-chained); legs per record; EODHD FOREX (T0), official CB/statistics endpoints, session release drops",
      "note": "GI-1.0 daily apply \u2014 fields: 11; asof 2026-12-11; jurisdictions AU,CA,CH,CN,EA,GB,JP,KR,MX,NO,NZ,SE; directive: operator 2026-12-11 17:44 ET: 'Dec 11th trading day pls'"
+    },
+    {
+     "date": "2026-12-11",
+     "field": "ca_rates_status",
+     "old": null,
+     "new": "OWED \u2014 Dec-11 GoC row: the Bank posts benchmark yields the next business day (Valet reached 18:35 ET Dec-11; FXUSDCAD Dec-11 1.4371 posted; latest yield row Dec-10, filled into Ed 141); full row lands with the next CP3",
+     "method": "cp3_status_boc_valet",
+     "source": "BoC Valet API via the operator browser bridge (pulled 2026-12-11 ~18:35 ET, same-origin fetch): BD.CDN.2YR/5YR/10YR/LONG.DQ.YLD, TB.CDN.90D.MID, AVG.INTWO (CORRA), V39079 (target, 2.75 effective Dec-10), FXUSDCAD | operator 2026-12-11 18:28 ET: 'reach the Valet browser and grab the yields pls'"
     }
    ],
    "schema_version": "6.1",

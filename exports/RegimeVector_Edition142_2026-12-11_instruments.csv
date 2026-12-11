@@ -19,16 +19,16 @@ Rates,Credit,IG OAS,credit_ig_oas,no,97,bp,,2026-12-10,8.0000,17.0000,99,73,0.92
 Rates,Credit,CCC OAS,credit_ccc_oas,no,1381,bp,,2026-12-10,67.0000,296.0000,1417,935,0.9253,10.9722,per-session bp,2026-05-21,daily,
 Rates,Credit,HY − IG,x_hyig,yes,279,bp,,2026-12-10,48.0000,83.0000,279,181,1.0000,5.0632,per-session bp,2026-05-21,daily,High-yield over investment-grade option-adjusted spread.
 Rates,Credit,HYG (HY ETF),credit_proxy_hyg,no,76.12,%,+0.22%,,-1.1172,-2.8834,80.31,75.95,0.0390,4.0133,annualised %,2026-05-21,daily,
-Rates,Canada,Canada 2Y,ca2y,no,3.23,bp,,2026-12-09,-10.0000,-12.0000,3.45,3.01,0.5000,5.6025,per-session bp,2026-09-01,daily,
-Rates,Canada,Canada 10Y,ca10y,no,3.62,bp,,2026-12-09,-16.0000,-33.0000,3.99,3.62,0.0000,4.7789,per-session bp,2026-09-01,daily,
-Rates,Canada,Canada 2s10s,ca_2s10s,no,39,bp,,2026-12-09,-6.0000,-21.0000,74,36,0.0789,2.2607,per-session bp,2026-09-01,daily,
+Rates,Canada,Canada 2Y,ca2y,no,3.19,bp,,2026-12-10,-14.0000,-16.0000,3.45,3.01,0.4091,5.6258,per-session bp,2026-09-01,daily,
+Rates,Canada,Canada 10Y,ca10y,no,3.59,bp,,2026-12-10,-19.0000,-36.0000,3.99,3.59,0.0000,4.7905,per-session bp,2026-09-01,daily,
+Rates,Canada,Canada 2s10s,ca_2s10s,no,40,bp,,2026-12-10,-5.0000,-20.0000,74,36,0.1053,2.2669,per-session bp,2026-09-01,daily,
 FX,Dollar,DXY,dxy,no,105.48,%,-0.18%,,2.2390,5.8877,105.67,98.787,0.9724,4.9328,annualised %,2026-05-21,daily,
 FX,Majors,EURUSD,eurusd,no,1.07826,%,+0.17%,,-2.4693,-6.5794,1.16791,1.07638,0.0205,5.0560,annualised %,2026-05-21,daily,
 FX,Majors,USDJPY,usdjpy,no,161.4066,%,-0.17%,,0.9817,4.0568,163.9,153.527,0.7596,7.1123,annualised %,2026-05-22,daily,
 FX,Majors,GBPUSD,gbpusd,no,1.29152,%,+0.02%,,-2.4259,-4.1672,1.35469,1.29131,0.0033,5.6059,annualised %,2026-09-02,daily,
 FX,Majors,USDCAD,usdcad,no,1.43787,%,-0.20%,,0.8282,3.2856,1.44081,1.376,0.9546,4.5290,annualised %,2026-05-21,daily,
-FX,Differentials,Canada − US 2Y,ca_us_2y,no,-155,bp,,2026-12-09,-2.0000,-22.0000,-124,-162,0.1842,4.3692,per-session bp,2026-09-01,daily,Canada 2Y minus US 2Y: the front-end rate gap behind USDCAD.
-FX,Differentials,Canada − US 10Y,ca_us_10y,no,-130,bp,,2026-12-09,2.0000,-24.0000,-98,-138,0.2000,3.0363,per-session bp,2026-09-01,daily,Canada 10Y minus US 10Y.
+FX,Differentials,Canada − US 2Y,ca_us_2y,no,-159,bp,,2026-12-10,-6.0000,-26.0000,-124,-162,0.0789,4.3918,per-session bp,2026-09-01,daily,Canada 2Y minus US 2Y: the front-end rate gap behind USDCAD.
+FX,Differentials,Canada − US 10Y,ca_us_10y,no,-134,bp,,2026-12-10,-2.0000,-28.0000,-98,-138,0.1000,3.0664,per-session bp,2026-09-01,daily,Canada 10Y minus US 10Y.
 FX,Differentials,Fed − BoC policy,x_fedboc,yes,150,bp,,,0.0000,0.0000,175,150,0.0000,,per-session bp,2026-05-21,policy,Fed funds minus the Bank of Canada rate.
 FX,G10 rate differentials,ECB − Fed,x_pol_ea,yes,-175,bp,,,-25.0000,-25.0000,-150,-175,0.0000,,per-session bp,2026-11-09,policy,ECB policy rate minus Fed funds. Positive = Euro area pays more at the front end. G10 layer from 9 Nov.
 FX,G10 rate differentials,BoE − Fed,x_pol_gb,yes,-25,bp,,,-25.0000,-25.0000,0,-25,0.0000,,per-session bp,2026-11-09,policy,BoE policy rate minus Fed funds. Positive = UK pays more at the front end. G10 layer from 9 Nov. The archive's own divergence field measures this bank against the ECB instead.
