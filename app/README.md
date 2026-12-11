@@ -161,6 +161,11 @@ Checks:
 - **Revisions and late fills:** with the previous archive in `project/uploads`, the two archives are compared field by field for every archive field an instrument reads (through derived expressions too). Changed values are revisions; values that were empty and are now present are late fills. Without a previous archive it falls back to correction-log entries dated before the edition.
 - **Awaiting definitions:** archive fields listed under `pending` in `content/instruments.json` (none at present; the EQ-1.0 factors were defined on 1 Dec).
 
+
+Also flagged:
+
+- **Policy probabilities rolled to the next meeting** (high), when the archive records `fomc_roll_event`. From 10 Dec (FR-1.0) `fed_hike_prob_dec` reads the next FOMC meeting, so the step on the roll day is a change of meeting, not a market move. The row is labelled "Next-FOMC hike (rolling)".
+- **Prints unchanged past their release cycle** skips a monthly row whose `releaseField` prefix (for example `cpi_release_`) appears in the archive within the cycle. A release that reprints the same value is not stale.
 ## Events and the mid-day note
 
 `content/events.json` holds client **themes** (id, name, colour, tracked instrument; `internal` themes are hidden from Client) and **alerts** (`theme`, ISO `date`, `type`, `links` to instruments).

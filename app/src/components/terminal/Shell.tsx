@@ -25,7 +25,7 @@ export const RAIL = [
 ] as const;
 
 /** Key levels across the top of the terminal (click to open in Drill-down). */
-const TICKER = ['usy2', 'usy10', 'usy30', 'x_2s10s', 'fed_hike_prob_dec', 'dxy', 'eurusd', 'usdjpy', 'usdcad', 'spx', 'nasdaq', 'russell2k', 'vix', 'credit_hy_oas', 'wti', 'brent', 'gold'];
+const TICKER = ['usy2', 'usy10', 'usy30', 'x_us2s10s', 'fed_hike_prob_dec', 'dxy', 'eurusd', 'usdjpy', 'usdcad', 'spx', 'nasdaq', 'russell2k', 'vix', 'credit_hy_oas', 'wti', 'brent', 'gold'];
 
 const openRow = (r: Pick<FlatRow, 'gk' | 's'>) => router.push({ pathname: '/asset', params: { group: r.gk, sym: r.s } });
 const go = (path: string) => (path === '/asset' ? router.push('/asset') : goTab(path));

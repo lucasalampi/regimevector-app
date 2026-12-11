@@ -2,6 +2,98 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "w1",
+      "type": "Event",
+      "t": "Label change: Stagflationary Pressure / Supply Easing",
+      "b": "After 22 sessions, Disinflation / Hawkish Pivot gives way to Stagflationary Pressure / Supply Easing. Three dimensions moved: Inflation to Stagflationary pressure (boundary 0.200), Risk Sentiment to Risk-off (0.123) and Market Structure to Technical breakdown (0.387). Growth stays bifurcated at 0.000; Supply Easing; Policy Hawkish tilt. Classification robustness LOW (0.23).",
+      "theme": "policy",
+      "date": "2026-12-10",
+      "links": [
+        "core_cpi_yoy",
+        "vix"
+      ]
+    },
+    {
+      "id": "w2",
+      "type": "Policy",
+      "t": "Core CPI 2.9%, headline 3.7%",
+      "b": "November CPI 3.7% y/y (−0.1% m/m), core 2.9% y/y (+0.2% m/m) from 2.6% in September, its highest since September 2025; energy −4.6% m/m, gasoline −8.6%, shelter +0.4% (BLS). Initial claims 193k.",
+      "theme": "policy",
+      "date": "2026-12-10",
+      "links": [
+        "cpi_yoy",
+        "core_cpi_yoy"
+      ]
+    },
+    {
+      "id": "w3",
+      "type": "Event",
+      "t": "S&P −2.91%; 4.32% below its 200-day",
+      "b": "S&P −2.91% to 7,046.57, Nasdaq −3.03%, Dow −3.13%, Russell −3.0%, TSX −2.34%. Technology −4.2%, materials −3.9%, industrials −3.6%; chips −5.1%, Nvidia −5.5%. Breadth 29 up / 454 down (S&P 500 members); equal-weight +16bp vs the index. Market Structure reads Technical breakdown. Tuesday's count corrected to 241 / 259.",
+      "theme": "equity",
+      "date": "2026-12-10",
+      "links": [
+        "x_spx200",
+        "x_pctadv"
+      ]
+    },
+    {
+      "id": "w4",
+      "type": "Event",
+      "t": "VIX 26.23: Risk-off",
+      "b": "The VIX rose 26.5% to 26.23, just inside Risk-off (boundary 0.123).",
+      "theme": "equity",
+      "date": "2026-12-10",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "w5",
+      "type": "Policy",
+      "t": "Yields flat; policy probabilities roll to 27 Jan",
+      "b": "2Y 4.78 (0), 10Y 4.93 (+1bp), 30Y 5.30 (−1bp); 2s10s 15bp. Under the newly ratified rolling basis (FR-1.0) the hike / cut fields now read the 27 Jan meeting: 76% hike, 0% cut at the close. The step from 100% is a change of meeting, not a market move; Policy stays Hawkish tilt (1.000).",
+      "theme": "policy",
+      "date": "2026-12-10",
+      "links": [
+        "fed_hike_prob_dec",
+        "usy2"
+      ]
+    },
+    {
+      "id": "w6",
+      "type": "Event",
+      "t": "Dollar index +0.86% to 105.55",
+      "b": "Dollar Regime stays USD strong (boundary 0.258). EURUSD 1.0764 (−1.09%), USD/CAD 1.4408, USD/CHF 0.8655 (+1.4%). Wednesday's close reconciled to 104.65; Wednesday FX and gold restored to the Twelve Data basis (EUR 1.0883, gold 3,789).",
+      "theme": "fx",
+      "date": "2026-12-10",
+      "links": [
+        "dxy",
+        "eurusd"
+      ]
+    },
+    {
+      "id": "w7",
+      "type": "Event",
+      "t": "Oil steady; reference $7.86 below $90",
+      "b": "January WTI 81.91 (−0.10), February 81.27; reference 82.14. February Brent 90.18 (+0.48). Supply stays EASING (boundary 0.476). Gold −2.4% to 3,698. HY OAS 3.65% as of 9 Dec; credit confirmation DIVERGENT, equities lead.",
+      "theme": "energy",
+      "date": "2026-12-10",
+      "links": [
+        "wti",
+        "gold"
+      ]
+    },
+    {
+      "id": "w8",
+      "type": "Geo",
+      "t": "Record 162/7/6/0; FR-1.0 ratified",
+      "b": "One repeat entry: coalition video of a destroyed Houthi training camp. Held: Saudi civil-defence alerts in Jazan, Abha and Khamis Mushait (all-clear); a Kuwaiti shrapnel headline; a republication of the 8 Dec Riyadh wave. Iranian mine claims, Houthi statements and the House war-powers vote score zero. FR-1.0 (rolling next-meeting policy basis) ratified; I19 blocking from Edition 142. Four reconfirmations and the Kuwait, scale and Qatar flags await the operator. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-10"
+    },
+    {
       "id": "v1",
       "type": "Policy",
       "t": "Fed and Bank of Canada each hike 25bp",

@@ -190,5 +190,22 @@
       "Policy Stance": "Hike prob 100% / Cut prob 6%",
       "Dollar Regime": "DXY 104.6 (−0.13% d/d)"
     }
+  },
+  "2026-12-10": {
+    "drivers": [
+      {
+        "t": "Core CPI re-accelerates",
+        "b": "November CPI 3.7% y/y (−0.1% m/m on gasoline −8.6%), core 2.9% (+0.2% m/m) from 2.6% in September. Inflation moves to Stagflationary pressure; with Risk and Market Structure the label changes to Stagflationary Pressure / Supply Easing."
+      },
+      {
+        "t": "Broad equity sell-off; yields flat",
+        "b": "S&P −2.91% to 7,046.57, 4.32% below its 200-day; Nasdaq −3.03%, Russell −3.0%, chips −5.1%. Breadth 29 up / 454 down. VIX 26.23 (+26.5%). 10Y 4.93 (+1bp); DXY +0.86% to 105.55; gold −2.4%."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 70/70 PASS · pre-publication gate 17/17 · LABEL CHANGE Disinflation / HP (22) → Stagflationary Pressure / Supply Easing (1) · FR-1.0 rolling policy basis ratified (slots read 27 Jan: hike 76 / cut 0; shadow under prior slots, same label) · revision #28 held (10/8/72/10) · record 162/7/6/0 (+1 repeat) · four reconfirmations; Kuwait, scale and Qatar flags await the operator · quiet 0/10 · Twelve Data basis restored for 9 Dec FX and gold.",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 76% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 105.5 (+0.86% d/d)"
+    }
   }
 }

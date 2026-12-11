@@ -7,7 +7,7 @@
     "Special": "Special and single-name research"
   },
   "latest": [
-    "d24",
+    "d26",
     "e5",
     "x10",
     "x11",
@@ -17,13 +17,34 @@
   ],
   "docs": [
     {
+      "id": "d26",
+      "kind": "Daily",
+      "title": "Client Brief: Stagflationary Pressure / Supply Easing",
+      "code": "Day 231 · Ed 141",
+      "date": "10 Dec 2026",
+      "pages": "Client surface · prototype",
+      "daily": true,
+      "file": "client-brief-2026-12-10.pdf"
+    },
+    {
+      "id": "d27",
+      "kind": "Daily",
+      "title": "Operating-State Brief",
+      "code": "Day 231 · Ed 141",
+      "date": "10 Dec 2026",
+      "pages": "Internal surface",
+      "daily": true,
+      "internal": true,
+      "file": "brief-2026-12-10.pdf"
+    },
+    {
       "id": "d24",
       "kind": "Daily",
       "title": "Client Brief: Disinflation / Hawkish Pivot",
       "code": "Day 230 · Ed 140",
       "date": "9 Dec 2026",
       "pages": "Client surface · prototype",
-      "daily": true,
+      "daily": false,
       "file": "client-brief-2026-12-09.pdf"
     },
     {
@@ -33,7 +54,7 @@
       "code": "Day 230 · Ed 140",
       "date": "9 Dec 2026",
       "pages": "Internal surface",
-      "daily": true,
+      "daily": false,
       "internal": true,
       "file": "brief-2026-12-09.pdf"
     },
@@ -267,6 +288,15 @@
       "internal": true,
       "file": "brief-2026-11-23.pdf",
       "daily": false
+    },
+    {
+      "id": "e6",
+      "kind": "Events",
+      "title": "E6 AI Revenue Scare Special",
+      "code": "EV-1.0 · E6 · C-2026-12-04-4730e5",
+      "date": "4 Dec 2026",
+      "pages": "Interactive",
+      "file": "e6-ai-revenue-scare-special.html"
     },
     {
       "id": "e5",

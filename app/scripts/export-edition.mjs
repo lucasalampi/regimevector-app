@@ -353,7 +353,7 @@ svg .ax{font-family:Inter,Helvetica,sans-serif;font-size:7px;fill:#7a8fa3}
 <h1>1 · Edition summary</h1>
 <div class="row r37">
   <div class="card"><div class="kick gold">Current regime</div><div class="regime">${esc(ED.regime)}</div>
-    <div class="muted" style="font-size:7.4pt">Tenure ${ED.tenure} sessions · since ${short(DATES[RUNS[RUNS.length - 1].from])}${INTERNAL && ED.weakest ? `<br>Weakest boundary ${esc(ED.weakest.name)} ${ED.weakest.bd.toFixed(3)}` : ''}</div>
+    <div class="muted" style="font-size:7.4pt">Tenure ${ED.tenure} ${ED.tenure === 1 ? 'session' : 'sessions'} · since ${short(DATES[RUNS[RUNS.length - 1].from])}${INTERNAL && ED.weakest ? `<br>Weakest boundary ${esc(ED.weakest.name)} ${ED.weakest.bd.toFixed(3)}` : ''}</div>
     ${INTERNAL ? `<div class="note" style="margin-top:.8mm">${esc(ED.internalStatus)}</div>` : ''}</div>
   <div class="card" style="border-left-color:#15304e"><div class="kick">Scenario weights · ${esc(ED.scenarios.caption)}</div>
     <div class="wbar">${ED.scenarios.cells.map((c, i) => `<div style="width:${c.v * 100}%;background:${i === top ? '#bc9330' : fills[i]}"></div>`).join('')}</div>

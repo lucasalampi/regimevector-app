@@ -17,7 +17,7 @@ export function RegimeCard() {
       {internal ? (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 6, paddingTop: 8, borderTopWidth: 1, borderTopColor: C.divider }}>
-            {ED.tenure != null ? <Text style={[font(400, 12), { color: MUTED }]}>Tenure <Text style={[font(700, 12), { color: C.text }]}>{ED.tenure} sessions</Text></Text> : null}
+            {ED.tenure != null ? <Text style={[font(400, 12), { color: MUTED }]}>Tenure <Text style={[font(700, 12), { color: C.text }]}>{ED.tenure} {ED.tenure === 1 ? 'session' : 'sessions'}</Text></Text> : null}
             {ED.weakest ? (
               <Text style={[font(400, 12), { color: MUTED }]}>Weakest boundary <Text style={[font(700, 12), { color: C.text }]}>{ED.weakest.name} {ED.weakest.bd.toFixed(3)}</Text></Text>
             ) : null}

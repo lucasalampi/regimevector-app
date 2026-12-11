@@ -1,5 +1,5 @@
 {
-  "$comment": "Cross-asset instrument catalogue. `key` is an archive asset field, or a derived id with `expr` (spread: (a−b)×scale · fly: (2×body−w1−w2)×scale · pctvs: (a/b−1)×100 · rel: a/b rebased to 100). `fmt`: yield | prob | bp | index | fx | level | pctlvl | k (thousands) | kchg (signed thousands). `sub` groups rows inside a tab. `freq`: monthly or weekly (prints) or policy (decided rates), drawn as steps without per-session statistics. `note` explains a derived series in the drill-down. `label` may use {asof:<field>}. `dimensionLinks` maps each regime dimension to the instrument it reads, for navigation. Ops without carry-forward (gaps stay empty): coalesce (first present of `keys`), breadth (S&P 500 member counts: pct = adv/(adv+dec), ratio = adv/dec), relret (compound daily % of `a` against the archive series `b`, 100 at the close before the first observation). `freq: flow` marks a daily return or spread: drawn as bars with sum / mean / hit-rate statistics instead of level changes. ratio: a / b (unscaled). geo: geo_state[j][f] minus the archive series `minus`, × scale (G10 layer; no carry-forward).",
+  "$comment": "Cross-asset instrument catalogue. `key` is an archive asset field, or a derived id with `expr` (spread: (a−b)×scale · fly: (2×body−w1−w2)×scale · pctvs: (a/b−1)×100 · rel: a/b rebased to 100). `fmt`: yield | prob | bp | index | fx | level | pctlvl | k (thousands) | kchg (signed thousands). `sub` groups rows inside a tab. `freq`: monthly or weekly (prints) or policy (decided rates), drawn as steps without per-session statistics. `note` explains a derived series in the drill-down. `label` may use {asof:<field>}. `dimensionLinks` maps each regime dimension to the instrument it reads, for navigation. Ops without carry-forward (gaps stay empty): coalesce (first present of `keys`), breadth (S&P 500 member counts: pct = adv/(adv+dec), ratio = adv/dec), relret (compound daily % of `a` against the archive series `b`, 100 at the close before the first observation). `freq: flow` marks a daily return or spread: drawn as bars with sum / mean / hit-rate statistics instead of level changes. ratio: a / b (unscaled). geo: geo_state[j][f] minus the archive series `minus`, × scale (G10 layer; no carry-forward). Optional `releaseField` (a key prefix such as cpi_release_) names the archive's release record for a monthly row, so a release that reprints the same value is not flagged as stale. Optional `basisBreaks` (ISO dates) mark days a field changed what it measures; no daily move is shown across them.",
   "groups": [
     {
       "id": "rates",
@@ -109,11 +109,14 @@
           "freq": "policy"
         },
         {
-          "label": "Dec 25bp hike",
+          "label": "Next-FOMC hike (rolling)",
           "key": "fed_hike_prob_dec",
           "fmt": "prob",
           "sub": "Policy",
-          "note": "From 9 Dec the December meeting has passed: the archive holds this field at 100 as the delivered decision (FOMC +25bp to 4.00–4.25%) and flags it; whether it rolls to the next meeting is an operator decision the archive has not applied."
+          "note": "Market-implied probability of a hike at the next FOMC meeting (field fed_hike_prob_dec). Through 9 Dec it read the December meeting, which delivered +25bp to 4.00–4.25% (the archive held it at 100 as the realized decision). From 10 Dec, under FR-1.0 (ADR-PS-001, rolling next meeting, ratified 10 Dec), it reads the 27 Jan 2027 meeting: 76 at the 10 Dec close. The step on 10 Dec is a change of meeting, not a market move.",
+          "basisBreaks": [
+            "2026-12-10"
+          ]
         },
         {
           "label": "2Y − Fed funds",
@@ -936,7 +939,8 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Inflation"
+          "sub": "Inflation",
+          "releaseField": "cpi_release_"
         },
         {
           "label": "Core CPI YoY",
@@ -944,7 +948,8 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Inflation"
+          "sub": "Inflation",
+          "releaseField": "cpi_release_"
         },
         {
           "label": "PCE YoY",

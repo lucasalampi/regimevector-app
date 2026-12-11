@@ -270,7 +270,9 @@ const groups = instruments.groups.map(g => ({
     const prev = (!r.expr && typeof A[r.key + '_prev'] === 'number') ? A[r.key + '_prev'] : s[prevI];
     // Carried, not re-observed: missing from the latest edition, or the archive's own *_asof date is older than the edition.
     const stale = staleAsof(r) != null;
-    const chg = freq === 'daily' && !stale && li === N - 1 && prev != null && v != null
+    // basisBreaks: dates on which the field changed what it measures (e.g. the FOMC roll); no daily move is shown across them.
+    const brk = (r.basisBreaks ?? []).includes(last.date);
+    const chg = freq === 'daily' && !stale && !brk && li === N - 1 && prev != null && v != null
       ? fmtMove(mv.mode === 'pct' ? (v / prev - 1) * 100 : (v - prev) * mv.scale, mv.unit) : null;
     const label = r.label.replace(/\{asof:([a-z0-9_]+)\}/g, (_, f) => (A[f] ? shortDate(A[f]) : 'n/a'))
       .replace(/\{scenario:([a-z]+)\}/g, (_, k) => scenarioLabel(k));
@@ -360,6 +362,12 @@ if (typeof A.credit_lag_bd === 'number' && A.credit_lag_bd > 0) flags.push(`Cred
       `${P.hormuz_status} → ${A.hormuz_status}: ${P.hormuz_disruption_pct ?? '—'}% → ${A.hormuz_disruption_pct ?? '—'}%. The step on ${shortDate(last.date)} is a change of measure, not a market move. ${A.hormuz_basis_rule ?? ''}`.trim(), r ? [r] : [], 'high');
   }
 }
+// 5d. Policy probability slots rolled to the next meeting (FR-1.0): the step is a change of meeting, not a market move.
+if (A.fomc_roll_event && typeof A.fomc_roll_event === 'object') {
+  const ev = A.fomc_roll_event, rs = ['fed_hike_prob_dec', 'fed_cut_prob_sep'].map(k => flat.find(x => x.k === k)).filter(Boolean);
+  add('basis-policy', 'Policy probabilities rolled to the next meeting',
+    `From ${shortDate(last.date)} the hike / cut fields read the ${ev.to_meeting} FOMC meeting instead of ${ev.from_meeting} (prior slots ${(ev.prior_slots_archive ?? ev.prior_slots ?? []).join(' / ')}). The step is a change of meeting, not a market move. The archive's shadow run under the prior slots gives the same label (${ev.shadow_label_prior_slots ?? '—'}). ${typeof A.fomc_policy_basis === 'string' ? A.fomc_policy_basis : ''}`.trim(), rs, 'high');
+}
 if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.', [rowDef.hormuz_disruption_pct, rowDef.credit_hy_oas].filter(Boolean).map(r => flat.find(x => x.k === r.key)).filter(Boolean), 'medium');
 // 5a. Prints not refreshed: a monthly series unchanged for more than 35 days (weekly: 10)
 // has probably missed a print (the archive carried ISM employment at 48.6 from Jun to Dec this way).
@@ -370,8 +378,12 @@ if (flags.length) add('flags', 'Archive source flags', flags.join(' · ') + '.',
     let i = s.length - 1;
     if (s[i] == null) continue;
     while (i > 0 && s[i - 1] === s[i]) i--;
-    const days = Math.round((lastT - Date.parse(eds[i].date)) / 864e5);
-    if (days > (r.freq === 'weekly' ? 10 : 35)) stale.push({ r, since: eds[i].date, days });
+    const days = Math.round((lastT - Date.parse(eds[i].date)) / 864e5), cycle = r.freq === 'weekly' ? 10 : 35;
+    // A release can reprint the same value (November CPI 3.7% after September 3.7%): an archive release record within the
+    // cycle (instruments.json › releaseField, a key prefix such as "cpi_release_") shows the print was taken.
+    const pre = rowDef[r.k]?.releaseField;
+    const released = pre && eds.some(e => lastT - Date.parse(e.date) <= cycle * 864e5 && Object.keys(e.assets ?? {}).some(k => k.startsWith(pre)));
+    if (days > cycle && !released) stale.push({ r, since: eds[i].date, days });
   }
   if (stale.length) add('monthly-stale', `${stale.length} print${stale.length > 1 ? 's' : ''} unchanged past their release cycle (monthly 35 days, weekly 10)`,
     stale.map(x => `${x.r.s}: ${x.r.v} since ${shortDate(x.since)} (${x.days} days)`).join(' · ') + '. Either the release was skipped or the archive is carrying an old figure; confirm the latest print.', stale.map(x => x.r), 'medium');
