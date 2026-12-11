@@ -207,5 +207,22 @@
       "Policy Stance": "Next-meeting hike 76% / cut 0% (27 Jan)",
       "Dollar Regime": "DXY 105.5 (+0.86% d/d)"
     }
+  },
+  "2026-12-11": {
+    "drivers": [
+      {
+        "t": "Oil −6%",
+        "b": "January WTI settled 77.20 (−4.71), February Brent 84.77 (−5.41), lowest since August, as war-risk premium came out after the non-binding House war-powers vote. Reference 77.44: Supply's nearest edge is now the $75 normalising line, $2.44 away. Energy −4.8%."
+      },
+      {
+        "t": "Weights revised on the horizon review",
+        "b": "Revision #29 applied: class escalation 72% → 60%, attritional equilibrium 8% → 20%; no new act class. Risk back to transitional with VIX 23.25; S&P +0.28%, still 4.09% below its 200-day."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 75/75 PASS · pre-publication gate 17/17 · base archive r140a adopted · FR-1.0 closed (ADR-PS-001 ratified; I19 blocking, 18/18) · revision #29 applied (10/20/60/10; SR-1210 option B) · checkpoint #30 on/after 21 Dec · record 164/7/6/0 (+2 repeat) · anchor reconfirmations and K1–K3 flags closed · quiet 0/10 · PPI input 6.3 → 6.5 (stale, classification-neutral).",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 74% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 105.5 (−0.18% d/d)"
+    }
   }
 }

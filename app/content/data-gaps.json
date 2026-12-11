@@ -967,6 +967,113 @@
           "severity": "low"
         }
       ]
+    },
+    "2026-12-11": {
+      "edition": 142,
+      "archive": "macro_archive_2026-12-11.json",
+      "instruments": 134,
+      "items": [
+        {
+          "id": "stale-2026-12-09",
+          "t": "5 instruments carried from 9 Dec",
+          "b": "Not re-observed in Edition 142 (11 Dec); the app shows \"as of 9 Dec\" and no daily move: Canada 2Y, Canada 10Y, Canada 2s10s, Canada − US 2Y, Canada − US 10Y.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "stale-2026-12-10",
+          "t": "5 instruments carried from 10 Dec",
+          "b": "Not re-observed in Edition 142 (11 Dec); the app shows \"as of 10 Dec\" and no daily move: HY OAS (10 Dec), IG OAS, CCC OAS, HY − IG, Silver.",
+          "links": [
+            "credit_hy_oas",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "x_hyig",
+            "cmd_silver_spot"
+          ],
+          "severity": "high"
+        },
+        {
+          "id": "holes",
+          "t": "7 instruments with missing sessions (last 21)",
+          "b": "Canada 2Y: 10 Dec · Canada 10Y: 10 Dec · Canada 2s10s: 10 Dec · Canada − US 2Y: 10 Dec · Canada − US 10Y: 10 Dec · S&P 500 % advancing: 12 Nov, 24 Nov · S&P 500 A/D ratio: 12 Nov, 24 Nov. Prices carry the last value across a missing session; breadth and flow series leave it empty.",
+          "links": [
+            "ca2y",
+            "ca10y",
+            "ca_2s10s",
+            "ca_us_2y",
+            "ca_us_10y",
+            "x_pctadv",
+            "x_adratio"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "history",
+          "t": "68 instruments with under 3 months of history",
+          "b": "from 26 Oct (1): SPY · from 2 Nov (2): RSP / SPY relative, RSP − S&P (daily) · from 5 Nov (2): S&P 500 % advancing, S&P 500 A/D ratio · from 9 Nov (51): ECB − Fed, BoE − Fed, SNB − Fed, RBA − Fed, Norges Bank − Fed, Riksbank − Fed and 45 more · from 10 Nov (6): US 3M, US 5Y, 3M–10Y, 5s30s, Commodity ETFs % advancing, Sleeves above 9 Nov level · from 19 Nov (6): PC1 variance share, PC2 variance share, PC1 move (market), z, PC2 move (tech vs defensives), z, PC3 move (energy), z, Market-factor share of the day. 3M statistics, regime behaviour and co-movement are thin or unavailable for these.",
+          "links": [
+            "usy3m",
+            "usy5",
+            "x_us3m10y",
+            "x_us5s30s",
+            "x_pol_ea",
+            "x_pol_gb",
+            "x_pol_ch",
+            "x_pol_au"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "flags",
+          "t": "Archive source flags",
+          "b": "EIA reconciliation leg 28 business days stale (as of 2026-11-03); EIA spot fields are not instrumented for that reason · Hormuz canonical direct series 22 business days old (last obs 2026-11-11); the disruption instrument reads the declared substitute (obs 2026-12-01, 8 business days old) until the canonical series prints · Credit OAS lag 1 business day (source publishes T+2).",
+          "links": [
+            "hormuz_disruption_pct",
+            "credit_hy_oas"
+          ],
+          "severity": "medium"
+        },
+        {
+          "id": "archive-corrections",
+          "t": "1 correction stated by the archive",
+          "b": "ppi: ppi_yoy 6.3 -> 6.5: BLS October PPI (+6.5% y/y, released Nov-13) was never ingested; Ed 142 carries 6.5; editions Nov-13 to Dec-10 keep 6.3 (classification-neutral: rules test > 5). November PPI Dec-15.",
+          "links": [],
+          "severity": "low"
+        },
+        {
+          "id": "revisions",
+          "t": "7 archived values revised in earlier editions",
+          "b": "Changed since macro_archive_2026-12-10.json: HY OAS 10 Dec: 365 → 376 · IG OAS 10 Dec: 95 → 97 · CCC OAS 10 Dec: 1369 → 1381 · DXY 10 Dec: 105.55 → 105.67 · TSX 10 Dec: 34845.65 → 34845.7 · Silver 10 Dec: 44.86 → 42.79 · Gold / silver ratio 10 Dec: 82.4 → 86.4. Charts and statistics use the revised values.",
+          "links": [
+            "credit_hy_oas",
+            "x_hyig",
+            "credit_ig_oas",
+            "credit_ccc_oas",
+            "dxy",
+            "tsx",
+            "x_tsxusd",
+            "x_rel_tsxusd_spx"
+          ],
+          "severity": "low"
+        },
+        {
+          "id": "adjust-cmd_px_pdbc",
+          "t": "cmd_px_pdbc (Broad commodities (PDBC), Energy vs broad, Precious vs broad, Base metals vs broad, Agriculture vs broad, Commodities vs S&P 500): earlier values adjusted × 0.750022",
+          "b": "Archive Edition 137 notes: PDBC annual distribution $4.48708 (ex 3 Dec, declared 2 Dec, paid 4 Dec; EODHD dividends); the proxy series is restated on the distribution-adjusted basis (factor 0.750022, as for the PPLT/PALL consolidations), and 3 Dec 13.38 / 4 Dec 13.31 enter on that basis. Earlier values in the archive file are unadjusted (2 Dec 17.965); the archive's own 20-session change for 3 Dec, −4.24%, is on the adjusted basis. The build multiplies the 17 values before 3 Dec by 0.750022 so the series and everything built on it (Broad commodities (PDBC), Commodities vs S&P 500) stay on one basis; the archive's own values from 3 Dec are used as entered.",
+          "links": [
+            "x_cbroad",
+            "x_crel_spx"
+          ],
+          "severity": "low"
+        }
+      ]
     }
   }
 }

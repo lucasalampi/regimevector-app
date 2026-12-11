@@ -974,7 +974,8 @@
           "fmt": "yield",
           "dp": 1,
           "freq": "monthly",
-          "sub": "Inflation"
+          "sub": "Inflation",
+          "note": "Producer prices, % on the year (field ppi_yoy), carried between monthly releases. The archive carried September's 6.3 from 13 Nov to 10 Dec because October's print (6.5, released 13 Nov) was never ingested; it enters on 11 Dec and is not back-filled (classification-neutral: the rule tests above 5). November PPI due 15 Dec."
         },
         {
           "label": "ISM Prices",
@@ -1049,10 +1050,11 @@
           "sub": "Energy"
         },
         {
-          "label": "Brent Jan",
+          "label": "Brent front month",
           "key": "brent",
           "fmt": "index",
-          "sub": "Energy"
+          "sub": "Energy",
+          "note": "ICE Brent front contract as the archive carries it: the January contract through November and the February contract in December briefs (archive: 'Brent FEB'). The roll is in the series; read the step at the roll as a contract change."
         },
         {
           "label": "Henry Hub gas",

@@ -2,6 +2,97 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "y1",
+      "type": "Geo",
+      "t": "Scenario weights revised: escalation 72% → 60%",
+      "b": "Revision #29 (ratified 10 Dec) moves Class escalation from 72% to 60% and Attritional equilibrium from 8% to 20% on the horizon review: 26 sessions without a new act class. Signed text in force and Quiet halt stay at 10%. The next checkpoint is the first edition on or after 21 Dec.",
+      "theme": "energy",
+      "date": "2026-12-11",
+      "links": [
+        "x_scn_escalation",
+        "x_scn_stalemate"
+      ]
+    },
+    {
+      "id": "y2",
+      "type": "Event",
+      "t": "Oil −6%; supply's edge is now $75",
+      "b": "January WTI 77.20 (−4.71), February Brent 84.77 (−5.41), the lowest since August, as war-risk premium came out after the House war-powers vote (213-208, non-binding). Reference 77.44: Supply stays EASING, but its nearest edge is now the $75 normalising line, $2.44 away (boundary 0.163). The IEA puts November Hormuz flows at 11.8 mb/d (different scope; information only).",
+      "theme": "energy",
+      "date": "2026-12-11",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "y3",
+      "type": "Event",
+      "t": "Label holds; Risk back to transitional",
+      "b": "Stagflationary Pressure / Supply Easing holds for a second session. Risk Sentiment moves from Risk-off back to transitional (boundary 0.250) with VIX 23.25, 1.75 below 25. Growth (0.000) is still the nearest edge; robustness LOW (0.26).",
+      "theme": "equity",
+      "date": "2026-12-11",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "y4",
+      "type": "Event",
+      "t": "Chips lead a narrow bounce",
+      "b": "S&P +0.28% to 7,066.17, 4.09% below its 200-day; Nasdaq +1.09%, Dow −0.31%, TSX −0.38%. Chips +3.3%, technology +1.2%; energy −4.8%, utilities −2.5%. Breadth 234 up / 265 down (500 largest); equal-weight 44bp behind the index. Market Structure stays Technical breakdown (0.348).",
+      "theme": "equity",
+      "date": "2026-12-11",
+      "links": [
+        "x_spx200",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "y5",
+      "type": "Policy",
+      "t": "Yields 4–5bp lower; January hike ~74%",
+      "b": "2Y 4.74 (−4bp), 10Y 4.88 (−5bp), 30Y 5.26 (−4bp); 2s10s 14bp. The 27 Jan meeting is priced about 73.5% for a hike, 0% cut; Policy stays Hawkish tilt (1.000). Goolsbee said inflation progress has stalled. The PPI input moves to October's 6.5% (a stale September 6.3 had been carried).",
+      "theme": "policy",
+      "date": "2026-12-11",
+      "links": [
+        "fed_hike_prob_dec",
+        "usy10"
+      ]
+    },
+    {
+      "id": "y6",
+      "type": "Event",
+      "t": "High-yield spreads 11bp wider",
+      "b": "HY OAS 3.76% as of 10 Dec (+46bp over 20 sessions); IG 0.97%. Credit NORMAL/WIDENING, confirmation DIVERGENT, credit leads; funding CALM (SOFR 4.15 at IORB).",
+      "theme": "credit",
+      "date": "2026-12-11",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "y7",
+      "type": "Event",
+      "t": "Dollar index 105.48",
+      "b": "−0.18% on the day; Dollar Regime stays USD strong (boundary 0.247). EURUSD 1.0783, USD/CAD 1.4379. Thursday's close reconciled to 105.67 from 105.55. Gold +0.6% to 3,721.",
+      "theme": "fx",
+      "date": "2026-12-11",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "y8",
+      "type": "Geo",
+      "t": "Record 164/7/6/0; open items closed",
+      "b": "Two repeat entries: Houthi drones toward the Riyadh region, southern and western Saudi Arabia intercepted. The House war-powers vote, a coalition denial and Houthi claims score zero. ADJ-1210 closed the anchor reconfirmations and the Kuwait, scale and Qatar flags; base archive r140a adopted after a field-level diff. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-11"
+    },
+    {
       "id": "w1",
       "type": "Event",
       "t": "Label change: Stagflationary Pressure / Supply Easing",
