@@ -14,7 +14,7 @@ This is not legal advice. It is a source trace from the archive's own provenance
 |---|---|---|---|
 | Fed +25bp to 4.00–4.25%, 12–0 | FOMC decision (Reuters, US News, Stock Analysis) | Federal Reserve: public announcement, a fact | Low |
 | Core CPI 2.9%, from 2.6%; no October release | BLS release (via CNBC, Morningstar) | BLS: US federal work, public domain | Low |
-| 2Y 4.78 (0), 10Y 4.93 (+1bp), 10Y back below 5% | US Treasury daily par yield curve | US Treasury: public domain | Low |
+| 2Y 4.78 (0), 10Y 4.93 (+1bp) on 10 Dec; 2Y 4.74, 10Y 4.88 on 11 Dec; 10Y back below 5% | US Treasury daily par yield curve | US Treasury: public domain | Low |
 | Classification, label change, tags, scenario weights | RegimeVector engine | Yours | None |
 | Weekly tests, thresholds (4.70, 4.65), outcomes | RegimeVector positioning book | Yours (thresholds applied to public-domain Treasury yields) | None |
 | S&P 500 −2.91% / −2.9% | EODHD API (GSPC close) | S&P Dow Jones Indices, via your EODHD plan | Medium: vendor terms and index data |
@@ -49,16 +49,16 @@ What happened:
 
 • Thursday: November core CPI came in at 2.9%, up from 2.6% in the last available print (there was no October release). The framework's reading moved from Disinflation / Hawkish Pivot, where it had held for 22 sessions, to Stagflationary Pressure / Supply Easing. Inflation, risk and market structure all changed on the same day.
 
-• The market read it as a growth scare, not a rates shock. US equities fell almost 3% in a broad sell-off and volatility jumped. Meanwhile the 2-year Treasury yield was unchanged and the 10-year rose 1bp.
+• The market read it as a growth scare, not a rates shock. US equities fell almost 3% in a broad sell-off and volatility jumped. Meanwhile the 2-year Treasury yield was unchanged on the day, at 4.78%, and the 10-year rose 1bp to 4.93%.
 
-• Friday: oil fell about 6% after a non-binding House war-powers vote, to its lowest since August. That puts it close to the level where the framework would read the supply shock as normalising, with no executed de-escalation behind the move.
+• Friday: oil fell about 6% after a non-binding House war-powers vote, to its lowest since August. That puts it close to the level where the framework would read the supply shock as normalising, with no executed de-escalation behind the move. Treasury yields eased with it: the week closed with the 2-year at 4.74% and the 10-year at 4.88%.
 
 Every week the framework writes down a few dated checks on its own readings, with pass/fail rules set in advance. Last week had three: a December hike, the 2-year holding above 4.70%, and the supply reading staying "easing". All three passed. The regime changed underneath them anyway, on a monthly print no weekly check could reach. A clean sweep tells you about the checks, not about the regime. Both stay on the record.
 
 This week's checks resolve on 18 December:
 1. The supply reading has crossed to normalising by the 18th.
 2. The equity-structure reading still shows a breakdown on the 18th.
-3. The 2-year Treasury yield stays above 4.65% on every session until then.
+3. The 2-year Treasury yield stays above 4.65% on every session until then (it closed Friday at 4.74%).
 
 Any of them can fail. I'll post how they resolved either way.
 
