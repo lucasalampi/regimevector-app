@@ -215,8 +215,9 @@ function positioningSection() {
       if (p != null) ses.push({ d: DATES[i], p });
       if (DATES[i] >= POS.resolves) closed = true;
     }
-    const f = ses.find(x => !x.p);
-    const status = f ? `Falsified ${short(f.d)}` : closed ? 'Confirmed' : ses.length ? `Holding · ${ses.length}` : 'Window opens';
+    const f = ses.find(x => !x.p), end = closed ? ses[ses.length - 1] : null;
+    const status = t.endpoint ? (end ? (end.p ? 'Confirmed' : `Falsified ${short(end.d)}`) : `Endpoint ${short(POS.resolves)}`)
+      : f ? `Falsified ${short(f.d)}` : closed ? 'Confirmed' : ses.length ? `Holding · ${ses.length}` : 'Window opens';
     const v = D.series[t.key]?.[N - 1], r = byKey(t.key);
     const cushion = v == null ? '—' : t.kind === 'level' ? `${Math.round((v - t.above) * 100)}bp ${v > t.above ? 'above' : 'below'} ${t.above.toFixed(2)}`
       : t.line != null ? `${Math.abs(v - t.line).toFixed(2)}pp ${v > t.line ? 'above' : 'below'} the ${MINUS}${Math.abs(t.line)}% line`

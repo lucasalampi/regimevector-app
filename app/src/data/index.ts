@@ -92,6 +92,8 @@ export interface PosTest {
   id: string; name: string; kind: 'level' | 'tag' | 'event'; key: string; rule: string; hypothesis: string; counter: string;
   /** event tests: the dated decision, the outcomes that confirm / falsify, and the outcome once the operator records it
    *  (with its public source). The archive does not decide these; nothing is inferred from prices. */
+  /** tag / level tests: judged on the closing edition only (the first dated on or after `resolves`), not on every edition. */
+  endpoint?: boolean;
   event?: string; decides?: string; confirms?: string[]; falsifies?: string[]; outcome?: string | null; outcomeSource?: string;
   /** level tests: pass while the series stays above this line */
   above?: number;

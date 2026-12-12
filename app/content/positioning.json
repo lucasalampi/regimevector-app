@@ -2,151 +2,146 @@
   "$comment": "Weekly positioning book (PB-1.0, Saturday edition). Authored content from the executive brief and the internal research sidecar; live cushions and window status are computed in the app from the archive. Shadow book: no notional, no execution path; sizing weights withheld.",
   "book": "PB-1.0",
   "status": "Proposed · shadow book · weights withheld",
-  "weekEnding": "4 Dec 2026",
-  "weekIso": "2026-12-04",
-  "days": "Day 223–227",
-  "briefDoc": "x11",
-  "sidecarDoc": "x12",
-  "headline": "Payrolls pushed growth to its edge; the label held.",
-  "view": "November payrolls fell and the growth leg dropped to bifurcated at a margin of exactly zero, but the composite rests on policy and prices, and both held: a December hike stays fully priced and inflation still reads cost-push. The book tests what the week can decide: the 9 December decision itself, whether the front end keeps a second move priced after it, and the supply cushion. Growth cannot be tested before the next payroll print, and a sweep on daily tests is a week the regime held, not proof the tests were hard.",
+  "weekEnding": "11 Dec 2026",
+  "weekIso": "2026-12-11",
+  "days": "Day 228–232",
+  "briefDoc": "x13",
+  "sidecarDoc": "x14",
+  "headline": "Core inflation moved the label; the index broke again.",
+  "view": "The label turned on a monthly core print no weekly test could reach, so three confirmations sat beside a change of regime: a sweep reads the tests, not the regime. Beneath it, daily inputs moved: the index fell four percent under its long average on a fifteen-to-one decline day, and oil lost six percent to sit $2.44 above the normalising line. The book tests the breakdown, the supply crossing and the front end's January pricing; inflation and growth are untestable this window.",
   "prior": {
-    "weekEnding": "27 Nov 2026",
+    "weekEnding": "4 Dec 2026",
     "summary": "3 confirmed · 0 falsified · 0 unresolved",
-    "note": "Decided by the rules as pre-written; descriptive, not ledger evidence (the prior draft was never hashed). The first clean sweep under the window rule.",
+    "note": "Decided by the rules as pre-written; descriptive, not ledger evidence (the prior draft was never hashed). A second straight sweep, while the label changed underneath on 10 Dec.",
     "legs": [
       {
-        "name": "Front end above 4.60",
+        "name": "Decision: a December hike",
         "outcome": "Confirmed",
-        "b": "Two-year above 4.60 on all five window editions; low 4.74 on Monday, 4.79 at the close after the payroll miss."
+        "b": "The committee raised its rate a quarter point on 9 Dec, 12-0 (HIKE_25)."
       },
       {
-        "name": "Structure: no re-break",
+        "name": "Front end above 4.70",
         "outcome": "Confirmed",
-        "b": "Market Structure never read Technical breakdown; the index closed above its 200-day on three sessions and below on two, and Friday's fall on an AI revenue report came with breadth even."
+        "b": "Two-year above 4.70 on all five window editions; low 4.74 on Friday."
       },
       {
-        "name": "Supply easing through the producer meeting",
+        "name": "Supply easing through 11 Dec",
         "outcome": "Confirmed",
-        "b": "Supply Shock read Easing on every edition, though the reference came within $2.26 of $90 on Wednesday before falling back."
+        "b": "Supply Shock read Easing on every edition, though Friday's 6% fall in oil carried the reference to within $2.44 of its other edge, $75."
       }
     ]
   },
-  "resolves": "2026-12-11",
+  "resolves": "2026-12-18",
   "tests": [
     {
-      "id": "decision",
-      "name": "Decision",
-      "kind": "event",
-      "key": "fed_hike_prob_dec",
-      "event": "FOMC decision, 9 Dec 2026",
-      "decides": "2026-12-09",
-      "confirms": [
-        "HIKE_25",
-        "HIKE_50"
+      "id": "supply",
+      "name": "Supply",
+      "kind": "tag",
+      "endpoint": true,
+      "dim": "Supply Shock",
+      "passTags": [
+        "NORMALISING"
       ],
-      "falsifies": [
-        "HOLD",
-        "CUT"
+      "key": "wti",
+      "edge": 75,
+      "rule": "Supply Shock reads Normalising on the first edition dated on or after 18 Dec; any other tag falsifies.",
+      "hypothesis": "The supply leg crosses its lower edge: with the reference $2.44 above $75 after war-risk premium came out on Friday, February Brent at its lowest since August and Gulf exports recovering, Supply Shock reads normalising on the first edition of the window.",
+      "counter": "The six percent fall came on a single congressional vote, not on the strait, and the reference was eight dollars from the other edge only a week ago; the Houthi campaign struck Saudi infrastructure on four sessions this week and a Qatari tanker near the strait, and one confirmed act at sea puts back the premium a vote took out."
+    },
+    {
+      "id": "structure",
+      "name": "Structure",
+      "kind": "tag",
+      "endpoint": true,
+      "dim": "Market Structure",
+      "passTags": [
+        "TECHNICAL_BREAKDOWN"
       ],
-      "outcome": "HIKE_25",
-      "outcomeSource": "FOMC decision 9 Dec 2026: +25bp to 4.00–4.25% (12-0), as recorded in macro archive Edition 140 (policy_decisions_dec9; fed_funds 4.00 → 4.25); public sources cited by the brief: Reuters, US News, Stock Analysis.",
-      "rule": "Decided by the committee's announced decision on 9 Dec, recorded with its public source. Any increase in the policy rate confirms; a hold or a cut falsifies.",
-      "hypothesis": "The committee raises its policy rate on 9 December despite a payroll decline: with a hike fully priced, core inflation at a two-year high, claims at a fifty-seven-year low and the policy leg at full margin, the decision confirms the hawkish half of the label.",
-      "counter": "Payrolls fell for the third time this year and the growth leg sits exactly on its edge; wages slowed to 3%, the AI equity scare tightened conditions on Friday, and a committee that hiked in September with two dissents for more could as easily pause with dissents for a hike."
+      "key": "x_spx200",
+      "line": -2,
+      "rule": "Market Structure reads Technical breakdown on the first edition dated on or after 18 Dec; any other tag falsifies.",
+      "hypothesis": "This breakdown is broader than November's: with the index four percent under its long average after a fifteen-to-one decline day and small caps falling with the leaders, Market Structure still reads technical breakdown on the first edition dated on or after 18 December.",
+      "counter": "November's breakdown reversed in a single session on one company's news and this book's test of it failed; chips rose 3% on Friday, volatility fell 11%, and the tag returns to neutral on a recovery of a little over 2%, which a quiet strait and a calm holiday tape can deliver in a week."
     },
     {
       "id": "front",
       "name": "Front end",
       "kind": "level",
       "key": "usy2",
-      "above": 4.7,
-      "rule": "Two-year yield above 4.70 on every edition after 4 Dec through the first edition dated on or after 11 Dec; any edition at or below 4.70 falsifies.",
-      "hypothesis": "The front end keeps a second move in play after the decision: the two-year, which gave back seven basis points on the payroll miss, stays above 4.70 on every session of the window, through the meeting and its statement.",
-      "counter": "Nine basis points is barely more than Friday's fall alone; a hike delivered with dovish guidance, or a statement that names the payroll decline, prices out January in a session, and the growth leg one weak labour print from slowing gives the committee the reason to say so."
-    },
-    {
-      "id": "supply",
-      "name": "Supply",
-      "kind": "tag",
-      "dim": "Supply Shock",
-      "passTags": [
-        "EASING"
-      ],
-      "key": "wti",
-      "edge": 90,
-      "rule": "Supply Shock reads Easing on every edition after 4 Dec through the first edition dated on or after 11 Dec; any other tag falsifies.",
-      "hypothesis": "The supply leg holds Easing for a fifth week: with the reference six dollars under $90 after Wednesday's approach, four straight crude builds and record output, the leg reads easing on every session of the window.",
-      "counter": "The reference closed $2.26 from the edge on Wednesday on two tanker strikes and a missile toward Riyadh, February Brent closed above $95 once this week, and a single struck tanker moved it four dollars in a session on Monday; the cushion is two such sessions wide."
+      "above": 4.65,
+      "rule": "Two-year yield above 4.65 on every edition after 11 Dec through the first edition dated on or after 18 Dec; any edition at or below 4.65 falsifies.",
+      "hypothesis": "The front end keeps a January move priced under the new label: after a hike, a median showing two more and core inflation above its line, the two-year stays above 4.65 on every session of the window.",
+      "counter": "Nine basis points of cushion after the two-year fell four on Friday; January pricing has already slipped from 80 to under three-quarters in two sessions, high-yield spreads widened 19bp in two days, and an equity breakdown that deepens pulls the front end down with it, as the November rout did."
     }
   ],
-  "reserve": "Held at the floor; deployed after the first resolution, along the surviving branch. Two exits rest on daily inputs, one on a dated decision (W-1).",
+  "reserve": "Held at the floor; deployed after the first resolution, along the surviving branch. All three exits rest on daily inputs (W-1); Supply and Structure are read at the endpoint, the front end on every edition.",
   "notHeld": [
     {
-      "t": "Growth · CPI",
-      "b": "Growth fell to bifurcated at a margin of exactly zero, but its next payroll prints after the window; no price index is dated inside it (W-1)."
+      "t": "Inflation · label",
+      "b": "The composite changed on a monthly core print; the next is not dated inside the window, so the new label is untestable under W-1."
     },
     {
-      "t": "Structure",
-      "b": "Last week's no-breakdown test confirmed; the index sits under its long average again with breadth even. A repeat would add nothing."
+      "t": "Growth",
+      "b": "At a margin of exactly zero for six sessions on monthly payrolls; no labour print falls inside the window."
     },
     {
-      "t": "Risk · dollar",
-      "b": "Volatility came within 38 cents of the calm line, then rose above 21; it is the trigger, not a leg. The dollar margin widened all week."
+      "t": "Weights · risk",
+      "b": "Weights revised on the operator's horizon review, with a checkpoint after 21 Dec. Risk sentiment is the trigger, not a leg."
     },
     {
-      "t": "December pricing",
-      "b": "Saturated at 100%; the decision itself is tested as an event."
+      "t": "January pricing",
+      "b": "Re-based to the January meeting under the rolling policy rule and moved six points in two sessions; the front end is tested on the two-year."
     },
     {
       "t": "Strait",
-      "b": "Re-declared at 47.5% on a substitute series while the canonical direct series stays unpublished; not expressed."
+      "b": "A declared substitute series, eight business days old, with the canonical direct series unpublished since November; not expressed."
     },
     {
-      "t": "Havens · beta",
-      "b": "Gold rose on four of five sessions while the dollar set archive highs: noted, not tested. Beta stays unexpressed; the book is de-grossed (since 30 Oct)."
+      "t": "Dollar · havens",
+      "b": "The dollar margin widened to a quarter; gold rose and fell with no direction to test. Equity beta stays unexpressed; the book is de-grossed (since 30 Oct)."
     }
   ],
   "watch": [
-    "FOMC decision on Wednesday 9 Dec: any hike confirms the decision leg; a hold or a cut falsifies it.",
-    "Two-year against 4.70 on every session, through the meeting and its statement (front-end leg).",
-    "Oil reference against $90: any edition off Easing falsifies the supply leg.",
-    "Risk Sentiment: the de-gross stays in force while it does not read risk-on (since 30 Oct)."
+    "Oil reference against $75 at the 18 Dec edition: Supply Shock must read Normalising there (supply leg).",
+    "S&P against the −2% line to its 200-day: Market Structure must still read breakdown on 18 Dec (structure leg).",
+    "Two-year against 4.65 on every session (front-end leg).",
+    "Scenario-weight checkpoint #30 on the first edition on or after 21 Dec."
   ],
   "internal": {
-    "stateRange": "30 Nov → 4 Dec",
+    "stateRange": "7 → 11 Dec",
     "stateRows": [
       {
-        "dim": "Growth Signal",
-        "from": "Resilient · 0.333",
-        "to": "Bifurcated · 0.000",
-        "read": "Payrolls fell; one weak labour print from slowing. Path 0.333 → 0.667 → 0.667 → 0.667 → 0.000."
-      },
-      {
-        "dim": "Risk Sentiment",
-        "from": "Transitional · 0.434",
-        "to": "Transitional · 0.476",
-        "read": "Touched 0.054 on 2 Dec, 38 cents from the calm line; volatility back above 21. De-gross still in force."
-      },
-      {
-        "dim": "Supply Shock",
-        "from": "Easing · 0.461",
-        "to": "Easing · 0.415",
-        "read": "Fell to 0.151 on 2 Dec, $2.26 from 90, then widened."
+        "dim": "Inflation Regime",
+        "from": "Cost-push · 0.400",
+        "to": "Stagflationary pressure · 0.200",
+        "read": "Core CPI moved the label on 10 Dec."
       },
       {
         "dim": "Market Structure",
-        "from": "Neutral · 0.477",
-        "to": "Neutral · 0.277",
-        "read": "Above its long average on three sessions, below on two."
+        "from": "Neutral · 0.035",
+        "to": "Breakdown · 0.348",
+        "read": "Broke on 10 Dec on a fifteen-to-one decline day. Path 0.035 → 0.138 → 0.145 → 0.387 → 0.348."
+      },
+      {
+        "dim": "Supply Shock",
+        "from": "Easing · 0.469",
+        "to": "Easing · 0.163",
+        "read": "Oil down 6% on Friday; nearest the $75 edge."
+      },
+      {
+        "dim": "Risk Sentiment",
+        "from": "Transitional · 0.249",
+        "to": "Transitional · 0.250",
+        "read": "Risk-off on 10 Dec (0.123), back to transitional Friday; de-gross in force."
       },
       {
         "dim": "Dollar Regime",
-        "from": "USD strong · 0.065",
-        "to": "USD strong · 0.157",
-        "read": "Margin widened above a tenth after last week's crossings: 0.065 → 0.120 → 0.140 → 0.173 → 0.157."
+        "from": "USD strong · 0.107",
+        "to": "USD strong · 0.247",
+        "read": "Margin widened to a quarter on Thursday's jump."
       }
     ],
-    "commodity": "Energy is falling again after Wednesday's approach to the edge while prices still lead commodities, which keeps the supply leg's cushion and the policy leg's inflation anchor in place; the copper-to-gold lean has moved back to neutral, so the complex no longer reads defensive against the growth slip.",
-    "sizing": "Decision leg tier B (pricing confirmed); front-end and supply legs tier A (rule confirmed); stance Aligned, form Convexity for all three; weights derived by R-SZ and withheld (parameter file not authored). No contrarian row. Draft unhashed; no ledger calls open."
+    "commodity": "Energy has dropped a band to moderate and falling while the inflation read has turned mixed and the copper-to-gold lean stays defensive, which supports the supply leg's approach to normalising and leaves the new stagflationary label resting on core prices rather than on commodities.",
+    "sizing": "Supply leg tier D (at the line); structure and front-end legs tier A (rule confirmed); stance Aligned, form Convexity for all three; weights derived by R-SZ and withheld (parameter file not authored). No contrarian row. Draft unhashed; no ledger calls open."
   }
 }

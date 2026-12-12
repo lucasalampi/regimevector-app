@@ -10,7 +10,7 @@
     "d28",
     "e5",
     "x10",
-    "x11",
+    "x13",
     "x9",
     "xa3",
     "x1"
@@ -405,6 +405,15 @@
       "file": "fx-e1.pdf"
     },
     {
+      "id": "x13",
+      "kind": "Executive",
+      "title": "Positioning Intelligence Executive Brief",
+      "code": "PB-XB-1.0",
+      "date": "11 Dec 2026",
+      "pages": "One page",
+      "file": "positioning-2026-12-11.pdf"
+    },
+    {
       "id": "x11",
       "kind": "Executive",
       "title": "Positioning Intelligence Executive Brief",
@@ -457,6 +466,16 @@
       "date": "3 Nov 2026",
       "pages": "One page",
       "file": "in-e1.pdf"
+    },
+    {
+      "id": "x14",
+      "kind": "Executive",
+      "title": "Weekly Positioning Research Sidecar",
+      "code": "PB-1.0",
+      "date": "11 Dec 2026",
+      "pages": "Internal draft",
+      "internal": true,
+      "file": "positioning-sidecar-2026-12-11.pdf"
     },
     {
       "id": "x12",

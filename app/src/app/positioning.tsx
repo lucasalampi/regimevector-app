@@ -17,6 +17,7 @@ const STATUS: Record<TestStatus, { bg: string; fg: string; label: (n: number) =>
   Falsified: { bg: C.down, fg: '#fff', label: () => 'Falsified' },
   Scheduled: { bg: C.a100, fg: C.a700, label: () => 'Scheduled event' },
   Pending: { bg: C.noticeBg, fg: C.noticeInk, label: () => 'Awaiting recorded outcome' },
+  Endpoint: { bg: C.a100, fg: C.a700, label: () => `Read at endpoint · ${shortDate(P.resolves)}` },
 };
 const OUTCOME: Record<string, string> = { Confirmed: C.up, Falsified: C.down, Unresolved: C.n500 };
 
@@ -102,7 +103,7 @@ export default function Positioning() {
           <Kicker>In the book · {P.tests.length} dated tests</Kicker>
           <Text style={[font(600, 11), { color: C.text }]}>Resolves {shortDate(P.resolves)}{left > 0 ? ` · ${left} to run` : ''}</Text>
         </View>
-        <Small>Each level or tag test passes only if it holds on every edition in its window: from the first edition after {shortDate(P.weekIso)} to the first on or after {shortDate(P.resolves)}. Cushions update with every archive edition; tap a test to open its instrument.{P.tests.some(t => t.kind === 'event') ? ' An event test is decided by the recorded outcome of the named decision, with its public source; nothing is inferred from prices.' : ''}</Small>
+        <Small>{P.tests.some(t => t.endpoint) ? 'Unless marked endpoint, each' : 'Each'} level or tag test passes only if it holds on every edition in its window: from the first edition after {shortDate(P.weekIso)} to the first on or after {shortDate(P.resolves)}. Cushions update with every archive edition; tap a test to open its instrument.{P.tests.some(t => t.endpoint) ? ` An endpoint test is read once, on the first edition on or after ${shortDate(P.resolves)}; the sessions before it do not count.` : ''}{P.tests.some(t => t.kind === 'event') ? ' An event test is decided by the recorded outcome of the named decision, with its public source; nothing is inferred from prices.' : ''}</Small>
         <View style={terminal ? { flexDirection: 'row', gap: 14, alignItems: 'stretch' } : { gap: 10 }}>
           {P.tests.map(t => <View key={t.id} style={terminal ? { flex: 1, minWidth: 0 } : null}><TestCard t={t} /></View>)}
         </View>

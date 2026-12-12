@@ -4,7 +4,7 @@
 import { DATES, ED, POSITIONING, rowByKey, SERIES, TAG_HISTORY, type PosTest } from '@/data';
 import { fmtValue, shortDate } from '@/lib/analytics';
 
-export type TestStatus = 'Waiting' | 'Holding' | 'Confirmed' | 'Falsified' | 'Scheduled' | 'Pending';
+export type TestStatus = 'Waiting' | 'Holding' | 'Confirmed' | 'Falsified' | 'Scheduled' | 'Pending' | 'Endpoint';
 export interface TestState {
   status: TestStatus;
   /** Window editions so far, each with its pass / fail. */
@@ -50,8 +50,16 @@ export function testState(t: PosTest): TestState {
     if (p != null) sessions.push({ date: DATES[i], pass: p });
     if (DATES[i] >= POSITIONING.resolves) closed = true;
   }
-  const fail = sessions.find(s => !s.pass);
-  const status: TestStatus = fail ? 'Falsified' : closed ? 'Confirmed' : sessions.length ? 'Holding' : 'Waiting';
+  let fail = sessions.find(s => !s.pass);
+  let status: TestStatus = fail ? 'Falsified' : closed ? 'Confirmed' : sessions.length ? 'Holding' : 'Waiting';
+  if (t.endpoint) {
+    // Endpoint tests read only the closing edition; earlier sessions are context, not passes or fails.
+    const end = closed ? sessions[sessions.length - 1] : undefined;
+    fail = end && !end.pass ? end : undefined;
+    status = end ? (end.pass ? 'Confirmed' : 'Falsified') : 'Endpoint';
+    sessions.length = 0;
+    if (end) sessions.push(end);
+  }
 
   const N = DATES.length - 1, v = SERIES[t.key]?.[N] ?? null, row = rowByKey(t.key);
   const tag = t.dim ? pretty(TAG_HISTORY[t.dim]?.[N] ?? null) : null;
