@@ -2,7 +2,7 @@
 
 Every figure below is a closing value from the RegimeVector macro archive (Edition 142, `macro_archive_2026-12-11.json`, sha256 f0fca784…64ee) or from the client-facing positioning brief for the week ending 11 Dec. Nothing internal is used: no boundary distances, incident records, operator flags or internal views.
 
-Use version **1b** with `card-v2.png`. The original version 1 and `card.png` are kept for reference only; see the licensing audit in §0.
+Use version **1c** (build phase, commentary only) with `card-v2.png`, and repost with **2c**. Versions 1 and 1b and `card.png` are kept for reference only; see the licensing audit in §0.
 
 ---
 
@@ -35,7 +35,52 @@ This is not legal advice. It is a source trace from the archive's own provenance
 
 ---
 
-## 1b · Personal post (licence-light version; use this one)
+## 1c · Personal post, build-phase version (use this one)
+
+Calibrated to the company page: systematic macro research in development, commentary only. There is no commercial invitation, no access, pricing or terminal reference, and no "desk" language. Data stays on the licence-light basis from §0.
+
+Three tests passed this week. The regime changed anyway.
+
+I'm building RegimeVector, a systematic framework that classifies the US macro regime each day across seven dimensions: risk, supply, inflation, policy, growth, the dollar and market structure. It runs on fixed end-of-day rules and keeps every reading on one continuous record. I'll share commentary from it here while it's built out, and this week was a good first example.
+
+What happened:
+
+• Wednesday: the Fed raised rates 25bp to 4.00–4.25%, 12–0. Long Treasury yields fell, and the 10-year closed back below 5%.
+
+• Thursday: November core CPI came in at 2.9%, up from 2.6% in the last available print (there was no October release). The framework's reading moved from Disinflation / Hawkish Pivot, where it had held for 22 sessions, to Stagflationary Pressure / Supply Easing. Inflation, risk and market structure all changed on the same day.
+
+• The market read it as a growth scare, not a rates shock. US equities fell almost 3% in a broad sell-off and volatility jumped. Meanwhile the 2-year Treasury yield was unchanged and the 10-year rose 1bp.
+
+• Friday: oil fell about 6% after a non-binding House war-powers vote, to its lowest since August. That puts it close to the level where the framework would read the supply shock as normalising, with no executed de-escalation behind the move.
+
+Every week the framework writes down a few dated checks on its own readings, with pass/fail rules set in advance. Last week had three: a December hike, the 2-year holding above 4.70%, and the supply reading staying "easing". All three passed. The regime changed underneath them anyway, on a monthly print no weekly check could reach. A clean sweep tells you about the checks, not about the regime. Both stay on the record.
+
+This week's checks resolve on 18 December:
+1. The supply reading has crossed to normalising by the 18th.
+2. The equity-structure reading still shows a breakdown on the 18th.
+3. The 2-year Treasury yield stays above 4.65% on every session until then.
+
+Any of them can fail. I'll post how they resolved either way.
+
+Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Independent research commentary from a framework in development. Not investment advice, and not a recommendation to buy or sell anything.
+
+#Macro #FixedIncome #Inflation #Research
+
+Attach `card-v2.png`.
+
+---
+
+## 2c · RegimeVector company page: repost with commentary (build-phase version)
+
+Commentary from [Your name], who is building RegimeVector.
+
+This week the framework's reading moved to Stagflationary Pressure / Supply Easing after November core CPI, under three weekly checks that had all passed. Every check, passed or failed, stays on the record.
+
+Systematic macro research in development. Commentary only; not investment advice.
+
+---
+
+## 1b · Personal post (licence-light version; superseded by 1c)
 
 Three tests passed this week. The regime changed anyway.
 
@@ -66,7 +111,7 @@ Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Des
 
 #Macro #CrossAsset #FixedIncome #Markets #Research
 
-Attach `card-v2.png` (sources-only version) with this text.
+(Superseded: 1b still ends with a commercial invitation.)
 
 ---
 
@@ -103,7 +148,7 @@ Descriptive research, not investment advice. The weekly tests are research tests
 
 ---
 
-## 2 · RegimeVector company page: repost with commentary
+## 2 · RegimeVector company page: repost with commentary (superseded by 2c)
 
 Use LinkedIn's "Repost with your thoughts" on the personal post:
 
@@ -118,6 +163,7 @@ Independent macro research in private development · not investment advice.
 ## 3 · Posting notes
 
 - **Timing.** Post the personal note first. Repost from the company page an hour or two later, so the original gathers its own engagement first.
-- **First comment (optional, personal post).** "Follow-up on the 18th: I'll post how the three tests resolved, pass or fail."
+- **First comment.** Not needed: 1c already promises the follow-up. On or after 18 Dec, post the resolution from that edition, pass or fail, in the same licence-light form.
+- **Keep it non-commercial.** No links to the homepage or terminal, no pricing or access language, no "desk" or client framing. If the homepage draft (with its pricing section) is ever made public, the build-phase framing no longer holds.
 - **Before publishing.** The homepage footer says public distribution is subject to launch and compliance review. This is the first public use of edition figures and of the positioning tests, so clear the text against that first.
 - **Placeholder.** Replace [Your name] in the company commentary.
