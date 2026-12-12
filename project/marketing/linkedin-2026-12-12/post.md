@@ -2,11 +2,75 @@
 
 Every figure below is a closing value from the RegimeVector macro archive (Edition 142, `macro_archive_2026-12-11.json`, sha256 f0fca784…64ee) or from the client-facing positioning brief for the week ending 11 Dec. Nothing internal is used: no boundary distances, incident records, operator flags or internal views.
 
-Attach `card.png` (1080 × 1350) to the personal post.
+Use version **1b** with `card-v2.png`. The original version 1 and `card.png` are kept for reference only; see the licensing audit in §0.
 
 ---
 
-## 1 · Personal post
+## 0 · Licensing audit (12 Dec). Use version 1b below, not version 1
+
+This is not legal advice. It is a source trace from the archive's own provenance fields (`source_attestation`, `corrections`, `*_source`).
+
+| Figure in the post or card | Where the archive got it | Data owner | Exposure |
+|---|---|---|---|
+| Fed +25bp to 4.00–4.25%, 12–0 | FOMC decision (Reuters, US News, Stock Analysis) | Federal Reserve: public announcement, a fact | Low |
+| Core CPI 2.9%, from 2.6%; no October release | BLS release (via CNBC, Morningstar) | BLS: US federal work, public domain | Low |
+| 2Y 4.78 (0), 10Y 4.93 (+1bp), 10Y back below 5% | US Treasury daily par yield curve | US Treasury: public domain | Low |
+| Classification, label change, tags, scenario weights | RegimeVector engine | Yours | None |
+| Weekly tests, thresholds (4.70, 4.65), outcomes | RegimeVector positioning book | Yours (thresholds applied to public-domain Treasury yields) | None |
+| S&P 500 −2.91% / −2.9% | EODHD API (GSPC close) | S&P Dow Jones Indices, via your EODHD plan | Medium: vendor terms and index data |
+| S&P 4.32% below its 200-day | Derived: SPY 200-session average from EODHD / Twelve Data | Same, plus ETF data via vendor | Medium |
+| VIX 26.23 (from 20.73) | EODHD API | Cboe, via your EODHD plan | Medium |
+| Breadth 29 up / 454 down | investingLive first capture (CNBC confirms the 29) | A third party's compiled count | Medium: a specific publication's figure, unattributed |
+| Brent Feb 84.77, lowest since August | Settle via CNBC market data / StockTitan; "since August" from your archive history | ICE | Medium |
+| WTI Jan 77.20 settle; oil reference $2.44 above $75 | CME settle via news; reference derived from CME settles and the CME quotes page | CME (the reference is your calculation on CME inputs) | Medium |
+| Card footer "Closing data, RegimeVector macro archive" | — | — | **Highest**: presents vendor data as redistribution of your own dataset |
+
+**Reading.**
+- Facts are not copyrightable. The exposure is contractual: the API plans you pulled through, and the index and exchange owners' market-data policies.
+- A brand launch that ends in a commercial invitation is commercial use.
+- Version 1 cites exact closes pulled from licensed feeds and says they come from your archive. That is the framing to avoid.
+- Version 1b keeps exact figures only where the source is public domain (Fed, BLS, Treasury). It states market moves approximately, as widely reported, and removes the derived oil figure and the breadth count.
+
+**Not covered by this post, and the bigger item.** The homepage stats strip and the terminal itself display licensed-vendor data: EODHD and Twelve Data closes, ICE BofA OAS via FRED, CME settles. Before any external user, trial or paid access, those need redistribution licences or replacement sources.
+
+---
+
+## 1b · Personal post (licence-light version; use this one)
+
+Three tests passed this week. The regime changed anyway.
+
+For some months I've been building RegimeVector, an independent research platform. Every day it classifies the macro state across seven dimensions (risk, supply, inflation, policy, growth, the dollar and market structure) using fixed end-of-day rules. Every edition stays on one record. This week shows why I built it that way.
+
+What happened:
+
+• Wednesday: the Fed raised rates 25bp to 4.00–4.25%, 12–0. Long Treasury yields fell, and the 10-year closed back below 5%.
+
+• Thursday: November core CPI came in at 2.9%, up from 2.6% in the last available print (there was no October release). Our classification moved from Disinflation / Hawkish Pivot, where it had held for 22 sessions, to Stagflationary Pressure / Supply Easing. Inflation, risk and market structure all changed on the same day.
+
+• The market read it as a growth scare, not a rates shock. US equities fell almost 3% in a broad sell-off and volatility jumped. Meanwhile the 2-year Treasury yield was unchanged and the 10-year rose just 1bp.
+
+• Friday: oil fell about 6% after a non-binding House war-powers vote, to its lowest since August. That puts it close to the level where our framework would call the supply shock normalising, with no executed de-escalation behind the move.
+
+Each week we pre-register a few dated tests, each with an explicit pass/fail rule. Last week had three: a December hike, the 2-year holding above 4.70%, and our supply reading staying "easing". All three confirmed. The regime still changed underneath them, on a monthly print no weekly test could reach. A clean sweep tells you about the tests, not about the regime. Both go on the record.
+
+This week's tests resolve on 18 December:
+1. Our supply reading has crossed to normalising by the 18th.
+2. Our equity-structure reading still shows a breakdown on the 18th.
+3. The 2-year Treasury yield stays above 4.65% on every session until then.
+
+Any of them can fail, and if they do, that stays on the record too.
+
+RegimeVector is in private development. I'm sharing selected work as access opens to a small number of investment and research teams. If a governed, testable macro read would be useful to your desk, I'd welcome a conversation.
+
+Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Descriptive research, not investment advice. The weekly tests are research tests of a classifier, not trades or allocations.
+
+#Macro #CrossAsset #FixedIncome #Markets #Research
+
+Attach `card-v2.png` (sources-only version) with this text.
+
+---
+
+## 1 · Personal post (original, superseded by 1b)
 
 Three tests passed this week. The regime changed anyway.
 
