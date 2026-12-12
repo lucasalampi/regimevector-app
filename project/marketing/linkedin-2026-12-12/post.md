@@ -6,7 +6,7 @@ Use version **1c** (build phase, commentary only) with `card-v2.png`, and repost
 
 ---
 
-## 0 · Licensing audit (12 Dec). Use version 1b below, not version 1
+## 0 · Licensing audit (12 Dec). Use version 1c below, not version 1
 
 This is not legal advice. It is a source trace from the archive's own provenance fields (`source_attestation`, `corrections`, `*_source`).
 
