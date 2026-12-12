@@ -2,11 +2,11 @@
 
 Every figure below is a closing value from the RegimeVector macro archive (Edition 142, `macro_archive_2026-12-11.json`, sha256 f0fca784…64ee) or from the client-facing positioning brief for the week ending 11 Dec. Nothing internal is used: no boundary distances, incident records, operator flags or internal views.
 
-Use version **1c** (build phase, commentary only) with `card-v2.png`, and repost with **2c**. Versions 1 and 1b and `card.png` are kept for reference only; see the licensing audit in §0.
+Use version **1d** (caption for newcomers) with `card-v2.png`, and repost with **2c**. Versions 1 and 1b and `card.png` are kept for reference only; see the licensing audit in §0.
 
 ---
 
-## 0 · Licensing audit (12 Dec). Use version 1c below, not version 1
+## 0 · Licensing audit (12 Dec). Use version 1d below, not version 1
 
 This is not legal advice. It is a source trace from the archive's own provenance fields (`source_attestation`, `corrections`, `*_source`).
 
@@ -35,7 +35,46 @@ This is not legal advice. It is a source trace from the archive's own provenance
 
 ---
 
-## 1c · Personal post, build-phase version (use this one)
+## 1d · Personal post: caption for newcomers (use this one)
+
+Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,743 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
+
+Three checks passed this week. The macro regime changed anyway.
+
+Here's what happened, in plain terms, and why the second sentence matters more than the first.
+
+I'm building RegimeVector, a systematic framework that reads the US macro backdrop every day across seven dimensions: risk appetite, oil supply, inflation, Fed policy, growth, the dollar and the stock market's trend. It combines them into one label for the "regime" markets are in. The rules are fixed in advance, and every daily reading stays on record so it can be checked later.
+
+This week, step by step:
+
+1. Wednesday: the Fed raised rates by a quarter point, to 4.00–4.25%, in a unanimous 12–0 vote. Longer-term Treasury yields fell, and the 10-year closed back below 5%.
+
+2. Thursday: core inflation (CPI excluding food and energy) came in at 2.9% for November, up from 2.6% in the last available reading. That was enough to move the framework's label from "Disinflation / Hawkish Pivot", which it had held for 22 trading days, to "Stagflationary Pressure / Supply Easing". Three of the seven dimensions changed on the same day.
+
+3. How markets took it: as a growth scare, not an interest-rate shock. US stocks fell almost 3% and volatility jumped, but Treasury yields barely moved. The 2-year was unchanged at 4.78%, and the 10-year rose just 0.01 percentage points to 4.93%.
+
+4. Friday: oil fell about 6% to its lowest level since August, after a non-binding vote in the US House on war powers. Nothing on the ground actually de-escalated, yet oil now sits close to the level where the framework would call the supply shock "normalising". Yields eased too: the week closed with the 2-year at 4.74% and the 10-year at 4.88%.
+
+So why "three checks passed"?
+
+Each week the framework writes down a few dated checks on its own readings, with pass/fail rules set beforehand. Last week's three were a December rate hike, the 2-year yield staying above 4.70%, and the oil-supply reading staying "easing". All three passed. But the regime still changed underneath them, on a monthly inflation number that no weekly check could capture.
+
+The lesson: passing your checks tells you about the checks, not about the world. Both stay on the record.
+
+Next checks, resolving 18 December:
+• Has the oil-supply reading moved to "normalising"?
+• Is the stock market's trend still in "breakdown"?
+• Does the 2-year yield stay above 4.65% every day? (It closed Friday at 4.74%.)
+
+I'll post the results either way, including any that fail.
+
+Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Research commentary from a framework in development, not investment advice and not a recommendation to buy or sell anything.
+
+#Macro #Inflation #FederalReserve #Markets #Research
+
+---
+
+## 1c · Personal post, build-phase version (superseded by 1d)
 
 Calibrated to the company page: systematic macro research in development, commentary only. There is no commercial invitation, no access, pricing or terminal reference, and no "desk" language. Data stays on the licence-light basis from §0.
 
