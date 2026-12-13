@@ -37,7 +37,7 @@ This is not legal advice. It is a source trace from the archive's own provenance
 
 ## 1d · Personal post: caption for newcomers (use this one)
 
-Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,743 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
+Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,839 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
 
 Three checks passed this week. The macro regime changed anyway.
 
@@ -53,7 +53,7 @@ This week, step by step:
 
 3. How markets took it: as a growth scare, not an interest-rate shock. US stocks fell almost 3% and volatility jumped, but Treasury yields barely moved. The 2-year was unchanged at 4.78%, and the 10-year rose just 0.01 percentage points to 4.93%.
 
-4. Friday: oil fell about 6% to its lowest level since August, after a non-binding vote in the US House on war powers. Nothing on the ground actually de-escalated, yet oil now sits close to the level where the framework would call the supply shock "normalising". Yields eased too: the week closed with the 2-year at 4.74% and the 10-year at 4.88%.
+4. Friday: oil fell about 6% to its lowest level since August, after a non-binding vote in the US House on war powers. Nothing on the ground actually de-escalated, yet oil now sits close to the level where the framework would call the supply shock "normalising". Yields eased too: the week closed with the 2-year at 4.74% and the 10-year at 4.88%. The new label held at Friday's close, with risk appetite back from "risk-off" to "transitional".
 
 So why "three checks passed"?
 
