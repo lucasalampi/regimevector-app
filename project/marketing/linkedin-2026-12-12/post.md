@@ -35,7 +35,30 @@ This is not legal advice. It is a source trace from the archive's own provenance
 
 ---
 
-## 1d · Personal post: caption for newcomers (use this one)
+## 1e · Personal post: condensed caption (1,442 characters)
+
+The same facts and framing as 1d, condensed. Attach `card-v2.png`.
+
+Three checks passed this week. The macro regime changed anyway.
+
+I'm building RegimeVector, a framework that reads the US macro backdrop every day across seven dimensions: risk appetite, oil supply, inflation, Fed policy, growth, the dollar and the stock market's trend. It sums them up in one label. The rules are fixed, and every reading stays on record.
+
+The week:
+• Wed: the Fed raised rates a quarter point to 4.00–4.25%, 12–0.
+• Thu: core inflation rose to 2.9% from 2.6%, and the label moved from "Disinflation / Hawkish Pivot" (22 trading days) to "Stagflationary Pressure / Supply Easing". Stocks fell almost 3% while yields barely moved: a growth scare, not a rates shock.
+• Fri: oil fell about 6% to its lowest since August after a non-binding House vote. The new label held; the 2-year closed at 4.74% and the 10-year at 4.88%.
+
+Each week the framework sets dated pass/fail checks on its own readings. Last week's three all passed, yet the regime still changed, on a monthly print no weekly check could catch. Passing your checks tells you about the checks, not the world.
+
+Next checks, 18 Dec: Has the oil-supply reading moved to "normalising"? Is the stock trend still in "breakdown"? Does the 2-year stay above 4.65% every day? I'll post the results either way.
+
+Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Research commentary, not investment advice.
+
+#Macro #Inflation #FederalReserve #Markets
+
+---
+
+## 1d · Personal post: caption for newcomers (full version)
 
 Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,839 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
 
