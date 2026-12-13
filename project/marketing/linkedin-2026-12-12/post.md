@@ -35,7 +35,7 @@ This is not legal advice. It is a source trace from the archive's own provenance
 
 ---
 
-## 1e · Personal post: condensed caption (1,442 characters)
+## 1e · Personal post: condensed caption (1,482 characters)
 
 The same facts and framing as 1d, condensed. Attach `card-v2.png`.
 
@@ -46,13 +46,13 @@ I'm building RegimeVector, a framework that reads the US macro backdrop every da
 The week:
 • Wed: the Fed raised rates a quarter point to 4.00–4.25%, 12–0.
 • Thu: core inflation rose to 2.9% from 2.6%, and the label moved from "Disinflation / Hawkish Pivot" (22 trading days) to "Stagflationary Pressure / Supply Easing". Stocks fell almost 3% while yields barely moved: a growth scare, not a rates shock.
-• Fri: oil fell about 6% to its lowest since August after a non-binding House vote. The new label held; the 2-year closed at 4.74% and the 10-year at 4.88%.
+• Fri: oil fell about 6% to its lowest since August after a non-binding House vote. The new label held; the 2-year ended the week at 4.74% and the 10-year at 4.88%.
 
 Each week the framework sets dated pass/fail checks on its own readings. Last week's three all passed, yet the regime still changed, on a monthly print no weekly check could catch. Passing your checks tells you about the checks, not the world.
 
 Next checks, 18 Dec: Has the oil-supply reading moved to "normalising"? Is the stock trend still in "breakdown"? Does the 2-year stay above 4.65% every day? I'll post the results either way.
 
-Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Research commentary, not investment advice.
+Sources: Federal Reserve, BLS, US Treasury (daily par yields, ~3:30 PM ET); market moves as widely reported. Research commentary, not investment advice.
 
 #Macro #Inflation #FederalReserve #Markets
 
@@ -60,7 +60,7 @@ Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Res
 
 ## 1d · Personal post: caption for newcomers (full version)
 
-Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,839 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
+Written for investment professionals meeting the framework for the first time. It is plain language: the seven dimensions and "core inflation" are explained, the basis point is given as "0.01 percentage points", and nothing is shorthand. The hook comes before LinkedIn's "…see more" fold. 2,871 characters (limit 3,000). The figures, licence-light sourcing and non-commercial framing are the same as 1c. Attach `card-v2.png`.
 
 Three checks passed this week. The macro regime changed anyway.
 
@@ -70,13 +70,13 @@ I'm building RegimeVector, a systematic framework that reads the US macro backdr
 
 This week, step by step:
 
-1. Wednesday: the Fed raised rates by a quarter point, to 4.00–4.25%, in a unanimous 12–0 vote. Longer-term Treasury yields fell, and the 10-year closed back below 5%.
+1. Wednesday: the Fed raised rates by a quarter point, to 4.00–4.25%, in a unanimous 12–0 vote. Longer-term Treasury yields fell, and the 10-year ended the day back below 5%.
 
 2. Thursday: core inflation (CPI excluding food and energy) came in at 2.9% for November, up from 2.6% in the last available reading. That was enough to move the framework's label from "Disinflation / Hawkish Pivot", which it had held for 22 trading days, to "Stagflationary Pressure / Supply Easing". Three of the seven dimensions changed on the same day.
 
 3. How markets took it: as a growth scare, not an interest-rate shock. US stocks fell almost 3% and volatility jumped, but Treasury yields barely moved. The 2-year was unchanged at 4.78%, and the 10-year rose just 0.01 percentage points to 4.93%.
 
-4. Friday: oil fell about 6% to its lowest level since August, after a non-binding vote in the US House on war powers. Nothing on the ground actually de-escalated, yet oil now sits close to the level where the framework would call the supply shock "normalising". Yields eased too: the week closed with the 2-year at 4.74% and the 10-year at 4.88%. The new label held at Friday's close, with risk appetite back from "risk-off" to "transitional".
+4. Friday: oil fell about 6% to its lowest level since August, after a non-binding vote in the US House on war powers. Nothing on the ground actually de-escalated, yet oil now sits close to the level where the framework would call the supply shock "normalising". Yields eased too: the 2-year ended the week at 4.74% and the 10-year at 4.88%. The new label held at Friday's close, with risk appetite back from "risk-off" to "transitional".
 
 So why "three checks passed"?
 
@@ -87,11 +87,11 @@ The lesson: passing your checks tells you about the checks, not about the world.
 Next checks, resolving 18 December:
 • Has the oil-supply reading moved to "normalising"?
 • Is the stock market's trend still in "breakdown"?
-• Does the 2-year yield stay above 4.65% every day? (It closed Friday at 4.74%.)
+• Does the 2-year yield stay above 4.65% every day? (It ended Friday at 4.74%.)
 
 I'll post the results either way, including any that fail.
 
-Sources: Federal Reserve, BLS, US Treasury; market moves as widely reported. Research commentary from a framework in development, not investment advice and not a recommendation to buy or sell anything.
+Sources: Federal Reserve, BLS, US Treasury (daily par yields, ~3:30 PM ET); market moves as widely reported. Research commentary from a framework in development, not investment advice and not a recommendation to buy or sell anything.
 
 #Macro #Inflation #FederalReserve #Markets #Research
 
