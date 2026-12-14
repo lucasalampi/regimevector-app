@@ -2,6 +2,96 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "z1",
+      "type": "Geo",
+      "t": "Tanker strikes reach the Gulf of Oman",
+      "b": "UKMTO confirmed a tanker struck and set alight off Limah, Oman (14 Dec) and the CAPTAIN LEON struck near Khasab (11 Dec); a tanker attacked in the Gulf of Aden (11 Dec) and vessels struck at the Fujairah anchorage (FT). Iranian mine-strike claims are not counted (CENTCOM: no ships hit). Repeat class; weights held at 10/10/20/60.",
+      "theme": "energy",
+      "date": "2026-12-14",
+      "links": [
+        "x_scn_escalation"
+      ]
+    },
+    {
+      "id": "z2",
+      "type": "Event",
+      "t": "Oil flat near four-month lows",
+      "b": "January WTI 77.52 (+0.32), February Brent 84.78 (+0.01). Reference 77.67: Supply stays EASING, $2.67 above the $75 normalising line (boundary 0.178). Strait 47.5% carried (seven days to 1 Dec); a preliminary estimate near 37% of pre-war (≈63) is information only, still below 70.",
+      "theme": "energy",
+      "date": "2026-12-14",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "z3",
+      "type": "Event",
+      "t": "Label holds; VIX 0.39 from risk-off",
+      "b": "Stagflationary Pressure / Supply Easing holds for a third session; robustness LOW (0.29). VIX 24.61 (+5.9%) keeps Risk transitional at boundary 0.056, just under 25. Growth (0.000) is still the nearest edge.",
+      "theme": "equity",
+      "date": "2026-12-14",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "z4",
+      "type": "Event",
+      "t": "S&P −1.15%; chips −2.9%",
+      "b": "S&P 6,984.58 after erasing a morning gain, 5.16% below its 200-day; Nasdaq −1.18%, Dow −1.01%, Russell −0.97%, TSX −0.92%. Technology −1.9%, materials −1.5%; utilities +0.8%. Breadth 67 up / 182 down (first capture, universe as published); equal-weight 36bp ahead. Market Structure stays Technical breakdown (0.473).",
+      "theme": "equity",
+      "date": "2026-12-14",
+      "links": [
+        "x_spx200",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "z5",
+      "type": "Policy",
+      "t": "January hike priced ~85%; yields 2bp lower",
+      "b": "The 27 Jan meeting is priced about 85% for a hike, 15% hold, 0% cut (CME FedWatch via CNBC, Reuters); Policy stays Hawkish tilt (1.000). 2Y 4.72, 10Y 4.86, 30Y 5.24, each −2bp; 2s10s 14bp. November PPI is due Tuesday.",
+      "theme": "policy",
+      "date": "2026-12-14",
+      "links": [
+        "fed_hike_prob_dec",
+        "usy2"
+      ]
+    },
+    {
+      "id": "z6",
+      "type": "Event",
+      "t": "High-yield spreads 4bp wider",
+      "b": "HY OAS 3.80% as of 11 Dec (+60bp over 20 sessions); IG 0.99%. Credit NORMAL/WIDENING, confirmation DIVERGENT, credit leads; funding CALM (SOFR 4.13, IORB 4.15).",
+      "theme": "credit",
+      "date": "2026-12-14",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "z7",
+      "type": "Event",
+      "t": "Dollar index 105.92",
+      "b": "+0.39% on the day; Dollar Regime stays USD strong (boundary 0.320). EURUSD 1.0743, USD/CAD 1.4424, AUD −1.0%. Thursday's close reconciled to 105.51 from 105.48. Gold −1.5% to 3,664.",
+      "theme": "fx",
+      "date": "2026-12-14",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "z8",
+      "type": "Geo",
+      "t": "Record 173/7/6/0; rule K applied",
+      "b": "Nine repeat entries (11–14 Dec): shipping strikes off Limah and Khasab, the Gulf of Aden and Fujairah, MSV Emirates 5; a drone hit on a Riyadh office tower, interceptions over Riyadh and Kuwaiti air-defence engagements. Rule K: the Gulf of Oman reach is breadth of an existing act type, not a new class. Preliminary Kpler ~37% of pre-war put to the operator (information only). CP3 closed the 11 Dec finals. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-14"
+    },
+    {
       "id": "y1",
       "type": "Geo",
       "t": "Scenario weights revised: escalation 72% → 60%",

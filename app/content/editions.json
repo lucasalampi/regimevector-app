@@ -224,5 +224,22 @@
       "Policy Stance": "Next-meeting hike 74% / cut 0% (27 Jan)",
       "Dollar Regime": "DXY 105.5 (−0.18% d/d)"
     }
+  },
+  "2026-12-14": {
+    "drivers": [
+      {
+        "t": "Tanker strikes spread to the Gulf of Oman",
+        "b": "UKMTO confirmed a tanker struck off Limah (14 Dec) and the CAPTAIN LEON near Khasab (11 Dec); a tanker attacked in the Gulf of Aden and strikes reported at the Fujairah anchorage (FT). Brent February settled flat at 84.78; reference 77.67, $2.67 above the $75 normalising line."
+      },
+      {
+        "t": "Stocks slip, January hike priced ~85%",
+        "b": "S&P −1.15% to 6,984.58 after erasing a morning gain, 5.16% below its 200-day; chips −2.9%. VIX 24.61, 0.39 below the risk-off line. 27 Jan hike priced ~85% (CME FedWatch via CNBC, Reuters); DXY 105.92."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 80/80 PASS · pre-publication gate 17/17 · FR-1.0 rolling policy basis (I19 blocking, 24/24) · revision #29 in force (10/20/60/10 key order) · checkpoint #30 on/after 21 Dec · record 173/7/6/0 (+9 repeat; rule K: Gulf of Oman reach is breadth) · preliminary Kpler ~37% of pre-war put to operator (information only) · CP3 Dec-11 finals closed · quiet 0/10.",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 85% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 105.9 (+0.39% d/d)"
+    }
   }
 }
