@@ -43,6 +43,8 @@ export const BRIEF_ASSETS: Record<string, number> = {
   "positioning-2026-12-04.pdf": require('../../assets/briefs/positioning-2026-12-04.pdf'),
   "positioning-2026-11-27.pdf": require('../../assets/briefs/positioning-2026-11-27.pdf'),
   "positioning-2026-11-20.pdf": require('../../assets/briefs/positioning-2026-11-20.pdf'),
+  "semi-e3.pdf": require('../../assets/briefs/semi-e3.pdf'),
+  "semi-e3-note.pdf": require('../../assets/briefs/semi-e3-note.pdf'),
   "semi-e2.pdf": require('../../assets/briefs/semi-e2.pdf'),
   "curve-analytics-e3r2.pdf": require('../../assets/briefs/curve-analytics-e3r2.pdf'),
   "in-e1.pdf": require('../../assets/briefs/in-e1.pdf'),

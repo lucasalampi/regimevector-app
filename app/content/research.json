@@ -8,6 +8,7 @@
   },
   "latest": [
     "d28",
+    "x15",
     "e5",
     "x10",
     "x13",
@@ -439,6 +440,24 @@
       "date": "20 Nov 2026",
       "pages": "One page",
       "file": "positioning-2026-11-20.pdf"
+    },
+    {
+      "id": "x15",
+      "kind": "Executive",
+      "title": "Equity-Market Intelligence Executive Brief",
+      "code": "SEMI-E3",
+      "date": "13 Dec 2026",
+      "pages": "One page",
+      "file": "semi-e3.pdf"
+    },
+    {
+      "id": "x16",
+      "kind": "Executive",
+      "title": "US Equity Market State and Breadth: A Correction That Kept the October Rates Sign",
+      "code": "SEMI-E3",
+      "date": "13 Dec 2026",
+      "pages": "Research note",
+      "file": "semi-e3-note.pdf"
     },
     {
       "id": "x3",
