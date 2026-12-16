@@ -241,5 +241,23 @@
       "Policy Stance": "Next-meeting hike 85% / cut 0% (27 Jan)",
       "Dollar Regime": "DXY 105.9 (+0.39% d/d)"
     }
+  },
+  "2026-12-15": {
+    "drivers": [
+      {
+        "t": "Volatility above 25; stocks down a second day",
+        "b": "S&P −1.30% to 6,893.46, 6.37% below its 200-day; Dow −1.62% (2026 gain erased). VIX 25.40: the engine reads Risk-off, but the 0.40 margin is under the 0.80 confirmation threshold, so Risk stays transitional with Risk-off pending. Breadth 43 up / 207 down."
+      },
+      {
+        "t": "Oil at a four-month low; core PPI hot",
+        "b": "January WTI 76.08 (−1.44), February Brent 83.17; reference 76.16, $1.16 above the $75 normalising line. November PPI −0.1% m/m (5.7% y/y) but core +0.4% against 0.2% expected; 27 Jan hike ~87%, 2Y 4.67 (−5bp)."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · Risk RISK_OFF pending (margin 0.40 < h 0.80) · HY gate 85/85 PASS · pre-publication gate 17/17 · FR-1.0 rolling policy basis (I19 blocking, 30/30) · revision #29 in force (10/20/60/10 key order) · checkpoint #30 on/after 21 Dec · record 179/7/6/0 (+6 repeat) · preliminary Kpler ~37% still with operator · PPI input 6.5 → 5.7 (November) · CP3 Dec-14 finals closed · quiet 0/10.",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 87% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 105.7 (−0.17% d/d)",
+      "Risk Sentiment": "VIX 25.40 · Risk-off pending (second close above 25, or one above 25.80, confirms)"
+    }
   }
 }

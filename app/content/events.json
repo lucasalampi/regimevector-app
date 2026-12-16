@@ -2,6 +2,97 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "aa1",
+      "type": "Event",
+      "t": "VIX 25.40: Risk-off pending",
+      "b": "The volatility index closed 0.40 above the 25 risk-off line. The engine reads Risk-off (boundary 0.04), but under the hysteresis rule a 0.40 margin is below the 0.80 needed, so the published tag stays transitional with Risk-off pending: a second close above 25, or one above 25.80, confirms it.",
+      "theme": "equity",
+      "date": "2026-12-15",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "aa2",
+      "type": "Event",
+      "t": "Oil at a four-month low; supply $1.16 from its edge",
+      "b": "January WTI 76.08 (−1.44), February Brent 83.17 (−1.61). Reference 76.16: Supply stays EASING, $1.16 above the $75 normalising line (boundary 0.077). Strait 47.5% carried (seven days to 1 Dec).",
+      "theme": "energy",
+      "date": "2026-12-15",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "aa3",
+      "type": "Event",
+      "t": "S&P −1.30%; Dow's 2026 gain erased",
+      "b": "S&P 6,893.46 after swinging from an early gain, 6.37% below its 200-day; Dow −1.62% to 47,713.51, Nasdaq −0.87%, Russell −1.34%, TSX −0.50%. Energy −2.3%, materials −2.2%, industrials −1.8%; Oracle +9.9%, Nvidia −3.6%. Breadth 43 up / 207 down (first capture). Market Structure stays Technical breakdown (0.272).",
+      "theme": "equity",
+      "date": "2026-12-15",
+      "links": [
+        "x_spx200",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "aa4",
+      "type": "Policy",
+      "t": "Core PPI +0.4%; January hike ~87%",
+      "b": "November PPI −0.1% m/m, 5.7% y/y (October now reported at 6.3%); core ex food and energy +0.4% against 0.2% expected (BLS). The 27 Jan meeting is priced about 87% for a hike, 0% cut (CME FedWatch); Policy stays Hawkish tilt (1.000).",
+      "theme": "policy",
+      "date": "2026-12-15",
+      "links": [
+        "ppi_yoy",
+        "fed_hike_prob_dec"
+      ]
+    },
+    {
+      "id": "aa5",
+      "type": "Policy",
+      "t": "Two-year 5bp lower to 4.67",
+      "b": "2Y 4.67 (−5bp), 10Y 4.84 (−2bp), 30Y 5.24 (unchanged); 2s10s 17bp. With the hike priced higher, the front-end decline reads as a flight to safety rather than an easier Fed. The positioning book's front-end leg keeps 2bp of cushion over 4.65.",
+      "theme": "policy",
+      "date": "2026-12-15",
+      "links": [
+        "usy2",
+        "usy10"
+      ]
+    },
+    {
+      "id": "aa6",
+      "type": "Event",
+      "t": "High-yield spreads 5bp wider",
+      "b": "HY OAS 3.85% as of 14 Dec (+62bp over 20 sessions); IG 1.01%. Credit NORMAL/WIDENING, confirmation DIVERGENT, credit leads; funding CALM (SOFR 4.14, IORB 4.15).",
+      "theme": "credit",
+      "date": "2026-12-15",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "aa7",
+      "type": "Event",
+      "t": "Dollar index 105.74; gold +1.4%",
+      "b": "−0.17% on the day; Dollar Regime stays USD strong (boundary 0.29). EURUSD 1.0774, USD/CAD 1.4408. Gold 3,715. Canada 2Y 3.14 / 10Y 3.55 for 14 Dec.",
+      "theme": "fx",
+      "date": "2026-12-15",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "aa8",
+      "type": "Geo",
+      "t": "Record 179/7/6/0; LNG carrier damaged",
+      "b": "Six repeat entries: UKMTO-confirmed strikes on the Qatari LNG carrier Al Kharsaah (damaged, engine-room fire) and a second tanker minutes apart near Khasab, and a bulk carrier the same day; a Houthi ballistic missile and six drones intercepted over Saudi Arabia. Rule K: all existing classes. Araghchi's offer to return to the June terms and an IRGC navigation statement score zero. Preliminary Kpler ~37% still with the operator. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-15"
+    },
+    {
       "id": "z1",
       "type": "Geo",
       "t": "Tanker strikes reach the Gulf of Oman",

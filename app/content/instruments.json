@@ -975,7 +975,7 @@
           "dp": 1,
           "freq": "monthly",
           "sub": "Inflation",
-          "note": "Producer prices, % on the year (field ppi_yoy), carried between monthly releases. The archive carried September's 6.3 from 13 Nov to 10 Dec because October's print (6.5, released 13 Nov) was never ingested; it enters on 11 Dec and is not back-filled (classification-neutral: the rule tests above 5). November PPI due 15 Dec."
+          "note": "Producer prices, % on the year (field ppi_yoy), carried between monthly releases. The archive carried September's 6.3 from 13 Nov to 10 Dec because October's print (6.5, released 13 Nov) was never ingested; it enters on 11 Dec and is not back-filled (classification-neutral: the rule tests above 5). November's 5.7 enters on 15 Dec (BLS); October is now reported at 6.3, so the 6.5 carried 11–14 Dec is the first print, not the revision."
         },
         {
           "label": "ISM Prices",
