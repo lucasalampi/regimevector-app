@@ -259,5 +259,22 @@
       "Dollar Regime": "DXY 105.7 (−0.17% d/d)",
       "Risk Sentiment": "VIX 25.40 · Risk-off pending (second close above 25, or one above 25.80, confirms)"
     }
+  },
+  "2026-12-16": {
+    "drivers": [
+      {
+        "t": "Chip-led rebound; Risk-off pending cancelled",
+        "b": "S&P +1.17% to 6,974.08, its biggest gain since the day after Thanksgiving, 5.36% below its 200-day; SMH +5.4%. VIX fell to 23.77, so Tuesday's pending Risk-off was cancelled without ever being published; Risk stays transitional (0.176). Breadth 303 up / 199 down across all 503 members."
+      },
+      {
+        "t": "Oil +3%, dollar at a 21-month high",
+        "b": "January WTI 78.34 (+2.26), February Brent 86.18 (+3.01) after a tanker sank off Djibouti and strikes near Basra, plus a 2.1 mb crude draw; reference 78.42, $3.42 above $75. DXY 106.58 (+0.82%); 10Y 4.90 (+6bp); 27 Jan hike ~81.5%."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · Dec-15 RISK_OFF pending cancelled (never published) · HY gate 90/90 PASS · pre-publication gate 17/17 · FR-1.0 rolling policy basis (I19 blocking, 36/36; Dec-15 87.3 flagged single-source) · revision #29 in force (10/20/60/10 key order) · checkpoint #30 on/after 21 Dec · record 186/7/6/0 (+7 repeat; K4 proposed: Basra strikes unattributed) · breadth revised to all 503 members (r144a) · CP3b gold Dec-15 re-read · quiet 0/10.",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 82% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 106.6 (+0.82% d/d)"
+    }
   }
 }

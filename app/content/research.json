@@ -7,7 +7,7 @@
     "Special": "Special and single-name research"
   },
   "latest": [
-    "d32",
+    "d34",
     "x15",
     "e5",
     "x10",
@@ -18,13 +18,34 @@
   ],
   "docs": [
     {
+      "id": "d34",
+      "kind": "Daily",
+      "title": "Client Brief: Stagflationary Pressure / Supply Easing",
+      "code": "Day 235 · Ed 145",
+      "date": "16 Dec 2026",
+      "pages": "Client surface · prototype",
+      "daily": true,
+      "file": "client-brief-2026-12-16.pdf"
+    },
+    {
+      "id": "d35",
+      "kind": "Daily",
+      "title": "Operating-State Brief",
+      "code": "Day 235 · Ed 145",
+      "date": "16 Dec 2026",
+      "pages": "Internal surface",
+      "daily": true,
+      "internal": true,
+      "file": "brief-2026-12-16.pdf"
+    },
+    {
       "id": "d32",
       "kind": "Daily",
       "title": "Client Brief: Stagflationary Pressure / Supply Easing",
       "code": "Day 234 · Ed 144",
       "date": "15 Dec 2026",
       "pages": "Client surface · prototype",
-      "daily": true,
+      "daily": false,
       "file": "client-brief-2026-12-15.pdf"
     },
     {
@@ -34,7 +55,7 @@
       "code": "Day 234 · Ed 144",
       "date": "15 Dec 2026",
       "pages": "Internal surface",
-      "daily": true,
+      "daily": false,
       "internal": true,
       "file": "brief-2026-12-15.pdf"
     },

@@ -2,6 +2,96 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "ab1",
+      "type": "Event",
+      "t": "Risk-off pending cancelled",
+      "b": "VIX 23.77 (−6.4%) closed back below 25, so Tuesday's pending Risk-off is cancelled; no tag change was ever published. Risk stays transitional in both the engine and the published reading (boundary 0.176). Label holds for a fifth session.",
+      "theme": "equity",
+      "date": "2026-12-16",
+      "links": [
+        "vix"
+      ]
+    },
+    {
+      "id": "ab2",
+      "type": "Geo",
+      "t": "Tanker sinks off Djibouti; strikes near Basra",
+      "b": "UKMTO: a tanker struck ~33 nm NE of Djibouti sank, four crew missing; another struck ~96 nm E of Ras Al Khafji with an engine-room fire. Iraqi officials report drone strikes on tankers near Basra, and a Houthi projectile hit a Jazan power plant. All repeat existing classes; weights held at 10/10/20/60.",
+      "theme": "energy",
+      "date": "2026-12-16",
+      "links": [
+        "x_scn_escalation"
+      ]
+    },
+    {
+      "id": "ab3",
+      "type": "Event",
+      "t": "Oil +3%; supply edge back to $3.42",
+      "b": "January WTI 78.34 (+2.26), February Brent 86.18 (+3.01), Brent's biggest gain since November, on the attacks and a 2.1 mb crude draw (first in six weeks). Reference 78.42: Supply stays EASING, $3.42 above the $75 normalising line (boundary 0.228). Bloomberg reports regional flows steady.",
+      "theme": "energy",
+      "date": "2026-12-16",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "ab4",
+      "type": "Event",
+      "t": "S&P +1.17%; chips +5.4%",
+      "b": "S&P 6,974.08, 5.36% below its 200-day; Nasdaq +1.48%, Dow +0.43%, Russell +0.82%, TSX +0.06%. Technology +3.0% (AMD +9.3%, Micron +7.9%). Breadth 303 up / 199 down across all 503 members; equal-weight 44bp behind. Earlier first captures are now revised to full-member counts (15 Dec: 77 / 426). Market Structure stays Technical breakdown (0.44).",
+      "theme": "equity",
+      "date": "2026-12-16",
+      "links": [
+        "x_spx200",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "ab5",
+      "type": "Policy",
+      "t": "Yields 4–6bp higher; retail sales flat",
+      "b": "2Y 4.71 (+4bp), 10Y 4.90 (+6bp), 30Y 5.30 (+6bp); 2s10s 19bp. November retail sales 0.0% m/m, control group +0.7% against 0.4% expected. The 27 Jan meeting is priced about 81.5% for a hike (CME FedWatch); Policy stays Hawkish tilt.",
+      "theme": "policy",
+      "date": "2026-12-16",
+      "links": [
+        "usy10",
+        "fed_hike_prob_dec"
+      ]
+    },
+    {
+      "id": "ab6",
+      "type": "Event",
+      "t": "High-yield spreads 6bp wider",
+      "b": "HY OAS 3.91% as of 15 Dec (+57bp over 20 sessions); IG 1.03%. Credit NORMAL/WIDENING, confirmation DIVERGENT, credit leads. SOFR 4.20 printed above IORB 4.15 for the first time this month; funding still CALM.",
+      "theme": "credit",
+      "date": "2026-12-16",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "ab7",
+      "type": "Event",
+      "t": "Dollar index 106.58, a 21-month high",
+      "b": "+0.82% on the day; Dollar Regime stays USD strong (boundary 0.43). EURUSD 1.0665 (−1.0%), GBP −0.8%, AUD −0.9%, USD/CAD 1.4480. Gold −1.6% to 3,645 (15 Dec re-read to 3,705.83). Canada 2Y 3.13 / 10Y 3.56 for 15 Dec.",
+      "theme": "fx",
+      "date": "2026-12-16",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "ab8",
+      "type": "Geo",
+      "t": "Record 186/7/6/0; K4 proposed",
+      "b": "Seven repeat entries: the Djibouti sinking (outcome severity, not a new class), Ras Al Khafji, Basra drone strikes, a Houthi cruise missile on Riyadh and the Jazan power-plant hit. Operator flag K4 (proposed): Basra strikes are unattributed. Iran's order to break the US blockade is words and scores zero. The 15 Dec policy read of 87.3 is flagged single-source. Breadth re-based to all 503 members (r144a). Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-16"
+    },
+    {
       "id": "aa1",
       "type": "Event",
       "t": "VIX 25.40: Risk-off pending",
