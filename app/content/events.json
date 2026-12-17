@@ -2,6 +2,97 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "ac1",
+      "type": "Event",
+      "t": "S&P +3.19%; Market Structure 0.042 from its edge",
+      "b": "S&P 7,196.60, 2.25% below its 200-day (7,361.88) and 18 points under the −2% line (7,214.64). Market Structure stays Technical breakdown on a 0.042 margin, the closest it has been; a close above the line would change the structure reading. Label holds for a sixth session.",
+      "theme": "equity",
+      "date": "2026-12-17",
+      "links": [
+        "x_spx200",
+        "spx"
+      ]
+    },
+    {
+      "id": "ac2",
+      "type": "Event",
+      "t": "Chips +8.3%; equal-weight 146bp behind",
+      "b": "NVDA +11.75%, SMH +8.33%, technology +5.7%; Nasdaq +4.14%, Dow +2.21%, Russell +2.34%, TSX +0.84%. Equal-weight +1.73% (−146bp vs the index). Breadth 415 up / 87 down across all 503 members. VIX 20.38 (−14.3%); Risk stays transitional (0.340).",
+      "theme": "equity",
+      "date": "2026-12-17",
+      "links": [
+        "x_rspspx",
+        "vix"
+      ]
+    },
+    {
+      "id": "ac3",
+      "type": "Geo",
+      "t": "At least eight tankers attacked in 24 hours",
+      "b": "Drones hit the VLCCs Ocean Loyalty (fire, one injured) and Plata Singapore at the Fujairah anchorage (Marisks via Reuters); UKMTO reports a tanker struck in the Strait of Hormuz. Saudi Arabia intercepted two Houthi ballistic missiles toward the Eastern Province and two drones toward Riyadh. All repeat existing classes; weights held at 10/10/20/60.",
+      "theme": "energy",
+      "date": "2026-12-17",
+      "links": [
+        "x_scn_escalation"
+      ]
+    },
+    {
+      "id": "ac4",
+      "type": "Event",
+      "t": "Oil +4%; supply edge $6.58",
+      "b": "January WTI 81.51 (+3.17), February Brent 89.66 (+3.48). Reference 81.58: Supply stays EASING (boundary 0.439), $6.58 above $75 and $8.42 below $90. Kpler (via Bloomberg) puts Middle East shipments at 22.9 mb/d in the week to 7 Dec against 23.3 pre-war, a different definition from the strait series (information only). Strait 47.5% carried.",
+      "theme": "energy",
+      "date": "2026-12-17",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "ac5",
+      "type": "Policy",
+      "t": "Yields 8–10bp higher; claims at a 1969 low",
+      "b": "2Y 4.81 (+10bp), 10Y 4.99 (+9bp), 30Y 5.38 (+8bp); 2s10s 18bp. Initial claims 181K (week to 12 Dec), the lowest since 1969, with state estimates flagged after cyberattacks on benefit systems. The 27 Jan meeting is priced about 80.4% for a hike; Policy stays Hawkish tilt. ECB +25bp to 2.75%; BoE held at 4% on a 5–4 vote.",
+      "theme": "policy",
+      "date": "2026-12-17",
+      "links": [
+        "usy2",
+        "fed_hike_prob_dec"
+      ]
+    },
+    {
+      "id": "ac6",
+      "type": "Event",
+      "t": "High-yield spreads 2bp tighter",
+      "b": "HY OAS 3.89% as of 16 Dec (+46bp over 20 sessions); IG 1.03%. Credit NORMAL/WIDENING, confirmation DIVERGENT, credit leads; funding CALM (SOFR 4.18, IORB 4.15).",
+      "theme": "credit",
+      "date": "2026-12-17",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "ac7",
+      "type": "Event",
+      "t": "Dollar index 106.06",
+      "b": "−0.53% on the day; Dollar Regime stays USD strong (boundary 0.343). EURUSD 1.0727 (+0.59%), AUD +1.0%, USD/CAD 1.4441. Wednesday's close reconciled to 106.62 from 106.58. Gold +1.9% to 3,713. Canada 2Y 3.13 / 10Y 3.58 for 16 Dec.",
+      "theme": "fx",
+      "date": "2026-12-17",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "ac8",
+      "type": "Geo",
+      "t": "Record 191/7/6/0; E8 resolved at the close",
+      "b": "Five repeat entries (Fujairah, Hormuz, Houthi missiles and drones on Saudi Arabia). Base anchor reconfirmed at 10 under the standing delegation (proposed; ratification requested); K4 carried. E8 resolved: composite held, S&P closed below the −2% line, RSP−SPY −1.57pp, VIX above 18, 2Y +10 / 10Y +9bp official, NVDA and SMH moves persisted. A late single-source 85% FedWatch read was not adopted. Quiet 0/10.",
+      "internal": true,
+      "theme": "energy",
+      "date": "2026-12-17"
+    },
+    {
       "id": "ab1",
       "type": "Event",
       "t": "Risk-off pending cancelled",
