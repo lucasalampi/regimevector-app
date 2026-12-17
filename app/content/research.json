@@ -9,7 +9,7 @@
   "latest": [
     "d34",
     "x15",
-    "e5",
+    "e7",
     "x10",
     "x13",
     "x9",
@@ -373,6 +373,25 @@
       "internal": true,
       "file": "brief-2026-11-23.pdf",
       "daily": false
+    },
+    {
+      "id": "e8",
+      "kind": "Events",
+      "title": "E8 Chip Rebound Special",
+      "code": "EV-1.0 · E8 · C-2026-12-17-4730e5",
+      "date": "17 Dec 2026",
+      "pages": "Interactive",
+      "file": "e8-chip-rebound-special.html"
+    },
+    {
+      "id": "e7",
+      "kind": "Events",
+      "title": "Mid-Day Macro Orientation Note",
+      "code": "EV-1.0 · E8",
+      "date": "17 Dec 2026",
+      "pages": "Mockup",
+      "file": "midday-2026-12-17.pdf",
+      "midday": true
     },
     {
       "id": "e6",

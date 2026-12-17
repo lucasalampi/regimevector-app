@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<title>E8 Chip Rebound Special</title>
+<meta name="claude:search" content="An internal intraday event page from a macro research desk covering a session when chip stocks led a sharp equity rebound while yields rose and the dollar eased, on a day the ECB hiked and the Bank of England held. It shows a navy masthead, headline figures, a regime strip with archived and replayed states, band gauges, a tabbed cross-asset bar chart, an index path chart, a catalyst timeline and a close-checkpoint table. Similar to a sell-side mid-day market note.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: RV house web surface (regimeiq_tokens + A-1): navy masthead with gold signature rule, navy section bars with gold top rule, hairline instrument panels, cream view panel; single 1080px column */
+:root{
+ --ink:#0b0f1a; --navy:#0c1829; --navy-mid:#15304e; --slate:#3a4d61; --silver:#7a8fa3;
+ --rule:#c4cdd6; --rule-soft:#e4e9ee; --hair:#d9e0e7; --gold:#bc9330; --gold-pale:#f5edda; --cream2:#fdf8ee;
+ --canvas:#f4f7fa; --surface:#ffffff; --row-a:#f3f5f7; --teal:#0e7c7b;
+ --green:#185c38; --green-pale:#ebf4ee; --amber:#6b4800; --amber-pale:#fdf8ee; --red:#8b2020; --red-pale:#fdf0f0;
+ --bar-sub:#9fb0c2; --mast-sub:#a9b8c8; --on-navy:#ffffff;
+ --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --fs-h1:28px; --fs-h3:15px; --fs-body:13px; --fs-small:11.5px; --fs-caption:10px; --fs-micro:8.5px;
+ --track-eyebrow:.14em; --track-label:.06em; --radius-chip:4px; --sig:2px; --content-w:1080px;
+ /* legacy aliases used by the page script */
+ --bg:var(--canvas); --panel:var(--surface); --muted:var(--slate); --faint:var(--silver);
+ --up:var(--green); --upbg:var(--green-pale); --dn:var(--red); --dnbg:var(--red-pale); --amb:var(--amber); --ambbg:var(--amber-pale); --goldbg:var(--gold-pale);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --ink:#e7edf4; --navy:#060d17; --navy-mid:#16304f; --slate:#a9b8c8; --silver:#7f93a8; --rule:#2c3e55; --rule-soft:#1c2a3c; --hair:#24344a;
+ --gold:#d4ab4a; --gold-pale:#272012; --cream2:#241e10; --canvas:#0a121e; --surface:#101b2a; --row-a:#132133; --teal:#3fb3b1;
+ --green:#5cc08a; --green-pale:#10281c; --amber:#e0b45a; --amber-pale:#2a2212; --red:#e07a7a; --red-pale:#2c1416; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --ink:#e7edf4; --navy:#060d17; --navy-mid:#16304f; --slate:#a9b8c8; --silver:#7f93a8; --rule:#2c3e55; --rule-soft:#1c2a3c; --hair:#24344a;
+ --gold:#d4ab4a; --gold-pale:#272012; --cream2:#241e10; --canvas:#0a121e; --surface:#101b2a; --row-a:#132133; --teal:#3fb3b1;
+ --green:#5cc08a; --green-pale:#10281c; --amber:#e0b45a; --amber-pale:#2a2212; --red:#e07a7a; --red-pale:#2c1416; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font:var(--fs-body)/1.5 var(--font);-webkit-font-smoothing:antialiased;margin:0;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--content-w);margin:0 auto;display:flex;flex-direction:column;gap:20px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* governance mark */
+.mark{background:var(--amber-pale);color:var(--amber);border:1px solid var(--rule-soft);font:600 var(--fs-caption)/1.4 var(--font);letter-spacing:var(--track-label);text-transform:uppercase;padding:6px 12px;text-align:center}
+
+/* masthead */
+.mast{background:var(--navy);border-top:var(--sig) solid var(--gold);color:var(--on-navy);padding:22px 26px 20px;display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:flex-end}
+.mast>div:first-child{min-width:0;flex:1 1 520px}
+.mast .wm{font:700 var(--fs-caption)/1 var(--font);letter-spacing:var(--track-eyebrow);color:var(--gold);text-transform:uppercase}
+.mast h1{font:700 var(--fs-h1)/1.18 var(--font);letter-spacing:-.015em;margin:10px 0 6px;text-wrap:balance;color:#fff}
+.mast .sub{color:#dfe6ee;font-size:var(--fs-small)}
+.mast .meta{color:var(--mast-sub);font-size:var(--fs-small);text-align:right;line-height:1.7;font-variant-numeric:tabular-nums;border-left:1px solid #22395a;padding-left:18px}
+
+/* key-value strip (A-1 .kv) */
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--hair);background:var(--surface)}
+.stat{padding:12px 14px;border-right:1px solid var(--hair);min-width:0}
+.stat:last-child{border-right:0}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-bottom:1px solid var(--hair)}.stat:nth-child(2n){border-right:0}}
+.stat .l{font:600 var(--fs-micro)/1.3 var(--font);color:var(--silver);letter-spacing:var(--track-label);text-transform:uppercase}
+.stat .v{font:700 24px/1.15 var(--font);letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin-top:6px;color:var(--ink)}
+.stat .s{font-size:var(--fs-caption);color:var(--slate);margin-top:3px}
+.up{color:var(--green)!important}.dn{color:var(--red)!important}
+
+/* sections: navy bar with gold top rule over a hairline panel */
+section{background:var(--surface);border:1px solid var(--hair);border-top:0}
+.bar{background:var(--navy-mid);border-top:2px solid var(--gold);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:baseline;margin:0 -1px}
+.bar h2{font:700 var(--fs-small)/1.3 var(--font);letter-spacing:.1em;text-transform:uppercase;margin:0;color:#fff}
+.bar span{font-size:var(--fs-caption);color:var(--bar-sub)}
+.in{padding:16px}
+
+/* strategist's view: internal cream panel, 1px gold border */
+.view{background:var(--gold-pale);border:1px solid var(--gold);padding:16px 18px;font-size:14px;line-height:1.62;color:var(--ink)}
+.view small{display:block;margin-top:10px;color:var(--slate);font-size:var(--fs-caption);letter-spacing:.02em}
+
+/* segmented control + tabs */
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:var(--radius-chip);overflow:hidden;margin-bottom:14px}
+.seg button{font:600 var(--fs-small) var(--font);padding:7px 14px;border:0;background:var(--surface);color:var(--slate);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--navy-mid);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{font:600 var(--fs-small) var(--font);padding:6px 12px;border:1px solid var(--rule);border-radius:var(--radius-chip);background:var(--surface);color:var(--slate);cursor:pointer}
+.tabs button:not([aria-selected="true"]):hover,.seg button:not([aria-pressed="true"]):hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--navy-mid);color:#fff;border-color:var(--navy-mid)}
+
+/* regime strip: contiguous hairline cells, internal tint scheme */
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--rule)}
+@media (max-width:760px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dim{border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -1px -1px 0;padding:11px 6px;text-align:center;cursor:pointer;background:var(--surface);color:var(--ink);font:inherit;min-width:0}
+.dim .n{font:700 var(--fs-caption)/1.3 var(--font);letter-spacing:.02em}
+.dim .t{font:700 var(--fs-caption)/1.3 var(--font);margin-top:5px;overflow-wrap:anywhere}
+.dim .b{font-size:var(--fs-caption);color:var(--slate);margin-top:3px;font-variant-numeric:tabular-nums}
+.dim.r{background:var(--red-pale)}.dim.r .t{color:var(--red)}
+.dim.a{background:var(--amber-pale)}.dim.a .t{color:var(--amber)}
+.dim.g{background:var(--green-pale)}.dim.g .t{color:var(--green)}
+.dim[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--navy-mid)}
+.flip{display:inline-block;font:700 var(--fs-micro) var(--font);letter-spacing:.04em;color:var(--red);border:1px solid var(--red);border-radius:2px;padding:0 4px;margin-left:4px}
+.detail{margin-top:12px;font-size:var(--fs-body);color:var(--slate);min-height:40px;border-left:2px solid var(--rule);padding-left:10px}
+.detail b{color:var(--ink)}
+
+/* gauges */
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px 28px}
+.gauge h3{font:600 var(--fs-body) var(--font);margin:0 0 2px;color:var(--ink)}
+.gauge .g2{font-size:var(--fs-small);color:var(--slate);font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--slate);font-family:var(--font)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule-soft)}
+.tl li:last-child{border-bottom:0}
+.tl .d{font:700 var(--fs-small) var(--font);color:var(--gold);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.tl .x{font-size:var(--fs-body)}
+.tl .src{font-size:var(--fs-caption);color:var(--silver);margin-top:2px}
+@media (max-width:560px){.tl li{grid-template-columns:1fr;gap:4px}}
+
+/* tables: navy header row, zebra rows */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-body);min-width:580px}
+th{background:var(--navy-mid);color:#fff;font:600 var(--fs-caption) var(--font);text-transform:uppercase;letter-spacing:var(--track-label);text-align:left;padding:7px 10px}
+td{padding:8px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+tr:nth-child(odd) td{background:var(--row-a)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{font:600 var(--fs-caption) var(--font);padding:2px 7px;border-radius:var(--radius-chip);white-space:nowrap}
+.pill.ok{background:var(--green-pale);color:var(--green)}.pill.no{background:var(--red-pale);color:var(--red)}.pill.amb{background:var(--amber-pale);color:var(--amber)}
+
+/* footnotes */
+.foot{font-size:var(--fs-small);color:var(--slate);line-height:1.62}
+.foot a{color:var(--navy-mid);text-underline-offset:2px}
+:root[data-theme="dark"] .foot a{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .foot a{color:var(--gold)}}
+.foot b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.m{transition:x .5s ease,width .5s ease}}
+</style>
+
+<div class="wrap">
+ <div class="mark">Event special · Mockup · Not engine output · Intraday shadow replay is not classification · Weights as archived 16 Dec, not revised</div>
+
+ <header class="mast">
+  <div>
+   <div class="wm">RegimeVector · E8 intraday special</div>
+   <h1>Chips lead a second-day rebound: the S&amp;P 500 jumps almost 3% but stays under its −2% line</h1>
+   <div class="sub">Control watch C-2026-12-17-4730e5 · F5 equity with cross-asset spillover (breadth, HY excess, 10Y breakeven) · ESCALATE by the operator</div>
+  </div>
+  <div class="meta" id="meta"></div>
+ </header>
+
+ <div class="stats" id="stats"></div>
+
+ <section>
+  <div class="bar"><h2>Strategist's view</h2><span>A-2 · internal · operator-approved</span></div>
+  <div class="in"><div class="view" id="view"></div></div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>Regime strip</h2><span>Select a dimension for its intraday input</span></div>
+  <div class="in">
+   <div class="seg" role="group" aria-label="Regime state shown">
+    <button id="bArch" aria-pressed="false">Archived 16 Dec close</button>
+    <button id="bShadow" aria-pressed="true">Shadow replay at snapshot</button>
+   </div>
+   <div class="strip" id="strip"></div>
+   <div class="detail" id="detail"></div>
+   <p class="foot" style="margin:8px 0 0">No row changes tag under replay. Market Structure stays <b>TECHNICAL_BREAKDOWN</b>, but its distance to the edge narrows sharply as the S&amp;P climbs toward the −2% line. Without the vendored engine the composite is not recomputed; the label reads <b>Stagflationary Pressure / Supply Easing</b> as archived. The constructed DXY sits above the kit's coded 100–104 band, so the Dollar row is not tagged. Policy cannot be read intraday.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>Band positions</h2><span>hollow = 16 Dec close · filled = snapshot · gold lines = coded edges</span></div>
+  <div class="in"><div class="gauges" id="gauges"></div></div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>Cross-asset tape</h2><span>session change vs feed prior close, %</span></div>
+  <div class="in">
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div id="xbars"></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>S&amp;P 500 path and the −2% line</h2><span>daily closes · dashed red = mid-session · gold = Market Structure edge</span></div>
+  <div class="in"><div id="path"></div>
+   <p class="foot" id="pathnote" style="margin:6px 0 0"></p></div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>Catalyst timeline</h2><span>public sources only (I12)</span></div>
+  <div class="in"><ol class="tl" id="tl"></ol></div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>What the close must confirm</h2><span>CP3 · live check against the snapshot</span></div>
+  <div class="in scroll"><table id="cp3"></table></div>
+ </section>
+
+ <section>
+  <div class="bar"><h2>Sources and governance</h2><span>findings logged, not patched</span></div>
+  <div class="in foot" id="foot"></div>
+ </section>
+</div>
+
+<script>
+const D = {"ts": {"eq": "12:48", "idx_eu": "12:00", "idx_jp": "01:45", "fx": "13:03"}, "date": "2026-12-17", "view": "The label holds as archived and no replay row changes tag. A second day of chip-led buying, with NVDA up about ten percent during Commerce Secretary Lutnick's Senate hearing on chip exports, lifts the S&P 500 2.9% to near its session high. It still sits 2.6% under its 200DMA, inside TECHNICAL_BREAKDOWN and about 0.6% from the −2% line. Equal-weight lags cap-weight by 1.4 points. Yields rise 7–9bp on ETF-implied reads after the ECB hike and a surprise BoE hold; the dollar eases.", "approved": "17 Dec 13:07 ET", "spx": 7174.1299, "spx_prev": 6974.0815, "spx_hi": 7174.1299, "spx_lo": 7055.4702, "vix": 20.57, "vix_prev": 23.77, "dma": 7368.78, "v": {"sv": -2.6416, "sv_lo": -4.2519, "fv_eq": 80.5947, "fv_lo": 80.2095, "fv_hi": 81.4184, "dxy_c": 106.1568, "dxy_c_prev": 106.5702, "dxy_eq": 106.1568, "hyx": 0.6052, "g4": -0.292, "rsp_spy": -1.3933, "vix_d": -3.2, "dd_high": 8.2513, "rk_bd": 0.3671, "sp_bd": 0.373, "ms_bd": 0.1069, "dx_bd": null}, "hist": [["10-27", 7722.6], ["10-28", 7743.98], ["10-29", 7720.39], ["10-30", 7580.07], ["11-02", 7541.4], ["11-03", 7568.92], ["11-04", 7688.62], ["11-05", 7353.73], ["11-06", 7376.86], ["11-09", 7549.94], ["11-10", 7520.93], ["11-11", 7619.38], ["11-12", 7592.4], ["11-13", 7561.67], ["11-16", 7416.59], ["11-17", 7340.53], ["11-18", 7323.63], ["11-19", 7175.83], ["11-20", 6910.39], ["11-23", 7237.17], ["11-24", 7201.09], ["11-25", 7182.78], ["11-27", 7297.49], ["11-30", 7344.73], ["12-01", 7404.2], ["12-02", 7401.26], ["12-03", 7405.98], ["12-04", 7297.07], ["12-07", 7222.54], ["12-08", 7257.08], ["12-09", 7258.07], ["12-10", 7046.57], ["12-11", 7066.17], ["12-14", 6984.58], ["12-15", 6893.46], ["12-16", 6974.08]], "groups": {"Sectors": [["Semiconductors", 7.02537648337922], ["Technology", 4.922064648013302], ["Cons. Discretionary", 1.7294626312538641], ["Industrials", 1.9922558081438835], ["Communication", 2.0496323529411775], ["Materials", 0.9073842302878665], ["Financials", 1.7961256347564403], ["Utilities", 1.096282173498575], ["Health Care", 0.6464783940115515], ["Real Estate", 0.8112431444241341], ["Cons. Staples", 0.12596899224806002], ["Energy", 2.4742087777583466]], "Megacaps": [["NVDA", 10.405094094743683], ["AVGO", 6.349118332039483], ["META", 4.561814990190438], ["MSFT", 4.348907149115533], ["AMZN", 3.903471972511885], ["GOOGL", 4.518796992481189], ["AAPL", 0.7104143062742985]], "Equities": [["Nasdaq Comp.", 3.750906454570657], ["S&P 500", 2.868455150689009], ["Dow Jones", 2.030680088370551], ["S&P 500 equal-wt", 1.5026799387442447], ["Russell 2000", 2.2453005337665477], ["S&P/TSX", 0.9649745030399393], ["Euro Stoxx 50", 1.7240615889111854], ["EM Equity", 2.748433303491482], ["Japan (EWJ)", 3.037930227113095], ["China large-cap", 0.9758518028448515]], "Rates & credit": [["UST 1-3Y (SHY)", -0.1719018404908068], ["UST 7-10Y (IEF)", -0.5937465954897081], ["UST 20Y+ (TLT)", -1.1391474767270982], ["TIPS", -0.2430423179565322], ["IG Credit", -0.19778099372890212], ["HY Credit", 0.19716088328076697], ["Regional banks", 1.7178724810043011]], "Commodities & FX": [["Gold (GLD)", 1.241457518875544], ["Silver (SLV)", 2.448366013071901], ["Copper (CPER)", 2.8751974723538742], ["WTI (USO)", 2.773160042315248], ["Brent (BNO)", 2.640845070422526], ["Nat gas (UNG)", -6.642595978062149], ["USD (UUP)", -0.3603278688524614], ["EUR vs USD", 0.4171564942001105], ["JPY vs USD", 0.42472153897364917], ["GBP vs USD", 0.0962007323281], ["CHF vs USD", 0.5509097337750624], ["CAD vs USD", 0.2299365572587697], ["AUD vs USD", 0.7765811286372548], ["SEK vs USD", 0.9193299003099953], ["CNH vs USD", 0.08691857985374529], ["Bitcoin", 5.136436354013352]]}, "shadow": [{"name": "Risk Sentiment", "atag": "RISK_TRANSITIONAL", "abd": 0.176, "acol": "a", "tag": "RISK_TRANSITIONAL", "col": "a", "bd": 0.36714285714285716, "note": "VIX 20.57 (high 22.76); bands 18 / 25 / 35", "flip": false}, {"name": "Supply Shock", "atag": "EASING", "abd": 0.228, "acol": "a", "tag": "EASING", "col": "a", "bd": 0.3729808070122412, "note": "fv-equiv ≈ 80.59 (USO +2.77%); session 80.2–81.4; bands 75 / 90 / 110", "flip": false}, {"name": "Inflation Regime", "atag": "STAGFLATIONARY_PRESSURE", "abd": 0.2, "acol": "r", "tag": "STAGFLATIONARY_PRESSURE", "col": "r", "bd": 0.2, "note": "monthly inputs — unchanged intraday; TIP-implied real 10Y ≈ +4bp against IEF ≈ +8bp puts the move mostly in breakevens", "flip": false}, {"name": "Policy Stance", "atag": "HAWKISH_TILT", "abd": 1.0, "acol": "r", "tag": "HAWKISH_TILT", "col": "r", "bd": 1.0, "note": "not readable intraday; ECB +25bp to a 2.75% deposit rate, BoE held at 4% on a 5–4 vote (CNBC, Axios); ETF-implied 2Y ≈ +9bp", "flip": false}, {"name": "Growth Signal", "atag": "BIFURCATED", "abd": 0.0, "acol": "a", "tag": "BIFURCATED", "col": "a", "bd": 0.0, "note": "monthly inputs — unchanged intraday; row archived at bd 0.000", "flip": false}, {"name": "Dollar Regime", "atag": "USD_STRONG", "abd": 0.43, "acol": "a", "tag": "outside coded bands", "col": "a", "bd": null, "note": "DXY constructed (ICE weights, EODHD pairs) 106.16 vs 106.57 prior close; bands 100 / 104", "flip": false}, {"name": "Market Structure", "atag": "TECHNICAL_BREAKDOWN", "abd": 0.44, "acol": "r", "tag": "TECHNICAL_BREAKDOWN", "col": "r", "bd": 0.10692520788154036, "note": "SPX 7,174 = -2.64% vs 200DMA 7,369; bands −8 / −2 / +2 / +8", "flip": false}], "nvda_prev": 123.28, "iy2": 9.05, "iy10": 8.36, "nikkei": 2.99, "gauges": [{"name": "Risk Sentiment", "unit": "VIX", "prev": 23.77, "now": 20.57, "edges": [18, 25, 35], "min": 10, "max": 45, "labels": ["ON", "TRANSITIONAL", "OFF", "ACUTE"]}, {"name": "Market Structure", "unit": "% vs 200DMA", "prev": -5.356, "now": -2.642, "edges": [-8, -2, 2, 8], "min": -10, "max": 10, "labels": ["", "BREAKDOWN", "NEUTRAL", "ADVANCE", ""]}, {"name": "Dollar Regime", "unit": "DXY (constructed)", "prev": 106.57, "now": 106.16, "edges": [100, 104], "min": 98, "max": 108, "labels": ["", "USD_FIRM", "STRONG (not coded)"]}, {"name": "Supply Shock", "unit": "WTI fv-equiv $", "prev": 78.42, "now": 80.59, "edges": [75, 90, 110], "min": 70, "max": 115, "labels": ["", "EASING", "PERSISTENT", ""]}]};
+const $ = id => document.getElementById(id);
+const sg = (x,d=2)=> (x>=0?"+":"−")+Math.abs(x).toFixed(d);
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+$("meta").innerHTML = `Thu 17 Dec 2026<br>Equities ${D.ts.eq} ET · FX ${D.ts.fx} ET · EODHD delayed<br>Archive n=145 · last edition 16 Dec (Day 235)`;
+const g = (grp,name)=>D.groups[grp].find(r=>r[0]===name)[1];
+const stats=[
+ ["S&P 500",g("Equities","S&P 500"),"%",`${sg(D.v.sv)}% vs 200DMA · −2% line ${Math.round(D.dma*0.98).toLocaleString()}`],
+ ["Nvidia",g("Megacaps","NVDA"),"%",`SMH ${sg(g("Sectors","Semiconductors"))}% · second session of the chip rebound`],
+ ["Breadth (RSP − SPY)",D.v.rsp_spy,"pp","equal-weight lags · F5 fire 1.109"],
+ ["10Y (ETF-implied)",D.iy10,"bp",`2Y ${sg(D.iy2,1)} bp · breakeven ≥ p90`],
+ ["VIX",D.vix,"lvl",`${sg(D.v.vix_d)} pts from ${D.vix_prev.toFixed(2)} · RISK_ON edge 18`]];
+$("stats").innerHTML = stats.map(([l,v,u,s])=>`<div class="stat"><div class="l">${l}</div><div class="v ${u==="lvl"?"":(v>=0?"up":"dn")}">${u==="lvl"?v.toFixed(2):(u==="bp"?sg(v,1)+" bp":sg(v)+(u==="%"?"%":" pp"))}</div><div class="s">${s}</div></div>`).join("");
+$("view").innerHTML = D.view + `<small>Approved by the operator, ${D.approved}. No trade, level or odds language (A-2, I11).</small>`;
+
+// regime strip
+let mode="shadow", sel="Market Structure";
+function strip(){
+ $("strip").innerHTML = D.shadow.map(d=>{
+  const t = mode==="arch"? d.atag : d.tag, c = mode==="arch"? d.acol : d.col, bd = mode==="arch"? d.abd : d.bd;
+  return `<button class="dim ${c}" aria-pressed="${d.name===sel}" data-n="${d.name}"><div class="n">${d.name}</div><div class="t">${t}${mode==="shadow"&&d.flip?'<span class="flip">FLIP</span>':""}</div><div class="b">bd ${bd==null?"n/r":bd.toFixed(3)}</div></button>`}).join("");
+ const d=D.shadow.find(x=>x.name===sel);
+ $("detail").innerHTML = `<b>${d.name}.</b> Archived ${d.atag} (bd ${d.abd.toFixed(3)}) → replay ${d.tag} (bd ${d.bd==null?"n/r":d.bd.toFixed(3)}). Input: ${d.note}.`;
+ document.querySelectorAll(".dim").forEach(b=>b.onclick=()=>{sel=b.dataset.n;strip()});
+}
+$("bArch").onclick=()=>{mode="arch";$("bArch").setAttribute("aria-pressed","true");$("bShadow").setAttribute("aria-pressed","false");strip()};
+$("bShadow").onclick=()=>{mode="shadow";$("bShadow").setAttribute("aria-pressed","true");$("bArch").setAttribute("aria-pressed","false");strip()};
+strip();
+
+// gauges
+function gauge(G){
+ const W=420,H=86,L=14,R=406,x=v=>L+(Math.min(Math.max(v,G.min),G.max)-G.min)/(G.max-G.min)*(R-L);
+ const box=document.createElement("div");box.className="gauge";
+ box.innerHTML=`<h3>${G.name}</h3><div class="g2">${G.unit}: ${G.prev} → <b>${G.now}</b></div>`;
+ const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${G.name}: ${G.prev} to ${G.now}`},box);
+ el("rect",{x:L,y:34,width:R-L,height:8,rx:4,fill:css("--rule-soft")},s);
+ const bounds=[G.min,...G.edges,G.max];
+ for(let i=0;i<bounds.length-1;i++){const lab=G.labels[i];if(!lab)continue;const cx=(x(bounds[i])+x(bounds[i+1]))/2;const t=el("text",{x:cx,y:62,"text-anchor":"middle","font-size":11},s);t.textContent=lab}
+ G.edges.forEach(e=>{el("line",{x1:x(e),x2:x(e),y1:28,y2:48,stroke:css("--gold"),"stroke-width":2},s);const t=el("text",{x:x(e),y:76,"text-anchor":"middle","font-size":10},s);t.textContent=e});
+ el("line",{x1:x(G.prev),x2:x(G.now),y1:38,y2:38,stroke:css("--navy-mid"),"stroke-width":3},s);
+ el("circle",{cx:x(G.prev),cy:38,r:6,fill:css("--panel"),stroke:css("--ink"),"stroke-width":1.6},s);
+ el("circle",{cx:x(G.now),cy:38,r:7,fill:css("--navy-mid"),stroke:css("--surface"),"stroke-width":1.5},s);
+ const t=el("text",{x:x(G.now),y:20,"text-anchor":"middle","font-size":11,"font-weight":600},s);t.style.fill=css("--ink");t.textContent=G.now;
+ return box;
+}
+function gauges(){$("gauges").innerHTML="";D.gauges.forEach(G=>$("gauges").appendChild(gauge(G)))}
+
+// cross-asset
+const groups=Object.keys(D.groups); let grp="Sectors";
+function tabs(){$("tabs").innerHTML=groups.map(k=>`<button role="tab" aria-selected="${k===grp}" data-g="${k}">${k}</button>`).join("");document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{grp=b.dataset.g;tabs();xbars()})}
+function xbars(){
+ const rows=[...D.groups[grp]].sort((a,b)=>b[1]-a[1]);const rh=28,W=1000,LW=190,H=rows.length*rh+16;
+ const lo=Math.min(0,...rows.map(r=>r[1])),hi=Math.max(0,...rows.map(r=>r[1]));
+ const pad=(hi-lo)*0.18||1, x=v=>LW+(v-(lo-pad))/((hi+pad)-(lo-pad))*(W-LW-10);
+ const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`${grp} session changes`});
+ el("line",{x1:x(0),x2:x(0),y1:0,y2:H-18,stroke:css("--muted"),"stroke-width":1},s);
+ rows.forEach((r,i)=>{const y=i*rh+4;const lab=el("text",{x:LW-8,y:y+15,"text-anchor":"end","font-size":13},s);lab.textContent=r[0];
+  const a=x(Math.min(0,r[1])),b=x(Math.max(0,r[1]));el("rect",{class:"m",x:a,y:y+4,width:Math.max(1,b-a),height:rh-11,fill:r[1]>=0?css("--up"):css("--dn")},s);
+  const v=el("text",{x:r[1]>=0?b+5:a-5,y:y+14,"text-anchor":r[1]>=0?"start":"end","font-size":12.5,"font-weight":600},s);v.style.fill=css("--ink");v.textContent=sg(r[1])});
+ $("xbars").innerHTML="";$("xbars").appendChild(s);
+}
+
+// spx path
+function path(){
+ const H0=D.hist, n=H0.length, W=900,H=230,L=52,R=860,T=14,B=196;
+ const ys=[...H0.map(h=>h[1]),D.spx,D.spx_lo,D.dma,D.dma*0.98]; const lo=Math.min(...ys)-40, hi=Math.max(...ys)+40;
+ const x=i=>L+i/(n)*(R-L), y=v=>T+(hi-v)/(hi-lo)*(B-T);
+ const s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"S&P 500 daily closes with 200-day average and the −2% edge"});
+ [6800,7000,7200,7400,7600,7800].forEach(v=>{if(v<lo||v>hi)return;el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:css("--hair")},s);const t=el("text",{x:L-6,y:y(v)+4,"text-anchor":"end","font-size":11},s);t.textContent=v.toLocaleString()});
+ el("line",{x1:L,x2:R,y1:y(D.dma),y2:y(D.dma),stroke:css("--faint"),"stroke-dasharray":"5 4"},s);
+ let t=el("text",{x:L+4,y:y(D.dma)-5,"font-size":11},s);t.textContent=`200DMA ${Math.round(D.dma).toLocaleString()}`;
+ el("line",{x1:L,x2:R,y1:y(D.dma*0.98),y2:y(D.dma*0.98),stroke:css("--gold"),"stroke-width":1.5},s);
+ t=el("text",{x:L+4,y:y(D.dma*0.98)+14,"font-size":11},s);t.textContent=`−2% edge ${Math.round(D.dma*0.98).toLocaleString()}`;
+ el("polyline",{points:H0.map((h,i)=>`${x(i)},${y(h[1])}`).join(" "),fill:"none",stroke:css("--navy-mid"),"stroke-width":2.2},s);
+ el("line",{x1:x(n-1),y1:y(H0[n-1][1]),x2:x(n),y2:y(D.spx),stroke:css("--dn"),"stroke-width":2,"stroke-dasharray":"4 3"},s);
+ el("line",{x1:x(n),x2:x(n),y1:y(D.spx_hi),y2:y(D.spx_lo),stroke:css("--dn"),"stroke-width":1,opacity:.6},s);
+ el("circle",{cx:x(n),cy:y(D.spx),r:4.5,fill:css("--dn")},s);
+ t=el("text",{x:x(n)-10,y:y(D.spx)+(D.spx<D.dma?18:-12),"text-anchor":"end","font-size":11.5,"font-weight":600},s);t.style.fill=css("--dn");t.textContent=`${D.ts.eq} ET ${D.spx.toLocaleString(undefined,{maximumFractionDigits:0})}`;
+ [0,9,18,27].forEach(i=>{if(i>=n)return;const tt=el("text",{x:x(i),y:B+18,"text-anchor":"middle","font-size":11},s);tt.textContent=H0[i][0]});
+ const tt=el("text",{x:x(n),y:B+18,"text-anchor":"middle","font-size":11},s);tt.textContent=D.date.slice(5);
+ $("path").innerHTML="";$("path").appendChild(s);
+ $("pathnote").innerHTML=`Snapshot ${D.spx.toFixed(0)} is ${sg(D.v.sv)}% vs the 200DMA; session range ${D.spx_lo.toFixed(0)}–${D.spx_hi.toFixed(0)} (low ${sg(D.v.sv_lo)}%). The vertical red tick is today's range: the whole session has traded below the −2% edge, and the snapshot sits near the session high, about ${(D.dma*0.98/D.spx*100-100).toFixed(1)}% under the line.`;
+}
+
+// timeline
+const TL=[
+ ["16 Dec, close","S&P 500 +1.17% to 6,974.07, led by semiconductors, after media reports that the US president told China's president the US was willing to export more chips to China. The archive holds Stagflationary Pressure / Supply Easing with Market Structure at TECHNICAL_BREAKDOWN (bd 0.440).","Reuters via FMT · archive n=145"],
+ ["17 Dec, Tokyo",`Nikkei 225 closes ${sg(D.nikkei)}%, ahead of the Bank of Japan decision on Friday.`,"EODHD · HNGN"],
+ ["17 Dec, 07:00 ET","The Bank of England holds Bank Rate at 4% on a 5–4 vote, against expectations; Governor Bailey says a February rise is possible.","CNBC · Axios"],
+ ["17 Dec, 08:15 ET","The ECB raises its three key rates by 25bp, taking the deposit rate to 2.75%, its third hike of 2026, citing a more persistent energy shock. The euro rises 0.3% to $1.0697 after the decision.","CNBC · Euronews"],
+ ["17 Dec, 10:00 ET","Chip stocks extend their rebound into a second session while senators question Commerce Secretary Howard Lutnick on US technology reaching China. Nvidia leads the S&P 500 higher.","Reuters via Kitco · AP via BNN Bloomberg"],
+ ["17 Dec, 11:35 ET","S&P 500 +2.64% to 7,158 and Nasdaq +3.50%; the 10-year Treasury yield is up 8bp to 4.98%. Micron reports after the close.","Motley Fool · Yahoo Finance"],
+ [`17 Dec, ${D.ts.eq} ET`,`Snapshot: S&P 500 ${sg(g("Equities","S&P 500"))}%, Nvidia ${sg(g("Megacaps","NVDA"))}%, RSP − SPY ${sg(D.v.rsp_spy)} pp, VIX ${D.vix.toFixed(2)}. Control watch C-2026-12-17-4730e5 (12:34 ET) lit equity+x; operator ESCALATE.`,"EODHD · ledger #31–32"]];
+$("tl").innerHTML=TL.map(([d,x,src])=>`<li><div class="d">${d}</div><div><div class="x">${x}</div><div class="src">${src}</div></div></li>`).join("");
+
+// CP3
+const CP=[
+ ["S&P 500 vs −2% line",`${D.spx.toFixed(0)} (${sg(D.v.sv)}%)`,`close ≥ ${Math.round(D.dma*0.98).toLocaleString()}`,D.spx>=D.dma*0.98,"Market Structure: TECHNICAL_BREAKDOWN or NEUTRAL"],
+ ["Breadth (RSP − SPY)",`${sg(D.v.rsp_spy)} pp`,"official closes","na","Does the F5 breadth fire (1.109) hold"],
+ ["VIX vs 18",D.vix.toFixed(2),"Cboe 4:15 settle",D.vix<18,"Risk: RISK_TRANSITIONAL or RISK_ON"],
+ ["UST 2Y / 10Y",`${sg(D.iy2,1)} / ${sg(D.iy10,1)} bp (ETF-implied)`,"Treasury par close vs 4.71 / 4.90","na","Size of the rise after the ECB and BoE"],
+ ["NVDA / SMH",sg(g("Megacaps","NVDA"))+"% / "+sg(g("Sectors","Semiconductors"))+"%","close ÷ snapshot","na","Move persistence; Micron after the close"]];
+$("cp3").innerHTML=`<tr><th>Leg</th><th>Snapshot</th><th>Canonical test</th><th>At snapshot</th><th>Why it matters</th></tr>`+CP.map(([a,b,c,ok,e])=>`<tr><td>${a}</td><td class="n">${b}</td><td>${c}</td><td>${ok==="na"?'<span class="pill amb">at close</span>':(ok?'<span class="pill ok">inside</span>':'<span class="pill no">outside</span>')}</td><td>${e}</td></tr>`).join("");
+
+$("foot").innerHTML=`<p style="margin:0 0 8px">Sources: <a href="https://www.kitco.com/news/off-the-wire/2026-12-17/sp-500-nasdaq-jump-2-chips-extend-rally-lutnick-testimony-focus" target="_blank" rel="noopener">Reuters via Kitco</a> · <a href="https://www.freemalaysiatoday.com/category/business/2026/12/17/us-stocks-rally-powered-by-tech-shares" target="_blank" rel="noopener">Reuters via FMT</a> · <a href="https://www.bnnbloomberg.ca/markets/2026/12/17/us-futures-poised-to-extend-rally-after-wall-street-posts-its-best-day-in-weeks/" target="_blank" rel="noopener">AP via BNN Bloomberg</a> · <a href="https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-midday-dec-17-markets-rally-as-tech-megacaps-rebound-on-chip-optimism/" target="_blank" rel="noopener">Motley Fool</a> · <a href="https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html" target="_blank" rel="noopener">Yahoo Finance</a> · <a href="https://www.cnbc.com/2026/12/17/boe-ecb-fed-interest-rates.html" target="_blank" rel="noopener">CNBC</a> · <a href="https://www.axios.com/2026/12/17/fed-ecb-boe-rates-lagarde-bailey" target="_blank" rel="noopener">Axios</a> · <a href="https://euronews.com/2026/12/17/lagarde-defends-ecb-rate-hike-but-warns-of-cloud-of-uncertainty" target="_blank" rel="noopener">Euronews</a> · market data EODHD (delayed 15–20 min), Treasury par and real curves via EODHD.</p>
+<p style="margin:0 0 8px">Intraday figures differ by source and time. The cash 10Y is reported up 8bp at 4.98% late morning; IEF implies about ${sg(D.iy10,1)}bp. Size is owed at the official close. Market-pricing figures for the BoE decision cited by some outlets are not reproduced here.</p>
+<p style="margin:0 0 8px">Findings: the control-watch fire at 12:34 ET rests on the S&amp;P at fire (+2.79% vs 2.0) and breadth at fire (RSP − SPY −1.36 vs 1.109), confirmed by HY excess (+0.59 ≥ p90) and the ETF-implied 10Y breakeven (+4.6bp ≥ p90). On a BoE and ECB decision day neither GBPUSD nor EURUSD reached p90, so F2 stayed quiet. No shadow-replay row changes tag; the composite is not recomputed and nothing is written. The constructed DXY sits above the kit's coded band; no tag is inferred. BOUNDARY not evaluated (no vendored engine).</p>
+<p style="margin:0">Governance: never classifies, never writes the archive, weights, flags or declarations. Companion to the 4-page Mid-Day Macro Orientation Note under EV-FMT-1.2. Ledger: #31 CTL_FIRE, #32 ADJUDICATION, #33 TRIGGER.</p>`;
+
+function all(){gauges();tabs();xbars();path()}
+all();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script>

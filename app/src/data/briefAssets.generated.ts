@@ -35,6 +35,8 @@ export const BRIEF_ASSETS: Record<string, number> = {
   "brief-2026-11-24.pdf": require('../../assets/briefs/brief-2026-11-24.pdf'),
   "client-brief-2026-11-23.pdf": require('../../assets/briefs/client-brief-2026-11-23.pdf'),
   "brief-2026-11-23.pdf": require('../../assets/briefs/brief-2026-11-23.pdf'),
+  "e8-chip-rebound-special.html": require('../../assets/briefs/e8-chip-rebound-special.html'),
+  "midday-2026-12-17.pdf": require('../../assets/briefs/midday-2026-12-17.pdf'),
   "e6-ai-revenue-scare-special.html": require('../../assets/briefs/e6-ai-revenue-scare-special.html'),
   "midday-2026-12-04.pdf": require('../../assets/briefs/midday-2026-12-04.pdf'),
   "midday-2026-11-24.pdf": require('../../assets/briefs/midday-2026-11-24.pdf'),
