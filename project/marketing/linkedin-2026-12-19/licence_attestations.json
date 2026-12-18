@@ -1,0 +1,17 @@
+{
+ "use_context": {
+  "context": "non_commercial",
+  "by": "Lucas",
+  "date": "2026-12-13",
+  "statement": "RegimeVector LinkedIn posting is simple, non-revenue-generating research commentary.",
+  "conditions": [
+   "no revenue from the posts or from RegimeVector content they point to",
+   "no paid tier, pricing, subscription, sign-up or lead-generation link on the cards or in the post",
+   "no sponsorship or paid placement",
+   "credit every data provider as the registry says; no implied endorsement by any provider"
+  ],
+  "lapses_when": "RegimeVector charges for any product, the post links to a paid offering, or the content is reused in a client or employer deliverable. Re-run every open post under 'commercial' then."
+ },
+ "permissions": [],
+ "acknowledgements": []
+}

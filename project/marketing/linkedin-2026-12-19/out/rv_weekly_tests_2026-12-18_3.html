@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Inter; src: local('Inter'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; background: #f2f5f8; font-family: Inter, sans-serif; color: #0b0f1a; -webkit-font-smoothing: antialiased; }
+.card { width: 1080px; height: 1350px; display: flex; flex-direction: column; border-top: 6px solid #bc9330; overflow: hidden; }
+.mast { background: #0c1829; padding: 44px 60px 38px; color: #fff; }
+.kick { color: #bc9330; font-size: 21px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.kick .pg { color: #8fa2b8; }
+h1 { font-size: 55px; line-height: 1.06; font-weight: 700; letter-spacing: -0.02em; margin-top: 22px; }
+.sub { color: #c3ccd8; font-size: 22px; margin-top: 18px; line-height: 1.35; }
+.body { padding: 36px 60px 0; display: flex; flex-direction: column; gap: 24px; flex: 1; min-height: 0; }
+.trans { display: flex; align-items: flex-end; gap: 22px; }
+.trans .lab { font-size: 17px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #3a4d61; margin-bottom: 8px; }
+.trans .old { font-size: 26px; font-weight: 700; color: #7a8fa3; text-decoration: line-through; text-decoration-thickness: 2px; }
+.trans .new { font-size: 26px; font-weight: 700; color: #0b0f1a; }
+.trans .arrow { color: #bc9330; font-size: 38px; font-weight: 700; line-height: 1; padding-bottom: 2px; }
+table.state { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #d3dbe4; font-size: 22.5px; }
+table.state tr.hd td, table.state th { text-align: left; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #7a8fa3; padding: 15px 15px; background: #f3f5f8; border-bottom: 1px solid #d3dbe4; }
+table.state td { padding: 12px 15px; border-top: 1px solid #e3e9ef; color: #0b0f1a; }
+table.state td.rl { color: #3a4d61; padding-left: 15px; }
+table.state tr.hl td { background: #fbeeee; }
+table.state td.chg { color: #8b2020; font-weight: 700; }
+.tiles { display: grid; background: #ffffff; border: 1px solid #d3dbe4; }
+.tile { padding: 18px 13px 16px 13px; border-left: 1px solid #d3dbe4; } .tile:first-child { border-left: none; }
+.tl { font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7a8fa3; }
+.tv { font-size: 37px; font-weight: 800; color: #0b0f1a; margin-top: 8px; letter-spacing: -0.01em; white-space: nowrap; }
+.tv small { font-size: 20px; font-weight: 600; color: #3a4d61; }
+.tn { font-size: 15.5px; color: #3a4d61; margin-top: 6px; line-height: 1.32; }
+.callout { background: #f8f3e6; border-left: 6px solid #bc9330; padding: 22px 28px 20px; }
+.ct, .ct2 { font-size: 15.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6b4800; margin-bottom: 10px; }
+.callout p { font-size: 22px; line-height: 1.42; color: #0b0f1a; } .callout p + p { margin-top: 6px; } .callout b { font-weight: 700; }
+.bul { background: #ffffff; border: 1px solid #d3dbe4; padding: 20px 26px; }
+.bul ul { list-style: none; } .bul li { font-size: 20px; line-height: 1.38; padding: 7px 0 7px 22px; position: relative; border-top: 1px solid #e3e9ef; }
+.bul li:first-child { border-top: none; } .bul li::before { content: ""; position: absolute; left: 0; top: 18px; width: 9px; height: 9px; background: #bc9330; }
+.chart { background: #ffffff; border: 1px solid #d3dbe4; padding: 16px 0 12px 0; }
+.chart .ch { font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #7a8fa3; padding: 0 22px 4px; }
+.chart svg { display: block; margin: 0 auto; }
+.chart .cn { font-size: 14.5px; color: #3a4d61; padding: 4px 22px 0; line-height: 1.32; }
+.foot { margin-top: auto; padding: 22px 60px 30px; display: flex; justify-content: space-between; gap: 40px; font-size: 15.5px; color: #7a8fa3; line-height: 1.38; }
+.foot .dis { white-space: nowrap; }
+.draft { position: absolute; right: 0; top: 6px; background: #8b2020; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; padding: 6px 14px; text-transform: uppercase; }
+</style></head><body><div class="card" style="position:relative"><div class="draft">Draft · not cleared for publication</div>
+<div class="mast"><div class="kick"><span>RegimeVector · The week in markets · 14–18 Dec</span><span class="pg">3/4</span></div><h1>Stocks +3.3%, Brent +6.19%.<br>Two-year yields rose with both.</h1><div class="sub">5 sessions, 14–18 Dec · policy, data and prices in one place</div></div>
+<div class="body"><div class="tiles" style="grid-template-columns:repeat(4,1fr)"><div class="tile"><div class="tl">S&amp;P 500 · week</div><div class="tv">+3.3%</div><div class="tn">as reported by AP</div></div><div class="tile"><div class="tl">Nasdaq · week</div><div class="tv">+5.5%</div><div class="tn">as reported by AP</div></div><div class="tile"><div class="tl">Brent · week</div><div class="tv">+6.19%</div><div class="tn">February contract, as publicly reported</div></div><div class="tile"><div class="tl">WTI · week</div><div class="tv">+5.25%</div><div class="tn">as publicly reported</div></div></div><table class="state"><tr class="hd"><th></th><th>11 Dec</th><th>18 Dec</th><th>Week</th></tr><tr class="hl"><td class="rl">U.S. 2-year</td><td class="">4.74%</td><td class="">4.81%</td><td class="chg">+7bp</td></tr><tr class=""><td class="rl">U.S. 10-year</td><td class="">4.88%</td><td class="">4.98%</td><td class="">+10bp</td></tr><tr class=""><td class="rl">U.S. 30-year</td><td class="">5.26%</td><td class="">5.37%</td><td class="">+11bp</td></tr></table><div class="bul"><div class="ct2">Policy and data</div><ul><li>The ECB raised its deposit rate 25bp to 2.75% on 17 Dec, its third hike of 2026; the Bank of England held Bank Rate at 4% on a 5–4 vote (as reported).</li><li>US initial jobless claims fell to 181K in the week to 12 Dec, the lowest since 1969, with some state estimates flagged (Labor Department, as reported).</li><li>November PPI −0.1% on the month; core +0.4% (BLS, 15 Dec). Tanker attacks reached the Gulf of Oman, Fujairah and Basra.</li></ul></div><div class="callout"><div class="ct">In the classification</div><p>None of it moved the composite label, which rests on monthly inflation and payrolls: <b>Stagflationary Pressure / Supply Easing</b> for a seventh session. What moved were the margins on slide 2.</p></div></div>
+<div class="foot"><div>Data: U.S. Treasury (daily par yields); BLS; S&P Dow Jones Indices and Nasdaq weekly moves as reported by AP; ICE Brent and WTI settlements as publicly reported. Analysis: RegimeVector.</div><div class="dis">Not investment advice</div></div></div></body></html>
