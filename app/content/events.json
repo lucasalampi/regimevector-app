@@ -2,6 +2,102 @@
   "$comment": "Event feed, organised by client theme. Each alert: `theme` (id from `themes`), `date` (ISO), optional `links` (instrument keys shown as live chips), `type` (Event | Policy | Geo, a secondary label), `internal: true` hides it from Client. Themes with `internal: true` are hidden from Client. Mid-day notes come from research docs flagged `midday` and are only offered on the day they were published.",
   "alerts": [
     {
+      "id": "ad1",
+      "type": "Event",
+      "t": "Market Structure back to neutral",
+      "b": "S&P +1.46% to 7,301.33 lifts the index above the −2% line: Market Structure moves from Technical breakdown to Technical neutral (0.208), 1.17% below the 200-day. Its best three-day run since April 2025. The label holds for a seventh session.",
+      "theme": "equity",
+      "date": "2026-12-18",
+      "links": [
+        "x_spx200",
+        "spx"
+      ]
+    },
+    {
+      "id": "ad2",
+      "type": "Event",
+      "t": "Positioning week resolves 1 of 3",
+      "b": "Week ending 11 Dec: supply normalising falsified (Easing on 18 Dec), breakdown-holds falsified (Neutral on 18 Dec), front end above 4.65 confirmed on all five editions. The new book (to 24 Dec) tests the trend reclaim, the two-year above 4.70 and the supply band.",
+      "theme": "equity",
+      "date": "2026-12-18",
+      "links": [
+        "x_spx200",
+        "usy2",
+        "wti"
+      ]
+    },
+    {
+      "id": "ad3",
+      "type": "Event",
+      "t": "VIX 17.39; Risk still transitional",
+      "b": "Volatility −14.7%, below 18, but Risk stays transitional (boundary 0.087) with the index under its 200-day. Equal-weight −30bp; breadth 406 up / 97 down across all 503 members. Micron −6.2%, NVDA +2.5%.",
+      "theme": "equity",
+      "date": "2026-12-18",
+      "links": [
+        "vix",
+        "x_rspspx"
+      ]
+    },
+    {
+      "id": "ad4",
+      "type": "Event",
+      "t": "Oil keeps its biggest weekly gain in two months",
+      "b": "January WTI 81.25 (−0.26), February Brent 90.02 (+0.36); on the week WTI +5.25%, Brent +6.19%. Reference 81.31: Supply stays EASING (0.421), $6.31 above $75 and $8.69 below $90. Kpler names the Mulberry as the third tanker hit at Fujairah on 16 Dec.",
+      "theme": "energy",
+      "date": "2026-12-18",
+      "links": [
+        "wti",
+        "brent"
+      ]
+    },
+    {
+      "id": "ad5",
+      "type": "Policy",
+      "t": "Yields flat; January hike ~85%",
+      "b": "2Y 4.81, 10Y 4.98 (−1bp), 30Y 5.37 (−1bp). The 27 Jan meeting is priced about 85% for a hike (CME FedWatch, Investing.com ~84%). Williams, Hammack and Goolsbee pointed to more increases (information only). PCE on Wednesday.",
+      "theme": "policy",
+      "date": "2026-12-18",
+      "links": [
+        "usy2",
+        "fed_hike_prob_dec"
+      ]
+    },
+    {
+      "id": "ad6",
+      "type": "Event",
+      "t": "High-yield spreads 18bp tighter",
+      "b": "HY OAS 3.71% as of 17 Dec (+24bp over 20 sessions); IG 0.99%. Credit NORMAL/STABLE, confirmation MIXED; funding CALM (SOFR 4.17, IORB 4.15).",
+      "theme": "credit",
+      "date": "2026-12-18",
+      "links": [
+        "credit_hy_oas"
+      ]
+    },
+    {
+      "id": "ad7",
+      "type": "Event",
+      "t": "Dollar index 106.44; gold −1.6%",
+      "b": "+0.37% on the day; Dollar Regime stays USD strong (boundary 0.407). EURUSD 1.0685, USD/CAD 1.4420. Gold 3,655. Canada's 17 and 18 Dec bond rows are not yet posted.",
+      "theme": "fx",
+      "date": "2026-12-18",
+      "links": [
+        "dxy",
+        "gold"
+      ]
+    },
+    {
+      "id": "ad8",
+      "type": "Event",
+      "t": "200-day steps on SPY's dividend; amendment proposed",
+      "b": "SPY went ex-dividend (2.3365). The ratified method uses unadjusted closes: the 200-day steps from 7,361.88 to 7,387.42 (+25.5). Dividend-adjusted it would be 7,363.54 (−0.84% vs −1.17%); the tag is Neutral either way. Amendment proposed to adjust the SPY window for distributions; the field stays on the ratified method pending the operator. Record 192/7/6/0 (+1 repeat). Quiet 0/10.",
+      "internal": true,
+      "theme": "ops",
+      "date": "2026-12-18",
+      "links": [
+        "x_spx200"
+      ]
+    },
+    {
       "id": "ac1",
       "type": "Event",
       "t": "S&P +3.19%; Market Structure 0.042 from its edge",

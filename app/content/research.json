@@ -7,16 +7,37 @@
     "Special": "Special and single-name research"
   },
   "latest": [
-    "d36",
+    "d38",
     "x15",
     "e7",
     "x10",
-    "x13",
+    "x17",
     "x9",
     "xa3",
     "x1"
   ],
   "docs": [
+    {
+      "id": "d38",
+      "kind": "Daily",
+      "title": "Client Brief: Stagflationary Pressure / Supply Easing",
+      "code": "Day 237 · Ed 147",
+      "date": "18 Dec 2026",
+      "pages": "Client surface · prototype",
+      "daily": true,
+      "file": "client-brief-2026-12-18.pdf"
+    },
+    {
+      "id": "d39",
+      "kind": "Daily",
+      "title": "Operating-State Brief",
+      "code": "Day 237 · Ed 147",
+      "date": "18 Dec 2026",
+      "pages": "Internal surface",
+      "daily": true,
+      "internal": true,
+      "file": "brief-2026-12-18.pdf"
+    },
     {
       "id": "d36",
       "kind": "Daily",
@@ -24,7 +45,7 @@
       "code": "Day 236 · Ed 146",
       "date": "17 Dec 2026",
       "pages": "Client surface · prototype",
-      "daily": true,
+      "daily": false,
       "file": "client-brief-2026-12-17.pdf"
     },
     {
@@ -34,7 +55,7 @@
       "code": "Day 236 · Ed 146",
       "date": "17 Dec 2026",
       "pages": "Internal surface",
-      "daily": true,
+      "daily": false,
       "internal": true,
       "file": "brief-2026-12-17.pdf"
     },
@@ -507,6 +528,25 @@
       "date": "24 Nov 2026",
       "pages": "One page",
       "file": "fx-e1.pdf"
+    },
+    {
+      "id": "x17",
+      "kind": "Executive",
+      "title": "Positioning Intelligence Executive Brief",
+      "code": "PB-XB-1.0",
+      "date": "18 Dec 2026",
+      "pages": "One page",
+      "file": "positioning-2026-12-18.pdf"
+    },
+    {
+      "id": "x18",
+      "kind": "Executive",
+      "title": "Weekly Positioning Research Sidecar",
+      "code": "PB-1.0",
+      "date": "18 Dec 2026",
+      "pages": "Internal draft",
+      "internal": true,
+      "file": "positioning-sidecar-2026-12-18.pdf"
     },
     {
       "id": "x13",

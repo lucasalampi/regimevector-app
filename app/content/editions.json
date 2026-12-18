@@ -293,5 +293,22 @@
       "Policy Stance": "Next-meeting hike 80% / cut 0% (27 Jan)",
       "Dollar Regime": "DXY 106.1 (−0.53% d/d)"
     }
+  },
+  "2026-12-18": {
+    "drivers": [
+      {
+        "t": "Third strong session; Market Structure back to neutral",
+        "b": "S&P +1.46% to 7,301.33, its best three days since April 2025, now 1.17% below its 200-day and above the −2% line: Market Structure moves from Technical breakdown to Technical neutral (0.208). VIX 17.39 (−14.7%), but Risk stays transitional (0.087). Equal-weight −30bp; breadth 406 up / 97 down."
+      },
+      {
+        "t": "Oil holds its weekly gain; January hike ~85%",
+        "b": "January WTI 81.25, February Brent 90.02; on the week WTI +5.25%, Brent +6.19%. Reference 81.31, $6.31 above $75. 2Y 4.81, 10Y 4.98; 27 Jan hike ~85%. Week: S&P +3.3%, Nasdaq +5.5%."
+      }
+    ],
+    "internalStatus": "HY-1.0 LIVE · HY gate 100/100 PASS · pre-publication gate 17/17 · FR-1.0 rolling policy basis (I19 blocking, 48/48) · revision #29 in force (10/20/60/10 key order) · checkpoint #30 on/after 21 Dec · record 192/7/6/0 (+1 repeat) · ADR-MS-001 amendment PROPOSED (SPY ex-dividend: 200-day 7,387.42 unadjusted vs 7,363.54 adjusted; same tag) · base reconfirmation and K4 await ratification · positioning week ending 18 Dec resolved 1/3 · quiet 0/10.",
+    "dimData": {
+      "Policy Stance": "Next-meeting hike 85% / cut 0% (27 Jan)",
+      "Dollar Regime": "DXY 106.4 (+0.37% d/d)"
+    }
   }
 }
