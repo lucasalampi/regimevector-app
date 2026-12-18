@@ -1,4 +1,30 @@
-# LinkedIn: weekly test resolution, week ending 18 Dec 2026 (v3, low-risk)
+# LinkedIn: weekly test resolution, week ending 18 Dec 2026
+
+**To post: `card.png`, a single image like last week, with the single-card caption below.** The 3-slide carousel further down is the alternative.
+
+## Single card: `card.png` (spec `rv_weekly_card_2026-12-18.json`; calibration QC 22 pass, 0 fail; licence QC PASS)
+
+Caption (1005 characters), paste as is:
+
+Three pre-registered tests. One held. Both misses came on the final day.
+
+On 11 Dec the framework set pass/fail rules for the 14–18 Dec closes:
+• Oil supply "normalising" by 18 Dec: falsified. It came close to the line on Tuesday, then tanker attacks reversed it.
+• Market Structure still in "breakdown" on 18 Dec: falsified. It held for four closes and flipped on the fifth, after a chip-led rally.
+• Two-year yield above 4.65% every day: confirmed. Low 4.67%.
+
+The label, Stagflationary Pressure / Supply Easing, held for a seventh session: it rests on monthly inflation and payrolls, and neither printed.
+
+Next read, 24 Dec: trend above its line, two-year above 4.70%, oil supply easing. Any single miss falsifies its test.
+
+Research on macro regime classification; not a forecast or investment advice.
+Data: U.S. Treasury; ICE Brent as publicly reported; S&P Dow Jones Indices per AP. Analysis: RegimeVector. Independent research; not affiliated with or endorsed by any data provider.
+
+#Macro #Markets
+
+---
+
+# Carousel version (v3, low-risk)
 
 **Status:** cleared by the operator on 18 Dec ("I am going to post something today"). The cards render without the draft band.
 

@@ -1,0 +1,146 @@
+{
+ "summary": {
+  "PASS": 22,
+  "WARN": 0,
+  "FAIL": 0
+ },
+ "results": [
+  {
+   "check": "banned: probability language",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: advice / trade language",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: forecast verbs",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: valuation verdicts",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: causal verbs",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: hype",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: engagement bait",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: archive tag strings",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "banned: desk attribution",
+   "status": "PASS",
+   "detail": "public-surface wording rule",
+   "samples": []
+  },
+  {
+   "check": "internal identifiers",
+   "status": "PASS",
+   "detail": "internal ids mean nothing to a public reader; say what the test checks instead",
+   "samples": []
+  },
+  {
+   "check": "number trace (decimals)",
+   "status": "PASS",
+   "detail": "every decimal must appear in a supplied source; rounding or a computed difference needs a hand check",
+   "samples": []
+  },
+  {
+   "check": "number trace (whole numbers)",
+   "status": "PASS",
+   "detail": "check by eye against the source",
+   "samples": []
+  },
+  {
+   "check": "slide 1 headline",
+   "status": "PASS",
+   "detail": "≤ 2 lines, ≤ 34 characters a line at 55px",
+   "samples": []
+  },
+  {
+   "check": "post credit lines",
+   "status": "PASS",
+   "detail": "data line and independence line present",
+   "samples": []
+  },
+  {
+   "check": "post hook",
+   "status": "PASS",
+   "detail": "first line 72 chars; LinkedIn truncates near 140 before 'see more'",
+   "samples": [
+    "Three pre-registered tests. One held. Both misses came on the final day."
+   ]
+  },
+  {
+   "check": "post length",
+   "status": "PASS",
+   "detail": "1005 characters (target 500–1,500)",
+   "samples": []
+  },
+  {
+   "check": "hashtags",
+   "status": "PASS",
+   "detail": "≤ 3",
+   "samples": [
+    "#Macro",
+    "#Markets"
+   ]
+  },
+  {
+   "check": "mentions",
+   "status": "PASS",
+   "detail": "no @-mentions of people or firms",
+   "samples": []
+  },
+  {
+   "check": "what would change it",
+   "status": "PASS",
+   "detail": "the post states what would change the reading",
+   "samples": []
+  },
+  {
+   "check": "not-advice line",
+   "status": "PASS",
+   "detail": "closing line present",
+   "samples": []
+  },
+  {
+   "check": "emoji",
+   "status": "PASS",
+   "detail": "no emoji",
+   "samples": []
+  },
+  {
+   "check": "distribution status",
+   "status": "PASS",
+   "detail": "status 'cleared': cards carry the DRAFT band until the operator clears publication",
+   "samples": []
+  }
+ ]
+}

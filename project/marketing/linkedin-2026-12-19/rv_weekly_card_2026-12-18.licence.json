@@ -1,0 +1,109 @@
+{
+ "spec": "rv_weekly_card_2026-12-18.json",
+ "use_context": "non_commercial",
+ "checked": "2026-12-18",
+ "registry_checked": "2026-12-13",
+ "verdict": "PASS",
+ "counts": {
+  "PASS": 9,
+  "REVIEW": 0,
+  "BLOCK": 0
+ },
+ "items": [
+  {
+   "source": "rv_classification",
+   "use": "raw",
+   "slides": [
+    1
+   ],
+   "what": "composite label, dimension tags as words, pre-registered test verdicts; no distances or figures",
+   "status": "PASS",
+   "attribution": "RegimeVector",
+   "why": "[non_commercial] ATTEST: RV's own work, computed from licensed inputs (index closes, VIX, vendor data). Several input licences treat published signals as a use requiring a commercial agreement. One standing operator attestation (claude/linkedin/licence_attestations.json) records that RV's licences cover public display of derived classification outputs"
+  },
+  {
+   "source": "us_treasury",
+   "use": "series",
+   "slides": [
+    1
+   ],
+   "what": "two-year yields 15 and 18 Dec; test lines 4.65 and 4.70",
+   "status": "PASS",
+   "attribution": "US Treasury (daily par yields)",
+   "why": "OPEN: data.gov dataset 'Daily Treasury Yield Curve' licence CC0; US government work"
+  },
+  {
+   "source": "wti_reported_settles",
+   "use": "mention",
+   "slides": [
+    1
+   ],
+   "what": "oil approached the line and rose; no figures",
+   "status": "PASS",
+   "attribution": "WTI front-month settlements as publicly reported",
+   "why": "RESTRICTED: RV holds no CME feed or licence; values are recorded from public reporting. A statistic computed from them reproduces no price. A run of settle prices or a chart of them republishes CME's settlement series (BLOCK); a single reported settle quoted with its source is REVIEW."
+  },
+  {
+   "source": "ice_futures",
+   "use": "raw",
+   "slides": [
+    1
+   ],
+   "what": "Brent weekly % move as publicly reported",
+   "status": "PASS",
+   "attribution": "ICE",
+   "why": "[non_commercial] RESTRICTED: ICE market data policies. Public alternative for Brent: EIA spot; for the dollar: Fed broad dollar index (fed_board, H.10)"
+  },
+  {
+   "source": "spdji",
+   "use": "raw",
+   "slides": [
+    1
+   ],
+   "what": "S&P 500 weekly % move as reported by AP",
+   "status": "PASS",
+   "attribution": "S&P Dow Jones Indices LLC",
+   "why": "[non_commercial] RESTRICTED: FRED SP500 notes: 'Reproduction of S&P 500 in any form is prohibited except with the prior written permission of S&P Dow Jones Indices'; permission via index_services@spdji.com | an isolated, widely reported close stated as a fact with attribution is an operator judgment (REVIEW); a chart or table of index levels is a series (BLOCK)"
+  },
+  {
+   "source": "third_party_commentary",
+   "use": "raw",
+   "slides": [
+    1
+   ],
+   "what": "ECB and BoE decisions and US jobless claims as reported",
+   "status": "PASS",
+   "attribution": "the named publication",
+   "why": "[non_commercial] RESTRICTED: facts are reported with attribution and no copied text; a compiled series or chart of counts taken from one publisher's posts is a reproduction of their work (BLOCK)"
+  },
+  {
+   "source": "shipping_vendors",
+   "use": "mention",
+   "slides": [
+    1
+   ],
+   "what": "tanker attacks mentioned without vendor figures",
+   "status": "PASS",
+   "attribution": "vendor",
+   "why": "RESTRICTED: subscription data; no public redistribution"
+  },
+  {
+   "source": "bls",
+   "use": "mention",
+   "slides": [
+    1
+   ],
+   "what": "label rests on monthly payrolls; no figure",
+   "status": "PASS",
+   "attribution": "BLS",
+   "why": "OPEN: US government work; FRED public domain"
+  },
+  {
+   "source": "context",
+   "use": "non_commercial",
+   "status": "PASS",
+   "why": "no commercial signal in cards or post | declared by Lucas 2026-12-13"
+  }
+ ],
+ "note": "Policy QC against recorded terms, not legal advice. BLOCK needs written permission recorded in meta.permissions or the attestations file; REVIEW needs a permission or an operator acknowledgement."
+}
