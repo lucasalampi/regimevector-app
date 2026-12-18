@@ -1,0 +1,480 @@
+{
+ "meta": {
+  "product": "Weekly Positioning book (PB-1.0) resolution + PB-XB brief, with the daily classification and a week recap",
+  "edition": "week ending 18 Dec 2026 (tests pre-registered 11 Dec; resolved at the 18 Dec close, Edition 147)",
+  "status": "draft",
+  "stem": "rv_weekly_tests_2026-12-18",
+  "archetype": "checks_scorecard (slide 1) + measurement_line, multi-series (slide 2) + recap and reset conditions (slide 3)",
+  "use_context": "non_commercial",
+  "insights_scored": [
+   {
+    "insight": "Pre-registered tests resolved 1 of 3; both endpoint legs lost on the endpoint session",
+    "change": 2,
+    "robustness": 2,
+    "contrast": 2,
+    "legibility": 2,
+    "public_safety": 2,
+    "total": 10,
+    "used": "slide 1, post hook"
+   },
+   {
+    "insight": "Market Structure held breakdown four of five closes (0.042 on 17 Dec) and flipped to neutral on the read day",
+    "change": 2,
+    "robustness": 1,
+    "contrast": 2,
+    "legibility": 2,
+    "public_safety": 2,
+    "total": 9,
+    "used": "slides 1-2"
+   },
+   {
+    "insight": "Oil supply came within $1.16 of $75 on 15 Dec, then rose on tanker attacks; Brent +6.19% on the week",
+    "change": 2,
+    "robustness": 1,
+    "contrast": 2,
+    "legibility": 2,
+    "public_safety": 2,
+    "total": 9,
+    "used": "slides 1-3"
+   },
+   {
+    "insight": "Label held seven sessions while every dimension margin moved (boundary-distance schematic)",
+    "change": 1,
+    "robustness": 1,
+    "contrast": 2,
+    "legibility": 1,
+    "public_safety": 2,
+    "total": 7,
+    "used": "slide 2 (requested by the operator)"
+   },
+   {
+    "insight": "Week recap: ECB +25bp to 2.75%, BoE hold 5-4, claims 181K, two-year +7bp while stocks rose",
+    "change": 2,
+    "robustness": 1,
+    "contrast": 1,
+    "legibility": 2,
+    "public_safety": 2,
+    "total": 8,
+    "used": "slide 3"
+   },
+   {
+    "insight": "Volatility above 25 on 15 Dec, below 18 on 18 Dec, risk tag never left transitional",
+    "change": 2,
+    "robustness": 1,
+    "contrast": 2,
+    "legibility": 1,
+    "public_safety": 2,
+    "total": 8,
+    "used": "slide 2 bullet only (hysteresis rule kept off the card)"
+   },
+   {
+    "insight": "Rally led by mega-caps: equal weight lagged on both big days",
+    "change": 1,
+    "robustness": 1,
+    "contrast": 2,
+    "legibility": 2,
+    "public_safety": 0,
+    "total": 6,
+    "used": "dropped: equal-weight series is EODHD (BLOCK)"
+   }
+  ],
+  "data_inputs": [
+   {
+    "source": "rv_classification",
+    "use": "series",
+    "slides": [
+     1,
+     2,
+     3
+    ],
+    "what": "composite label, dimension tags and their distance to threshold at five closes; pre-registered tests and verdicts"
+   },
+   {
+    "source": "us_treasury",
+    "use": "series",
+    "slides": [
+     1,
+     3
+    ],
+    "what": "2Y/10Y/30Y par yields 11 and 18 Dec, two-year low 15 Dec"
+   },
+   {
+    "source": "wti_reported_settles",
+    "use": "derived",
+    "slides": [
+     1,
+     2
+    ],
+    "what": "oil reference distance to $75 / $90 (RV calculation on publicly reported settles)"
+   },
+   {
+    "source": "wti_reported_settles",
+    "use": "raw",
+    "slides": [
+     3
+    ],
+    "what": "WTI weekly % move as publicly reported"
+   },
+   {
+    "source": "ice_futures",
+    "use": "raw",
+    "slides": [
+     3
+    ],
+    "what": "Brent weekly % move as publicly reported"
+   },
+   {
+    "source": "spdji",
+    "use": "raw",
+    "slides": [
+     3
+    ],
+    "what": "S&P 500 weekly % move as reported by AP"
+   },
+   {
+    "source": "nasdaq_idx",
+    "use": "raw",
+    "slides": [
+     3
+    ],
+    "what": "Nasdaq weekly % move as reported by AP"
+   },
+   {
+    "source": "cboe_vix",
+    "use": "raw",
+    "slides": [
+     2
+    ],
+    "what": "VIX closes 15 and 18 Dec quoted singly"
+   },
+   {
+    "source": "third_party_commentary",
+    "use": "raw",
+    "slides": [
+     3
+    ],
+    "what": "ECB and BoE decisions and US jobless claims as reported (archive copy came from wire reports; ECB/BoE terms not retrieved, hosts outside the session network)"
+   },
+   {
+    "source": "shipping_vendors",
+    "use": "mention",
+    "slides": [
+     1,
+     3
+    ],
+    "what": "tanker attacks mentioned without vendor figures"
+   },
+   {
+    "source": "bls",
+    "use": "mention",
+    "slides": [
+     2
+    ],
+    "what": "Growth dimension reads monthly payrolls (no figure)"
+   }
+  ],
+  "sources_used": [
+   "app/assets/briefs/positioning-2026-12-18.pdf (PB-XB executive brief)",
+   "app/assets/briefs/positioning-sidecar-2026-12-18.pdf (PB-1.0 sidecar: prior-week resolution, new tests, boundary-distance paths)",
+   "app/assets/briefs/brief-2026-12-18.pdf and client-brief-2026-12-18.pdf (Edition 147)",
+   "app/assets/briefs/brief-2026-12-15.pdf and brief-2026-12-17.pdf (VIX 25.40, PPI, claims, ECB/BoE)",
+   "project/uploads/macro_archive_2026-12-18.json (tags, distances, yields, weekly_note, cb_europe_note, claims_note)"
+  ]
+ },
+ "slides": [
+  {
+   "kicker": "RegimeVector · Weekly tests · 18 Dec 2026",
+   "headline": [
+    "One of three tests held.",
+    "Both misses came on day five."
+   ],
+   "sub": "Rules written 11 Dec · read over 5 sessions, 14–18 Dec · results either way",
+   "blocks": [
+    {
+     "type": "transition",
+     "from_label": "Market Structure · 14–17 Dec",
+     "from_value": "Breakdown, 4 closes",
+     "to_label": "18 Dec · the read",
+     "to_value": "Neutral"
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Rule, set 11 Dec",
+      "18 Dec close",
+      "Result"
+     ],
+     "rows": [
+      {
+       "label": "Oil supply",
+       "cells": [
+        "Normalising on 18 Dec",
+        "Easing",
+        "Falsified"
+       ],
+       "highlight": true,
+       "changed": [
+        2
+       ]
+      },
+      {
+       "label": "Market Structure",
+       "cells": [
+        "Breakdown on 18 Dec",
+        "Neutral",
+        "Falsified"
+       ],
+       "highlight": true,
+       "changed": [
+        2
+       ]
+      },
+      {
+       "label": "Two-year yield",
+       "cells": [
+        "Above 4.65% daily",
+        "4.81%",
+        "Confirmed"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "tiles",
+     "items": [
+      {
+       "label": "Sessions",
+       "value": "5",
+       "note": "14–18 Dec; two rules read on the last close only"
+      },
+      {
+       "label": "Two-year low",
+       "value": "4.67%",
+       "note": "15 Dec, 2bp above the line · U.S. Treasury"
+      },
+      {
+       "label": "Oil over 75",
+       "value": "1.16",
+       "note": "dollars above the line on 15 Dec, the closest; 6.31 on 18 Dec"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "How it was scored",
+     "paras": [
+      "Each rule was written on 11 Dec, before the week traded. Market Structure read breakdown on four of five closes and lost on the one the rule reads; oil supply narrowed to 1.16 dollars from its line on Tuesday, then tanker attacks reversed it. <b>A state that held four days of five still scores as a loss.</b>",
+      "Both losses came the way the counterarguments written beside each rule said they could: one confirmed act at sea puts the oil premium back, and a chip-led recovery returns the trend reading to neutral.",
+      "Market Structure classifies the index's distance from its 200-day trend, not breadth."
+     ]
+    }
+   ],
+   "sources": "Data: U.S. Treasury (daily par yields); WTI settlements as publicly reported. Analysis: RegimeVector (seven-dimension classification at each close; tests pre-registered 11 Dec).",
+   "disclaimer": "Not investment advice"
+  },
+  {
+   "kicker": "RegimeVector · Week ending 18 Dec 2026",
+   "headline": [
+    "Margins moved all week.",
+    "The label did not."
+   ],
+   "sub": "Distance to the nearest threshold over 5 sessions, 14–18 Dec · 0 = on the line",
+   "blocks": [
+    {
+     "type": "chart",
+     "kind": "multiline",
+     "title": "Distance to threshold by dimension · each daily close",
+     "xlabels": [
+      "14 Dec",
+      "15 Dec",
+      "16 Dec",
+      "17 Dec",
+      "18 Dec"
+     ],
+     "ymin": 0,
+     "ymax": 0.5,
+     "yticks": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+     ],
+     "tick_digits": 1,
+     "value_digits": 3,
+     "band": [
+      0,
+      0.1
+     ],
+     "height": 420,
+     "series": [
+      {
+       "name": "Supply",
+       "values": [
+        0.178,
+        0.077,
+        0.227,
+        0.439,
+        0.421
+       ],
+       "color": "gold"
+      },
+      {
+       "name": "Dollar",
+       "values": [
+        0.32,
+        0.287,
+        0.437,
+        0.342,
+        0.407
+       ],
+       "color": "grey"
+      },
+      {
+       "name": "Market Structure",
+       "values": [
+        0.473,
+        0.272,
+        0.442,
+        0.042,
+        0.208
+       ],
+       "color": "red",
+       "width": 4.5
+      },
+      {
+       "name": "Risk",
+       "values": [
+        0.056,
+        0.04,
+        0.176,
+        0.34,
+        0.087
+       ],
+       "color": "navy"
+      },
+      {
+       "name": "Growth",
+       "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "color": "muted",
+       "dash": "7 5",
+       "width": 3
+      }
+     ],
+     "marks": [
+      {
+       "series": "Market Structure",
+       "i": 3,
+       "text": "0.042 · 17 Dec",
+       "dy": 6,
+       "dx": 14,
+       "anchor": "start"
+      }
+     ],
+     "note": "Shaded band: within 0.10 of a threshold. Rule-based margins, not a measure of likelihood: each dimension's distance to its nearest threshold, scaled to its own band. Market Structure changed tag (breakdown → neutral) on 18 Dec, so its last point is the margin inside neutral."
+    },
+    {
+     "type": "bullets",
+     "title": "What moved each line",
+     "items": [
+      "<b>Market Structure</b> came within 0.042 of its line on 17 Dec, then crossed it on the 18 Dec close.",
+      "<b>Supply</b> narrowed to 0.077 on 15 Dec with oil 1.16 dollars above the 75 line, then widened to 0.421 as oil rose.",
+      "<b>Risk</b> touched 0.040 with the VIX at 25.40 on 15 Dec; the VIX closed the week at 17.39."
+     ]
+    }
+   ],
+   "sources": "Data: WTI settlements as publicly reported; Cboe (VIX). Analysis: RegimeVector (distance to threshold for each dimension at each close; Growth reads monthly BLS payrolls).",
+   "disclaimer": "Not investment advice"
+  },
+  {
+   "kicker": "RegimeVector · The week and what is next",
+   "headline": [
+    "Stocks +3.3%, Brent +6.19%.",
+    "Next tests read 24 Dec."
+   ],
+   "sub": "5 sessions, 14–18 Dec · new rules set 18 Dec, read over up to 4 sessions",
+   "blocks": [
+    {
+     "type": "tiles",
+     "items": [
+      {
+       "label": "S&P 500 · week",
+       "value": "+3.3%",
+       "note": "as reported by AP"
+      },
+      {
+       "label": "Nasdaq · week",
+       "value": "+5.5%",
+       "note": "as reported by AP"
+      },
+      {
+       "label": "Brent · week",
+       "value": "+6.19%",
+       "note": "February contract, as publicly reported"
+      },
+      {
+       "label": "WTI · week",
+       "value": "+5.25%",
+       "note": "as publicly reported"
+      }
+     ]
+    },
+    {
+     "type": "bullets",
+     "title": "Policy and data",
+     "items": [
+      "The ECB raised its deposit rate 25bp to 2.75%; the Bank of England held at 4% on a 5–4 vote (as reported).",
+      "US jobless claims fell to 181K, the lowest since 1969 (Labor Department, as reported). Two-year yield +7bp on the week to 4.81% (U.S. Treasury)."
+     ]
+    },
+    {
+     "type": "table",
+     "columns": [
+      "Passes if",
+      "18 Dec close"
+     ],
+     "rows": [
+      {
+       "label": "Market Structure",
+       "cells": [
+        "Above trend on 24 Dec",
+        "Neutral"
+       ]
+      },
+      {
+       "label": "Two-year yield",
+       "cells": [
+        "Above 4.70% every session",
+        "4.81%"
+       ]
+      },
+      {
+       "label": "Oil supply",
+       "cells": [
+        "Easing every session",
+        "Easing, 6.31 dollars over 75"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "What would change the reading",
+     "paras": [
+      "Any single miss falsifies its test: one close at or below 4.70%, one session off easing, or no above-trend reading on 24 Dec. Results are posted either way."
+     ]
+    }
+   ],
+   "sources": "Data: U.S. Treasury (daily par yields); S&P Dow Jones Indices and Nasdaq weekly moves as reported by AP; ICE Brent and WTI settlements as publicly reported. Analysis: RegimeVector (tests pre-registered 18 Dec).",
+   "disclaimer": "Not investment advice"
+  }
+ ],
+ "post": "Three pre-registered tests. One held. Both misses came on the final day.\n\nOn 11 Dec the framework set pass/fail rules for the 14–18 Dec closes:\n• Oil supply \"normalising\" by 18 Dec: falsified. Oil came within 1.16 dollars of the line on Tuesday, then tanker attacks reversed it.\n• Market Structure still in \"breakdown\" on 18 Dec: falsified. It held for four closes and flipped on the fifth, after a chip-led rally.\n• Two-year yield above 4.65% every day: confirmed. Low 4.67%.\n\nThe label held all week. The margins under it did not (slide 2).\n\nNext read, 24 Dec: trend above its line, two-year above 4.70%, oil supply easing. Any single miss falsifies its test.\n\nResearch on macro regime classification; not a forecast or investment advice.\nData: U.S. Treasury; WTI and ICE Brent as publicly reported; S&P Dow Jones Indices and Nasdaq per AP; Cboe. Analysis: RegimeVector. Independent research; not affiliated with or endorsed by any data provider.\n\n#Macro #Markets"
+}

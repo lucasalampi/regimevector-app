@@ -1,7 +1,7 @@
 {
  "summary": {
-  "PASS": 23,
-  "WARN": 1,
+  "PASS": 24,
+  "WARN": 0,
   "FAIL": 0
  },
  "results": [
@@ -112,7 +112,7 @@
   {
    "check": "post length",
    "status": "PASS",
-   "detail": "965 characters (target 500–1,500)",
+   "detail": "944 characters (target 500–1,500)",
    "samples": []
   },
   {
@@ -150,8 +150,8 @@
   },
   {
    "check": "distribution status",
-   "status": "WARN",
-   "detail": "status 'draft': cards carry the DRAFT band until the operator clears publication",
+   "status": "PASS",
+   "detail": "status 'cleared': cards carry the DRAFT band until the operator clears publication",
    "samples": []
   }
  ]

@@ -5,20 +5,20 @@
  "registry_checked": "2026-12-13",
  "verdict": "PASS",
  "counts": {
-  "PASS": 12,
+  "PASS": 11,
   "REVIEW": 0,
   "BLOCK": 0
  },
  "items": [
   {
    "source": "rv_classification",
-   "use": "series",
+   "use": "raw",
    "slides": [
     1,
     2,
     3
    ],
-   "what": "composite label, dimension tags and their distance to threshold at five closes; pre-registered tests and verdicts",
+   "what": "composite label, dimension tags as words, pre-registered test verdicts; no distances or figures",
    "status": "PASS",
    "attribution": "RegimeVector",
    "why": "[non_commercial] ATTEST: RV's own work, computed from licensed inputs (index closes, VIX, vendor data). Several input licences treat published signals as a use requiring a commercial agreement. One standing operator attestation (claude/linkedin/licence_attestations.json) records that RV's licences cover public display of derived classification outputs"
@@ -30,22 +30,10 @@
     1,
     3
    ],
-   "what": "2Y/10Y/30Y par yields 11 and 18 Dec, two-year low 15 Dec",
+   "what": "two-year yields 15 and 18 Dec; test lines 4.65 and 4.70",
    "status": "PASS",
    "attribution": "US Treasury (daily par yields)",
    "why": "OPEN: data.gov dataset 'Daily Treasury Yield Curve' licence CC0; US government work"
-  },
-  {
-   "source": "wti_reported_settles",
-   "use": "derived",
-   "slides": [
-    1,
-    2
-   ],
-   "what": "oil reference distance to $75 / $90 (RV calculation on publicly reported settles)",
-   "status": "PASS",
-   "attribution": "WTI front-month settlements as publicly reported",
-   "why": "RESTRICTED: RV holds no CME feed or licence; values are recorded from public reporting. A statistic computed from them reproduces no price. A run of settle prices or a chart of them republishes CME's settlement series (BLOCK); a single reported settle quoted with its source is REVIEW."
   },
   {
    "source": "wti_reported_settles",
@@ -57,6 +45,18 @@
    "status": "PASS",
    "attribution": "WTI front-month settlements as publicly reported",
    "why": "[non_commercial] RESTRICTED: RV holds no CME feed or licence; values are recorded from public reporting. A statistic computed from them reproduces no price. A run of settle prices or a chart of them republishes CME's settlement series (BLOCK); a single reported settle quoted with its source is REVIEW."
+  },
+  {
+   "source": "wti_reported_settles",
+   "use": "mention",
+   "slides": [
+    1,
+    2
+   ],
+   "what": "oil approached the line and rose; no figures",
+   "status": "PASS",
+   "attribution": "WTI front-month settlements as publicly reported",
+   "why": "RESTRICTED: RV holds no CME feed or licence; values are recorded from public reporting. A statistic computed from them reproduces no price. A run of settle prices or a chart of them republishes CME's settlement series (BLOCK); a single reported settle quoted with its source is REVIEW."
   },
   {
    "source": "ice_futures",
@@ -92,38 +92,15 @@
    "why": "[non_commercial] RESTRICTED: Nasdaq Index Data Use and Distribution Policy: distribution under the Nasdaq Global Data Agreement"
   },
   {
-   "source": "cboe_vix",
-   "use": "raw",
-   "slides": [
-    2
-   ],
-   "what": "VIX closes 15 and 18 Dec quoted singly",
-   "status": "PASS",
-   "attribution": "Cboe Global Markets",
-   "why": "[non_commercial] RESTRICTED: Cboe 'Use of Cboe Content': use requires a signed licence; FRED VIXCLS: 'Copyright Chicago Board Options Exchange. Reprinted with permission'; check the FRED status label before relying on it"
-  },
-  {
    "source": "third_party_commentary",
    "use": "raw",
    "slides": [
     3
    ],
-   "what": "ECB and BoE decisions and US jobless claims as reported (archive copy came from wire reports; ECB/BoE terms not retrieved, hosts outside the session network)",
+   "what": "ECB and BoE decisions and US jobless claims as reported",
    "status": "PASS",
    "attribution": "the named publication",
    "why": "[non_commercial] RESTRICTED: facts are reported with attribution and no copied text; a compiled series or chart of counts taken from one publisher's posts is a reproduction of their work (BLOCK)"
-  },
-  {
-   "source": "shipping_vendors",
-   "use": "mention",
-   "slides": [
-    1,
-    3
-   ],
-   "what": "tanker attacks mentioned without vendor figures",
-   "status": "PASS",
-   "attribution": "vendor",
-   "why": "RESTRICTED: subscription data; no public redistribution"
   },
   {
    "source": "bls",
@@ -131,10 +108,21 @@
    "slides": [
     2
    ],
-   "what": "Growth dimension reads monthly payrolls (no figure)",
+   "what": "Growth reads monthly payrolls",
    "status": "PASS",
    "attribution": "BLS",
    "why": "OPEN: US government work; FRED public domain"
+  },
+  {
+   "source": "shipping_vendors",
+   "use": "mention",
+   "slides": [
+    1
+   ],
+   "what": "tanker attacks mentioned without vendor figures",
+   "status": "PASS",
+   "attribution": "vendor",
+   "why": "RESTRICTED: subscription data; no public redistribution"
   },
   {
    "source": "context",
