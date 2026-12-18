@@ -360,7 +360,7 @@
      ]
     }
    ],
-   "sources": "Data: inputs to the classification are not shown. Analysis: RegimeVector (tags at each close; Growth reads monthly BLS payrolls).",
+   "sources": "Data: BLS (monthly payrolls). Analysis: RegimeVector (seven-dimension classification at each close).",
    "disclaimer": "Not investment advice"
   },
   {

@@ -1,6 +1,6 @@
 # LinkedIn: weekly test resolution, week ending 18 Dec 2026
 
-**To post: `card.png`, a single image like last week, with the single-card caption below.** The 3-slide carousel further down is the alternative.
+**To post: `carousel-single.png`, the three cards stacked into one image, with the carousel caption at the bottom of this file.** `card.png` and the PDF carousel are alternatives.
 
 ## Single card: `card.png` (spec `rv_weekly_card_2026-12-18.json`; calibration QC 22 pass, 0 fail; licence QC PASS)
 
