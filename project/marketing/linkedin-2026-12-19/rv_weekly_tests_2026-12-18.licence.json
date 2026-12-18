@@ -16,8 +16,7 @@
    "slides": [
     1,
     2,
-    3,
-    4
+    3
    ],
    "what": "composite label, dimension tags and their distance to threshold at five closes; pre-registered tests and verdicts",
    "status": "PASS",
@@ -29,8 +28,7 @@
    "use": "series",
    "slides": [
     1,
-    3,
-    4
+    3
    ],
    "what": "2Y/10Y/30Y par yields 11 and 18 Dec, two-year low 15 Dec",
    "status": "PASS",
@@ -42,8 +40,7 @@
    "use": "derived",
    "slides": [
     1,
-    2,
-    4
+    2
    ],
    "what": "oil reference distance to $75 / $90 (RV calculation on publicly reported settles)",
    "status": "PASS",
@@ -106,17 +103,6 @@
    "why": "[non_commercial] RESTRICTED: Cboe 'Use of Cboe Content': use requires a signed licence; FRED VIXCLS: 'Copyright Chicago Board Options Exchange. Reprinted with permission'; check the FRED status label before relying on it"
   },
   {
-   "source": "bls",
-   "use": "raw",
-   "slides": [
-    3
-   ],
-   "what": "November PPI m/m and core",
-   "status": "PASS",
-   "attribution": "BLS",
-   "why": "OPEN: US government work; FRED public domain"
-  },
-  {
    "source": "third_party_commentary",
    "use": "raw",
    "slides": [
@@ -138,6 +124,17 @@
    "status": "PASS",
    "attribution": "vendor",
    "why": "RESTRICTED: subscription data; no public redistribution"
+  },
+  {
+   "source": "bls",
+   "use": "mention",
+   "slides": [
+    2
+   ],
+   "what": "Growth dimension reads monthly payrolls (no figure)",
+   "status": "PASS",
+   "attribution": "BLS",
+   "why": "OPEN: US government work; FRED public domain"
   },
   {
    "source": "context",

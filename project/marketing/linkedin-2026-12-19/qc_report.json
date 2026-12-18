@@ -1,6 +1,6 @@
 {
  "summary": {
-  "PASS": 24,
+  "PASS": 23,
   "WARN": 1,
   "FAIL": 0
  },
@@ -96,12 +96,6 @@
    "samples": []
   },
   {
-   "check": "slide 4 headline",
-   "status": "PASS",
-   "detail": "≤ 2 lines, ≤ 34 characters a line at 55px",
-   "samples": []
-  },
-  {
    "check": "post credit lines",
    "status": "PASS",
    "detail": "data line and independence line present",
@@ -110,15 +104,15 @@
   {
    "check": "post hook",
    "status": "PASS",
-   "detail": "first line 82 chars; LinkedIn truncates near 140 before 'see more'",
+   "detail": "first line 72 chars; LinkedIn truncates near 140 before 'see more'",
    "samples": [
-    "One of our three tests held this week. Both misses came on the day the rules read."
+    "Three pre-registered tests. One held. Both misses came on the final day."
    ]
   },
   {
    "check": "post length",
    "status": "PASS",
-   "detail": "1496 characters (target 500–1,500)",
+   "detail": "965 characters (target 500–1,500)",
    "samples": []
   },
   {
@@ -127,8 +121,7 @@
    "detail": "≤ 3",
    "samples": [
     "#Macro",
-    "#Markets",
-    "#CentralBanks"
+    "#Markets"
    ]
   },
   {

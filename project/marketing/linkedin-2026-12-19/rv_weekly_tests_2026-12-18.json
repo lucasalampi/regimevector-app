@@ -4,7 +4,7 @@
   "edition": "week ending 18 Dec 2026 (tests pre-registered 11 Dec; resolved at the 18 Dec close, Edition 147)",
   "status": "draft",
   "stem": "rv_weekly_tests_2026-12-18",
-  "archetype": "checks_scorecard (slide 1) + measurement_line, multi-series (slide 2) + teardown table (slide 3) + reset conditions (slide 4)",
+  "archetype": "checks_scorecard (slide 1) + measurement_line, multi-series (slide 2) + recap and reset conditions (slide 3)",
   "use_context": "non_commercial",
   "insights_scored": [
    {
@@ -85,8 +85,7 @@
     "slides": [
      1,
      2,
-     3,
-     4
+     3
     ],
     "what": "composite label, dimension tags and their distance to threshold at five closes; pre-registered tests and verdicts"
    },
@@ -95,8 +94,7 @@
     "use": "series",
     "slides": [
      1,
-     3,
-     4
+     3
     ],
     "what": "2Y/10Y/30Y par yields 11 and 18 Dec, two-year low 15 Dec"
    },
@@ -105,8 +103,7 @@
     "use": "derived",
     "slides": [
      1,
-     2,
-     4
+     2
     ],
     "what": "oil reference distance to $75 / $90 (RV calculation on publicly reported settles)"
    },
@@ -151,14 +148,6 @@
     "what": "VIX closes 15 and 18 Dec quoted singly"
    },
    {
-    "source": "bls",
-    "use": "raw",
-    "slides": [
-     3
-    ],
-    "what": "November PPI m/m and core"
-   },
-   {
     "source": "third_party_commentary",
     "use": "raw",
     "slides": [
@@ -174,6 +163,14 @@
      3
     ],
     "what": "tanker attacks mentioned without vendor figures"
+   },
+   {
+    "source": "bls",
+    "use": "mention",
+    "slides": [
+     2
+    ],
+    "what": "Growth dimension reads monthly payrolls (no figure)"
    }
   ],
   "sources_used": [
@@ -393,16 +390,16 @@
      ]
     }
    ],
-   "sources": "Data: WTI settlements as publicly reported; Cboe (VIX). Analysis: RegimeVector (distance to threshold for each dimension at each close; Growth reads monthly payrolls).",
+   "sources": "Data: WTI settlements as publicly reported; Cboe (VIX). Analysis: RegimeVector (distance to threshold for each dimension at each close; Growth reads monthly BLS payrolls).",
    "disclaimer": "Not investment advice"
   },
   {
-   "kicker": "RegimeVector · The week in markets · 14–18 Dec",
+   "kicker": "RegimeVector · The week and what is next",
    "headline": [
     "Stocks +3.3%, Brent +6.19%.",
-    "Two-year yields rose with both."
+    "Next tests read 24 Dec."
    ],
-   "sub": "5 sessions, 14–18 Dec · policy, data and prices in one place",
+   "sub": "5 sessions, 14–18 Dec · new rules set 18 Dec, read over up to 4 sessions",
    "blocks": [
     {
      "type": "tiles",
@@ -430,71 +427,13 @@
      ]
     },
     {
-     "type": "table",
-     "columns": [
-      "11 Dec",
-      "18 Dec",
-      "Week"
-     ],
-     "rows": [
-      {
-       "label": "U.S. 2-year",
-       "cells": [
-        "4.74%",
-        "4.81%",
-        "+7bp"
-       ],
-       "highlight": true,
-       "changed": [
-        2
-       ]
-      },
-      {
-       "label": "U.S. 10-year",
-       "cells": [
-        "4.88%",
-        "4.98%",
-        "+10bp"
-       ]
-      },
-      {
-       "label": "U.S. 30-year",
-       "cells": [
-        "5.26%",
-        "5.37%",
-        "+11bp"
-       ]
-      }
-     ]
-    },
-    {
      "type": "bullets",
      "title": "Policy and data",
      "items": [
-      "The ECB raised its deposit rate 25bp to 2.75% on 17 Dec, its third hike of 2026; the Bank of England held Bank Rate at 4% on a 5–4 vote (as reported).",
-      "US initial jobless claims fell to 181K in the week to 12 Dec, the lowest since 1969, with some state estimates flagged (Labor Department, as reported).",
-      "November PPI −0.1% on the month; core +0.4% (BLS, 15 Dec). Tanker attacks reached the Gulf of Oman, Fujairah and Basra."
+      "The ECB raised its deposit rate 25bp to 2.75%; the Bank of England held at 4% on a 5–4 vote (as reported).",
+      "US jobless claims fell to 181K, the lowest since 1969 (Labor Department, as reported). Two-year yield +7bp on the week to 4.81% (U.S. Treasury)."
      ]
     },
-    {
-     "type": "callout",
-     "title": "In the classification",
-     "paras": [
-      "None of it moved the composite label, which rests on monthly inflation and payrolls: <b>Stagflationary Pressure / Supply Easing</b> for a seventh session. What moved were the margins on slide 2."
-     ]
-    }
-   ],
-   "sources": "Data: U.S. Treasury (daily par yields); BLS; S&P Dow Jones Indices and Nasdaq weekly moves as reported by AP; ICE Brent and WTI settlements as publicly reported. Analysis: RegimeVector.",
-   "disclaimer": "Not investment advice"
-  },
-  {
-   "kicker": "RegimeVector · Next tests · read 24 Dec",
-   "headline": [
-    "Three new tests to 24 Dec.",
-    "Each says what fails it."
-   ],
-   "sub": "Rules set 18 Dec · read over up to 4 sessions, through the first close from 24 Dec",
-   "blocks": [
     {
      "type": "table",
      "columns": [
@@ -526,45 +465,16 @@
      ]
     },
     {
-     "type": "tiles",
-     "items": [
-      {
-       "label": "Two-year room",
-       "value": "11bp",
-       "note": "4.81% against the 4.70% line · 18 Dec"
-      },
-      {
-       "label": "Oil band",
-       "value": "6.31<small> / 8.69</small>",
-       "note": "dollars to the 75 and 90 lines · 18 Dec"
-      },
-      {
-       "label": "Label tenure",
-       "value": "7",
-       "note": "sessions as Stagflationary Pressure / Supply Easing"
-      }
-     ]
-    },
-    {
-     "type": "bullets",
-     "title": "What would change the reading",
-     "items": [
-      "Any close with the two-year at or below 4.70% falsifies the front-end test.",
-      "Oil supply off easing on any session (the reference below 75 or above 90 dollars) falsifies the supply test.",
-      "Market Structure still neutral or in breakdown on 24 Dec falsifies the trend test."
-     ]
-    },
-    {
      "type": "callout",
-     "title": "Not tested this window",
+     "title": "What would change the reading",
      "paras": [
-      "Inflation and growth: no CPI or payrolls print falls inside the window, so the label itself cannot be tested on these closes. Results are posted either way."
+      "Any single miss falsifies its test: one close at or below 4.70%, one session off easing, or no above-trend reading on 24 Dec. Results are posted either way."
      ]
     }
    ],
-   "sources": "Data: U.S. Treasury (daily par yields); WTI settlements as publicly reported; BLS. Analysis: RegimeVector (tests pre-registered 18 Dec, decided by the rules as written).",
+   "sources": "Data: U.S. Treasury (daily par yields); S&P Dow Jones Indices and Nasdaq weekly moves as reported by AP; ICE Brent and WTI settlements as publicly reported. Analysis: RegimeVector (tests pre-registered 18 Dec).",
    "disclaimer": "Not investment advice"
   }
  ],
- "post": "One of our three tests held this week. Both misses came on the day the rules read.\n\nOn 11 Dec the framework wrote three pass/fail tests for the 14–18 Dec closes:\n• Oil supply reads \"normalising\" on 18 Dec: falsified. Oil came within 1.16 dollars of the 75-dollar line on Tuesday, then rose as tanker attacks spread; Brent +6.19% on the week.\n• Market Structure still in \"breakdown\" on 18 Dec: falsified. It held on four of five closes and crossed back to neutral on the fifth, after a three-day chip rally (S&P 500 +3.3% on the week, per AP).\n• Two-year yield above 4.65% every day: confirmed. Low 4.67%, close 4.81%.\n\nThe label, Stagflationary Pressure / Supply Easing, held for a seventh session: it rests on monthly inflation and payrolls, and neither printed. What moved were the margins to each threshold (slide 2).\n\nElsewhere: the ECB raised its deposit rate to 2.75%, the Bank of England held at 4% on a 5–4 vote, and US jobless claims fell to 181K, the lowest since 1969 (as reported).\n\nNext tests, read 24 Dec: Market Structure above trend, two-year above 4.70%, oil supply easing every session. Any single miss falsifies its test; results posted either way.\n\nResearch on macro regime classification; not a forecast or investment advice.\nData: U.S. Treasury; BLS; WTI and ICE Brent as publicly reported; S&P Dow Jones Indices and Nasdaq moves per AP; Cboe. Analysis: RegimeVector. Independent research; not affiliated with or endorsed by any data provider.\n\n#Macro #Markets #CentralBanks"
+ "post": "Three pre-registered tests. One held. Both misses came on the final day.\n\nOn 11 Dec the framework set pass/fail rules for the 14–18 Dec closes:\n• Oil supply \"normalising\" by 18 Dec: falsified. Oil came within 1.16 dollars of the line on Tuesday, then tanker attacks reversed it.\n• Market Structure still in \"breakdown\" on 18 Dec: falsified. It held for four closes and flipped on the fifth, after a chip-led rally.\n• Two-year yield above 4.65% every day: confirmed. Low 4.67%.\n\nThe label held all week. The margins under it did not (slide 2).\n\nNext read, 24 Dec: trend above its line, two-year above 4.70%, oil supply easing. Any single miss falsifies its test.\n\nResearch on macro regime classification; not a forecast or investment advice.\nData: U.S. Treasury; WTI and ICE Brent as publicly reported; S&P Dow Jones Indices and Nasdaq per AP; Cboe. Analysis: RegimeVector. Independent research; not affiliated with or endorsed by any data provider.\n\n#Macro #Markets"
 }
