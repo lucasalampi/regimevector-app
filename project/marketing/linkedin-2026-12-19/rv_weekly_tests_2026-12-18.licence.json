@@ -1,7 +1,7 @@
 {
  "spec": "rv_weekly_tests_2026-12-18.json",
  "use_context": "non_commercial",
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "registry_checked": "2026-12-13",
  "verdict": "PASS",
  "counts": {

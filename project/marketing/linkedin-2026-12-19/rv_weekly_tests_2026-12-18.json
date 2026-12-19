@@ -256,9 +256,9 @@
      "type": "callout",
      "title": "How it was scored",
      "paras": [
-      "Each rule was written on 11 Dec, before the week traded. Market Structure read breakdown on four of five closes and lost on the one the rule reads; oil supply came close to its line on Tuesday, then tanker attacks reversed it. <b>A state that held four days of five still scores as a loss.</b>",
+      "Each rule was written on 11 Dec, before the week traded. Market Structure read breakdown on four of five closes and lost on the one the rule reads; oil supply stayed Easing and neared the Normalising threshold on Tuesday, then tanker attacks reversed it. <b>A state that held four days of five still scores as a loss.</b>",
       "Both losses came the way the counterarguments written beside each rule said they could: one confirmed act at sea puts the oil premium back, and a chip-led recovery returns the trend reading to neutral.",
-      "Market Structure classifies the index's distance from its 200-day trend, not breadth."
+      "Easing is the classification; Normalising is the separate threshold the test required. Market Structure classifies distance from the 200-day trend, not breadth."
      ]
     }
    ],
@@ -348,7 +348,7 @@
      "title": "What moved under the label",
      "items": [
       "<b>Market Structure</b> came within a hair of its line on Thursday, then crossed it on Friday's close.",
-      "<b>Oil supply</b> came close to its lower line on Tuesday, then moved away as attacks lifted oil.",
+      "<b>Oil supply</b> held its Easing classification; it came close to the Normalising threshold on Tuesday, then moved away as attacks lifted oil.",
       "<b>Risk</b>: volatility closed above the risk-off level on Tuesday and back below it by Friday; the reading never changed."
      ]
     },
@@ -360,7 +360,7 @@
      ]
     }
    ],
-   "sources": "Data: BLS (monthly payrolls). Analysis: RegimeVector (seven-dimension classification at each close).",
+   "sources": "Data: BLS (monthly CPI and payrolls). Analysis: RegimeVector (seven-dimension classification at each close).",
    "disclaimer": "Not investment advice"
   },
   {
